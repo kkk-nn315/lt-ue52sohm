@@ -186,8 +186,6 @@ h1{word-break:keep-all}
 .nav .btn{white-space:nowrap;padding:12px 6px}
 #langs .chip{padding:9px 11px;font-size:15px}
 #langs{gap:6px}
-#opts{display:none}
-html[data-opts=open] #opts{display:flex}
 .top{margin-bottom:4px}
 .chips{margin-bottom:6px}
 .tabs{gap:6px;margin-bottom:6px}
@@ -203,7 +201,6 @@ html[data-opts=open] #opts{display:flex}
 #langs .chip{white-space:nowrap;padding:8px 10px;min-height:40px}
 #optb{margin:0;flex:none;min-height:40px;padding:6px 12px;font-size:15px}
 html[data-study] .wrap{padding-bottom:84px}
-html[data-study]:not([data-opts=open]) .foot{display:none}
 html[data-study] #tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;display:flex;gap:0;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:30;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
 html[data-study] #tabs .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 0;border:0;background:transparent;border-radius:12px;font-size:13px;color:var(--sub);box-shadow:none}
 html[data-study] #tabs .tab .ti{font-size:20px;line-height:1}
@@ -225,15 +222,25 @@ html[data-study] .btn.pri.big{min-height:52px}
 html[data-study] .card .hint{font-size:13px;line-height:1.35}
 #langs,#chips{scrollbar-width:none}
 #langs::-webkit-scrollbar,#chips::-webkit-scrollbar{display:none}
+#sheet{display:none}
+html[data-study][data-opts=open] #sheet{display:block;position:fixed;left:8px;right:8px;bottom:80px;max-height:64vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 6px;box-shadow:0 10px 30px rgba(0,0,0,.28);z-index:40}
+#sheet .opts{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0}
+#sheetfoot .foot{margin:8px 0 4px;font-size:13px}
+html[data-study] .top .mini{min-height:32px;padding:3px 11px;font-size:14px}
+html[data-study] #optb{min-height:36px;padding:4px 11px}
+html[data-study] #langs .chip{min-height:36px;padding:5px 8px;font-size:14px}
+html[data-study] #chips .chip{min-height:34px;padding:4px 11px;font-size:15px}
+html[data-study] .top h1{font-size:18px;line-height:1.2}
+html[data-study] .wrap{padding-top:8px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <div class="wrap">
 <div class="top"><h1 id="h1">한·중·일·영·베 일상회화 반복학습</h1><button class="mini" id="homeBtn" data-home="1" style="display:none">처음으로</button><button class="mini" id="fsb" type="button" aria-label="글자 크기 바꾸기">글자 크게</button></div>
 <div class="row1"><div class="chips" id="langs"></div><button class="mini" id="optb" type="button" aria-expanded="false" aria-label="설정" style="display:none">⚙ 설정</button></div><div class="tabs" id="tabs"></div>
 <div class="chips" id="chips"></div>
-<div class="opts" id="opts"></div>
+<div id="sheet"><div class="opts" id="opts"></div><div id="sheetfoot"></div></div>
 <div id="view"></div>
-<div class="foot" id="snd" style="color:var(--bad)"></div>
+<div class="foot" id="snd" style="color:var(--bad)"></div><div id="footslot"></div>
 <div class="foot"><a href="#" class="lnk" data-lic="1">출처 · 라이선스</a> &nbsp;·&nbsp; <a href="#" class="lnk" id="thm" data-theme-btn="1">화면: 자동</a> &nbsp;·&nbsp; <a href="#" class="lnk" id="flgl" data-flaglist="1">소리 신고 0</a></div>
 </div>
 <div class="modal" id="modal" hidden><div class="mbox"><button class="mx" data-close="1" aria-label="닫기">✕</button><div id="mbody"></div></div></div>
@@ -5209,7 +5216,7 @@ function repOpts(){
  +`<label>반복 ${sel('rpat',PATS,R.pat)}</label><label>따라 말할 시간 ${sel('rgap',GAPS,R.gap)}</label>`
  +`<label><input type="checkbox" id="rshuf" ${R.shuf?'checked':''}> 섞어서</label>`
  +`<label><input type="checkbox" id="rom" ${S.roman?'checked':''}> 병음·로마자</label><label><input type="checkbox" id="rhg" ${S.hgOn?'checked':''}> 한글 읽기</label>`
- +`<label title="${HAS_TTS?'':'이 화면에서는 기기 음성을 쓸 수 없어요. 앱에서 쓰세요.'}"><input type="checkbox" id="rko" ${R.ko&&HAS_TTS?'checked':''} ${HAS_TTS?'':'disabled'}> 한국어 뜻 읽어주기${HAS_TTS?'':' (앱에서만)'}</label>`
+ +`<label title="${HAS_TTS?'':'이 기기(또는 이 화면)에서는 폰 음성을 쓸 수 없어요.'}"><input type="checkbox" id="rko" ${R.ko&&HAS_TTS?'checked':''} ${HAS_TTS?'':'disabled'}> 한국어 뜻 읽어주기${HAS_TTS?'':' (이 기기에서는 사용 불가)'}</label>`
  +`<span class="optlab">아래에 보일 언어</span>`
  +['zh','ja','en','vi'].filter(k=>k!==R.lang).map(k=>`<label><input type="checkbox" data-sh="${k}" ${SH[k]?'checked':''}> ${NAME[k]}</label>`).join('');
  return o;
@@ -5403,6 +5410,7 @@ function renderTop(){
  $('homeBtn').style.display=S.home?'none':'';
  $('h1').textContent=S.home?'한·중·일·영·베 일상회화 반복학습':crumb();
  {const ob=$('optb');if(ob)ob.style.display=S.home?'none':'';}
+ {const f=$('thm')&&$('thm').parentNode,tgt=S.home?$('footslot'):$('sheetfoot');if(f&&tgt&&f.parentNode!==tgt)tgt.appendChild(f);}
  {if(S.home)document.documentElement.removeAttribute('data-study');else document.documentElement.setAttribute('data-study','1');}
  if(S.home){$('tabs').innerHTML='';$('chips').innerHTML='';$('opts').innerHTML='';$('langs').innerHTML='';return;}
  {const lgn={zh:'중국어',ja:'일본어',en:'영어',vi:'베트남어'};
@@ -5958,11 +5966,11 @@ document.addEventListener('click',e=>{
 </script>
 <script>
 (function(){
- var K='lang-wkk-opts',h=document.documentElement,b=document.getElementById('optb');
- function ap(o){if(o)h.setAttribute('data-opts','open');else h.removeAttribute('data-opts');if(b){b.textContent=o?'✕ 닫기':'⚙ 설정';b.setAttribute('aria-expanded',o?'true':'false');}}
- var o=false;try{o=localStorage.getItem(K)==='1';}catch(e){}
- ap(o);
- if(b)b.addEventListener('click',function(){o=!o;ap(o);try{localStorage.setItem(K,o?'1':'0');}catch(e){}});
+ var h=document.documentElement,b=document.getElementById('optb'),sh=document.getElementById('sheet'),o=false;
+ function ap(v){o=v;if(v)h.setAttribute('data-opts','open');else h.removeAttribute('data-opts');if(b){b.textContent=v?'✕ 닫기':'⚙ 설정';b.setAttribute('aria-expanded',v?'true':'false');}}
+ ap(false);
+ if(b)b.addEventListener('click',function(e){e.stopPropagation();ap(!o);});
+ document.addEventListener('click',function(e){if(o&&sh&&!sh.contains(e.target)&&e.target!==b)ap(false);},true);
 })();
 </script>
 </body>
