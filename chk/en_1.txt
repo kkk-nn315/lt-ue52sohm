@@ -1,0 +1,163 @@
+183. Autumn is comfortable.
+184. Winter is cold.
+185. Did you bring an umbrella?
+186. I don't have an umbrella.
+187. The rain stopped.
+188. What's the temperature today?
+189. Dress warmly.
+190. It's hot and humid today.
+191. The forecast says rain tomorrow.
+192. It's pouring outside.
+193. The wind is strong today.
+194. There's a big temperature difference between day and night.
+195. It's raining hard and the road is slippery.
+196. The snow is piled up deep.
+197. I'm going out with an umbrella.
+198. The air isn't very good today.
+199. The cherry blossoms are out.
+200. The leaves are turning red.
+201. The rainy season has started.
+202. I often go to the beach in summer.
+203. This season is perfect for traveling.
+204. The sun is strong, so put on sunscreen.
+205. This winter is colder than usual.
+206. A typhoon is coming.
+207. The sun has set.
+208. It's daylight.
+209. This summer is especially long.
+210. It's raining, but let's go out anyway.
+211. If the weather is nice tomorrow, let's have a picnic in the park.
+212. I heard there will be heavy snow this weekend.
+213. The weather has been changing a lot, so watch out for colds.
+214. In summer, drink plenty of water to avoid heatstroke.
+215. I love snowy mornings the most.
+216. It has rained for days, so the laundry won't dry.
+217. It's the hottest time of the year.
+218. This region has four distinct seasons.
+219. There might be fog tomorrow morning.
+220. I'm happy.
+221. I'm sad.
+222. I'm angry.
+223. I'm tired.
+224. I'm nervous.
+225. Really?
+226. That's great!
+227. What a pity.
+228. You can do it!
+229. Don't worry.
+230. Me too.
+231. I don't know.
+232. Let me think.
+233. I agree.
+234. I disagree.
+235. It's really fun.
+236. I'm bored.
+237. I like this.
+238. I don't like this.
+239. No problem.
+240. How are you feeling today?
+241. I'm not in a good mood today.
+242. What's wrong?
+243. It's nothing. I'm just a little tired.
+244. I've been under a lot of stress lately.
+245. Thanks for listening to me.
+246. I'm happy for you.
+247. I understand how you feel.
+248. Do you want to talk about it?
+249. Take your time. No rush.
+250. I was really moved.
+251. That news was a real shock.
+252. I'm a bit worried.
+253. I don't quite get what you mean.
+254. You're right.
+255. I don't think it's very good.
+256. I think so too.
+257. Is this not okay?
+258. I'm curious about this.
+259. How was your day?
+260. I kind of regret what I said earlier.
+261. To be honest, I didn't believe it at first.
+262. Don't worry about it too much. Tomorrow will be better.
+263. It's hard, but I'll do my best.
+264. You don't have to push yourself.
+265. Talking with you made me feel much better.
+266. Some things are out of our control.
+267. I was disappointed by his attitude.
+268. Today was tough, but it felt rewarding.
+269. No matter what happens, I'll support you.
+270. How much is this?
+271. It's too expensive.
+272. Could you give me a discount?
+273. Do you have a cheaper one?
+274. Can I take a look at this?
+275. I'm just looking.
+276. Do you have a bigger one?
+277. Do you have a smaller one?
+278. Do you have other colors?
+279. Can I try this on?
+280. Where is the fitting room?
+281. I really like this one.
+282. How much is it in total?
+283. Can I pay in cash?
+284. Could I have a bag?
+285. Could I have the receipt?
+286. Thank you. Goodbye.
+287. What is this made of?
+288. Is this fresh?
+289. How much per kilo?
+290. Three, please.
+291. If you lower the price a bit more, I'll buy it.
+292. Is there a discount?
+293. How much of a discount is this?
+294. Let me think about it.
+295. Can I exchange this?
+296. I'd like a refund.
+297. Do you have my size?
+298. This is too big.
+299. This is too small.
+300. It fits perfectly.
+301. How much is each one?
+302. Could you wrap it up?
+303. Can you deliver it?
+304. Do you have a membership card?
+305. This is sold out.
+306. When will it be back in stock?
+307. Does this come in other styles?
+308. The price is fine, but I'd like to look at the colors a bit more.
+309. If I buy two, can you give me a better price?
+310. There's a problem with what I bought.
+311. I bought this yesterday and haven't opened it. Can I get a refund?
+312. When is the expiration date?
+313. Do you have any without additives?
+314. I'd like to buy a gift for a friend.
+315. My budget is limited. Do you have any recommendations?
+316. Thank you. I'll come back once I've decided.
+317. I'd like to order delivery.
+318. Please deliver it to this address.
+319. How long will it take?
+320. Is there a delivery fee?
+321. I'll pay online.
+322. I'll pay on delivery.
+323. Please leave it at the door.
+324. Your delivery is here.
+325. Thank you for your hard work.
+326. When will my order arrive?
+327. I haven't received it yet.
+328. The address is wrong.
+329. I'd like to cancel my order.
+330. I'll have a burger combo.
+331. No onions, please.
+332. Extra sauce, please.
+333. Is there a minimum order?
+334. The delivery driver called to say he's downstairs.
+335. The food has spilled.
+336. One item is missing.
+337. I got the wrong order.
+338. I ordered a piece of clothing online.
+339. How much is shipping?
+340. Will the package arrive today?
+341. Could you track my package?
+342. If I'm not home, please leave it with a neighbor.
+343. Can I change the delivery time?
+344. The item doesn't look like the photo.
+345. Please issue a receipt.

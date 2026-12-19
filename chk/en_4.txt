@@ -1,0 +1,135 @@
+609. I'd like a hairstyle like this photo.
+610. Please trim my bangs.
+611. Short on the sides, longer on top, please.
+612. Is the water temperature okay?
+613. It's too short. I kind of regret it.
+614. I'd like to have this suit dry-cleaned.
+615. Can it be ready by tomorrow?
+616. I'd like to shorten these pants.
+617. The clothes shrank.
+618. It was damaged by your cleaning, so please compensate me.
+619. The faucet keeps leaking.
+620. The toilet is clogged.
+621. The bulb burned out and needs replacing.
+622. The computer won't turn on.
+623. Do I need to replace it with a new one?
+624. Is there a warranty?
+625. When can you come to repair it?
+626. About how many days will the repair take?
+627. Please show me a quote first.
+628. Can I book for tomorrow afternoon?
+629. I'd like to dye my hair a slightly lighter brown, but not too flashy.
+630. The cuffs of this coat are worn out. Could you mend them?
+631. I spilled water on my laptop. Can the data be recovered?
+632. If the repair costs more than a new one, I won't repair it.
+633. It looks like the leak is coming from inside the ceiling.
+634. Do you do house calls? How is the fee calculated?
+635. If I'm not home, can a neighbor let you in?
+636. If it breaks again after this repair, will you fix it for free?
+637. I don't feel well.
+638. I have a headache.
+639. I have a stomachache.
+640. I have a sore throat.
+641. I have a fever.
+642. I have a cough.
+643. I caught a cold.
+644. I'd like to register.
+645. I'd like to see a doctor.
+646. What seems to be the problem?
+647. Since when?
+648. Since yesterday.
+649. Please open your mouth.
+650. Please take a deep breath.
+651. I'm allergic to penicillin.
+652. I'd like some cold medicine.
+653. How do I take this medicine?
+654. Take it three times a day.
+655. Take it after meals.
+656. Please get plenty of rest.
+657. Help!
+658. Please call an ambulance!
+659. I've had diarrhea since last night.
+660. I have no appetite and can't eat anything.
+661. I've been feeling nauseous.
+662. I can't sleep at night.
+663. It hurts when I touch here.
+664. I fell and my ankle is swollen.
+665. Do I need an X-ray?
+666. Do I need an injection?
+667. Do I need to be hospitalized?
+668. How long until I recover?
+669. Are there any side effects?
+670. Can I take this with my other medicine?
+671. Can I get a prescription?
+672. Where is the pharmacy?
+673. I need a medical certificate.
+674. I have insurance.
+675. My friend has collapsed.
+676. Someone is hurt here.
+677. I've had a fever for three days, and fever reducers aren't helping.
+678. My blood pressure is usually high. Could you check whether I can take this medicine?
+679. My symptoms aren't improving, so I'd like a detailed checkup at a larger hospital.
+680. Could you tell me again whether to take it before or after meals?
+681. I don't speak the language well. Could I see a doctor who speaks English?
+682. This patient is having trouble breathing. Please call an ambulance right away.
+683. Is there anything I should be careful about before the surgery?
+684. Hello?
+685. Is this Mr. Wang?
+686. Who's calling?
+687. This is Kim Minsu.
+688. Please hold on.
+689. He's not here right now.
+690. I'll call you back later.
+691. I can't hear you well.
+692. Are you free tomorrow?
+693. What time shall we meet?
+694. Where shall we meet?
+695. How about 3 p.m.?
+696. Okay, that works.
+697. Sorry I'm late.
+698. I'll be there soon.
+699. I'll wait for you at the entrance.
+700. I'd like to book for tomorrow morning.
+701. That time doesn't work for me. Can we change it?
+702. I'd like to postpone our appointment until next week.
+703. I'd like to cancel my appointment.
+704. Could you put me through to Manager Li?
+705. Please tell him I called.
+706. Could I leave a message?
+707. I'll text you.
+708. My phone is almost out of battery.
+709. The signal is bad and I can't hear you.
+710. You have the wrong number.
+711. Let's set another day.
+712. I have other plans on the weekend.
+713. I'll arrive ten minutes early.
+714. There's traffic, so I may be a bit late.
+715. Let's meet online instead.
+716. Please confirm the time.
+717. Sorry to contact you so late. I wanted to confirm our meeting tomorrow.
+718. Something urgent came up, so I may not make it on time.
+719. If it's convenient, could we move the time up by an hour?
+720. He's in a meeting now. I'll have him call you back when it ends.
+721. If there's any change to the booking time, please let me know a day ahead.
+722. The three of us are having dinner this Friday. Can you come?
+723. I'm sorry, something came up, and I might have to cancel.
+724. When you arrive, give me a call and I'll come down to meet you.
+725. I work at a company.
+726. What time do we start work?
+727. What time do we finish work?
+728. I have to work overtime today.
+729. We have a meeting today.
+730. I'm busy.
+731. Please help me.
+732. Okay, I understand.
+733. Do you have any questions?
+734. The teacher is here.
+735. Please open your books.
+736. I didn't understand.
+737. Please explain it again.
+738. We have an exam today.
+739. Did you finish your homework?
+740. I'd like to take a day off.
+741. Let's have lunch together.
+742. Good work today.
+743. When is this report due?

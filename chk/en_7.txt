@@ -1,0 +1,48 @@
+953. After fixing it, please check it once more so the same problem doesn't come back.
+954. Bookings here are full until next week. Are there any cancellations?
+955. I have diarrhea.
+956. My stomach doesn't feel well.
+957. Is there an emergency room nearby?
+958. I've been coughing since yesterday.
+959. How many times a day do I take this medicine?
+960. I sprained my wrist.
+961. Please give me a medical certificate.
+962. The medicine hasn't helped, so I'd like to be examined again.
+963. Does this medicine have side effects? Can I take it before driving?
+964. I started running a fever last night, and it went down a little this morning.
+965. The doctor said I need to stay two days for observation. I'd like to know the cost first.
+966. Is he there, please?
+967. I can't take a call right now.
+968. Let's meet at eight in the evening.
+969. Could you say that again? I can't hear you well on the phone.
+970. Shall we meet tomorrow at three in the afternoon?
+971. I might be ten minutes late. Sorry.
+972. Please leave a message. I'll call you back when I return.
+973. Sorry, I dialed the wrong number.
+974. The meeting has moved to Thursday at ten. Please let everyone know.
+975. Something urgent came up. Can we move today's appointment to next week?
+976. The signal is bad in the subway. I'll call you back as soon as I get out.
+977. About next week's dinner, I'd like to confirm everyone's availability first.
+978. I work at a small company.
+979. I'm leaving work early today.
+980. Teacher, I have a question.
+981. I'll start working in a new department next month.
+982. Is it okay if I give you this report by noon tomorrow?
+983. I don't know how to read this word. Could you teach me?
+984. I'm working overtime today, so I'll probably get home quite late.
+985. I've been put in charge of this project, and I feel a bit of pressure.
+986. If the time of next week's presentation changes, please let me know in advance.
+987. I'd like to take one day of annual leave. How many days ahead do I need to apply?
+988. The final exam counts for forty percent of the grade in this course.
+989. I like drawing.
+990. I rarely watch TV.
+991. Let's go see a movie together.
+992. I'm not a very good swimmer.
+993. What sports do you usually play?
+994. This café is quiet and great for reading.
+995. I started learning guitar last month.
+996. Next time we get a chance, let's go hiking together.
+997. Work has been so busy lately that I have almost no time for what I like.
+998. I'm planning to go take photos at the beach this weekend. Want to come along?
+999. This film is highly rated, but I felt the pace was a little slow.
+1000. It's been a long time, so let's have dinner tonight and catch up slowly.

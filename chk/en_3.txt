@@ -1,0 +1,127 @@
+482. Where is the gate for my connecting flight?
+483. I missed my flight.
+484. Could you rebook me on the next flight?
+485. Where is baggage claim?
+486. Here is my baggage tag.
+487. Where can I rent a car?
+488. Is there an airport bus to the city?
+489. I'd like to buy a local SIM card.
+490. Is there free Wi-Fi at the airport?
+491. Could I have a glass of water?
+492. About what time do we arrive?
+493. Which terminal does my connecting flight leave from?
+494. My flight was canceled due to weather. Could you arrange accommodation?
+495. My suitcase was damaged in transit, and I'd like to file a claim.
+496. I need a lost-baggage report for my insurance claim.
+497. The customs officer asked me to open my suitcase for inspection.
+498. I'll be staying here for two weeks on this business trip.
+499. Is the duty-free shop on the departures level or the arrivals level?
+500. Security takes a while, so let's arrive two hours early.
+501. I have a reservation.
+502. I'd like to check in.
+503. I'd like to check out.
+504. Do you have any rooms available?
+505. How much is it per night?
+506. A single room, please.
+507. A double room, please.
+508. I'll stay for two nights.
+509. What time does breakfast start?
+510. What's the Wi-Fi password?
+511. What floor is the room on?
+512. May I have the room key?
+513. I need a towel.
+514. There's no hot water.
+515. The air conditioner doesn't work.
+516. Please clean my room.
+517. I'd like to stay one more night.
+518. Can I leave my luggage here?
+519. What time is check-out?
+520. Can I have a late check-out?
+521. Does the room rate include breakfast?
+522. Do you have a quieter room?
+523. I'd like to change rooms.
+524. The room next door is too noisy.
+525. The room is a bit dirty.
+526. The bathroom light isn't working.
+527. I locked my key card in the room.
+528. Could you call a taxi for me?
+529. Please give me a wake-up call tomorrow morning.
+530. Is there a good restaurant nearby?
+531. Could you bring me a hair dryer?
+532. I'd like to upgrade to an ocean-view room.
+533. Is there a safe?
+534. I'd like a non-smoking room.
+535. We need two beds.
+536. Could I have one more blanket?
+537. Can I leave my bags at the front desk after check-out?
+538. I booked two nights online, but my reservation doesn't seem to be in the system.
+539. This isn't the room I booked. Please change it to the one I reserved.
+540. If my plans change, can I cancel for free?
+541. There's a charge on my bill I don't recognize. Could you check it?
+542. We're traveling with a child. Could you put us in adjoining rooms?
+543. This guesthouse is conveniently located, but the soundproofing isn't great.
+544. Before checking out, please make sure you haven't left anything behind.
+545. In peak season, it's best to book a month in advance.
+546. I'd like to open an account.
+547. I'd like to withdraw money.
+548. I'd like to make a deposit.
+549. I'd like to exchange money.
+550. What's today's exchange rate?
+551. Please fill out this form.
+552. Please sign here.
+553. Please show your ID.
+554. Please wait a moment.
+555. I'd like to send this package.
+556. How much to send it to Korea?
+557. How long will it take?
+558. I'd like to mail a letter.
+559. Please put a stamp on it.
+560. I'd like to get a bank card.
+561. I forgot my PIN.
+562. The ATM is out of order.
+563. Do I need an appointment?
+564. What's my number?
+565. I'd like to make a transfer.
+566. How much is the transfer fee?
+567. The machine kept my card.
+568. I'd like to report my card lost.
+569. I'd like to check my account balance.
+570. I'd like to sign up for mobile banking.
+571. What documents do I need?
+572. I'd like to get a residence certificate.
+573. Which counter is it?
+574. I'm here to pick up a package.
+575. This is my pickup notice.
+576. Can I send it by registered mail?
+577. Please weigh it for me.
+578. Please write the recipient's address here.
+579. I'd like to apply for a passport.
+580. How long does the process take?
+581. Is my paperwork complete?
+582. I'd like to open an account I can use abroad. Are there any requirements?
+583. I'd like to find out why this transfer hasn't arrived yet.
+584. There's a charge on my credit card that I didn't make, and I'd like to dispute it.
+585. This document needs a certified translation. Where can I get that done?
+586. Do I have to apply in person, or can someone apply on my behalf?
+587. This package contains fragile items, so please handle it with care.
+588. I missed my appointment time. Can I reschedule for next week?
+589. After the procedure, could you mail the certificate to me?
+590. I'm not familiar with the procedure. Could you walk me through it step by step?
+591. I'd like a haircut.
+592. Please cut it short.
+593. Just a little off, please.
+594. I'd like a perm.
+595. I'd like to dye my hair.
+596. Is this okay?
+597. It looks good, thank you.
+598. I'd like to have this cleaned.
+599. When can I pick it up?
+600. Will this stain come out?
+601. My phone is broken.
+602. The screen is cracked.
+603. The battery drains quickly.
+604. Can you fix it?
+605. How much will the repair cost?
+606. The heel came off.
+607. The zipper is broken.
+608. I'd like a receipt.

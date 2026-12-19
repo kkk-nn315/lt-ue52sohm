@@ -1,0 +1,182 @@
+1. Welcome!
+2. How many in your party?
+3. Two, please.
+4. This way, please.
+5. Could I see the menu, please?
+6. Could I have some water?
+7. I'm ready to order.
+8. I'll have this.
+9. What do you recommend?
+10. One coffee, please.
+11. Hot or iced?
+12. Iced, please.
+13. For here, please.
+14. To go, please.
+15. Could you pack this up to go?
+16. Not spicy, please.
+17. Is it spicy?
+18. It's delicious!
+19. Another glass of water, please.
+20. Could we have the check, please?
+21. Do you take cards?
+22. Thank you, that was great.
+23. Excuse me.
+24. Fried rice, please.
+25. Two bowls of noodles, please.
+26. Do you have vegetarian dishes?
+27. What time do you close?
+28. I'd like to book a table for two at seven tonight.
+29. Do you have a table by the window?
+30. How long is the wait?
+31. What is this?
+32. No cilantro, please.
+33. Less salt, please.
+34. I'm allergic to peanuts.
+35. What drinks do you have?
+36. An iced Americano, please.
+37. Could I have some more sugar?
+38. How is this dish?
+39. The food is really good.
+40. Anything else?
+41. That's all, thanks.
+42. Our food hasn't come yet.
+43. This isn't what I ordered.
+44. Could I have chopsticks?
+45. Could I have a napkin?
+46. The soup is too salty.
+47. Could you heat this up again?
+48. Separate checks, please.
+49. It's on me today.
+50. Here's your change.
+51. Would you like a receipt?
+52. Could you give us a few minutes before we order?
+53. Is there meat in this dish? I don't eat meat.
+54. One of the dishes we ordered is missing.
+55. Could we move to a quieter table?
+56. What is this place known for?
+57. I'm full. Could I take the rest to go?
+58. Where is the restroom?
+59. What is today's special?
+60. Can you make this not spicy?
+61. There are four of us. Can we push the tables together?
+62. Hello!
+63. Good morning.
+64. Good evening.
+65. Good night.
+66. How are you?
+67. I'm good. And you?
+68. Long time no see.
+69. My name is Minsu Kim.
+70. What's your name?
+71. Nice to meet you.
+72. I'm Korean.
+73. Where are you from?
+74. How old are you?
+75. I'm thirty years old.
+76. I'm a student.
+77. I work at a company.
+78. Thank you.
+79. You're welcome.
+80. I'm sorry.
+81. It's okay.
+82. Goodbye!
+83. See you tomorrow.
+84. Could you say that again?
+85. Please speak more slowly.
+86. I don't understand.
+87. I don't speak very well.
+88. Do you speak English?
+89. I live in Seoul.
+90. Where do you live?
+91. What do you do for work?
+92. I work at a school.
+93. What are your hobbies?
+94. I like watching movies.
+95. There are four people in my family.
+96. Do you have any siblings?
+97. I'm an only child.
+98. This is my friend.
+99. I look forward to working with you.
+100. I've been busy lately.
+101. Have you eaten yet?
+102. How did you get here?
+103. Welcome. Please come in.
+104. Good luck!
+105. Take care.
+106. Let me introduce myself. I'm Minsu Kim, and I study history at university.
+107. Could I have your contact information?
+108. Want to add each other on a messaging app?
+109. I should get going. Let's talk again next time.
+110. You speak very well.
+111. It's my first time here.
+112. How did you meet him?
+113. I've lived here for three years.
+114. What do you usually do on weekends?
+115. I'm glad I met you.
+116. Sorry I'm late.
+117. Sorry to keep you waiting.
+118. This is my home.
+119. My father is at home.
+120. My mother is cooking.
+121. I have an older brother.
+122. I have a younger sister.
+123. My grandparents live in the countryside.
+124. Our home has three rooms.
+125. This is the living room.
+126. The kitchen is over there.
+127. The bathroom is upstairs.
+128. Please come in and have a seat.
+129. We have a cat.
+130. I'm going home.
+131. I'm home.
+132. Welcome home.
+133. Please turn on the light.
+134. Please close the door.
+135. I'm hungry.
+136. I'm thirsty.
+137. I'm sleepy.
+138. Dinner is ready!
+139. Who is cooking today?
+140. I'll wash the dishes.
+141. Please take out the trash.
+142. I'm going to clean my room.
+143. The washing machine is broken.
+144. The air conditioner is too cold.
+145. Can I open the window?
+146. My home is close to the subway station.
+147. How much is the rent per month?
+148. I'd like to rent a small place.
+149. The upstairs neighbors are noisy.
+150. My neighbors are kind.
+151. The light doesn't work.
+152. I left my keys at home.
+153. Please turn the music down.
+154. I rest at home on weekends.
+155. Let's watch TV together.
+156. Let's eat at home today.
+157. Please put the dirty clothes in the washing machine.
+158. What time does your family usually have dinner?
+159. I live with my parents.
+160. Our family cleans the house together every weekend.
+161. We moved into a new house.
+162. The utility bills are high this month.
+163. The kitchen faucet is leaking.
+164. Please help me carry this box upstairs.
+165. There's nothing in the fridge, so I need to go grocery shopping.
+166. The house is a mess. I need to tidy up.
+167. In my family, we traditionally eat together at New Year.
+168. I'd like to be alone and quiet for a while.
+169. Everyone's home, so let's eat.
+170. The weather is nice today.
+171. It's hot today.
+172. It's cold today.
+173. It's raining.
+174. It's snowing.
+175. It's windy.
+176. It's cool.
+177. It's cloudy.
+178. The sun is out.
+179. Will it rain tomorrow?
+180. How's the weather tomorrow?
+181. I like spring.
+182. Summer is hot.

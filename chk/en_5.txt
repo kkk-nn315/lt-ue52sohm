@@ -1,0 +1,113 @@
+744. I'll get it to you by tomorrow, for sure.
+745. I need to check a little more.
+746. Please email the file to me.
+747. How is this project going?
+748. I'm visiting a client this afternoon.
+749. The meeting has been moved to 2 p.m.
+750. I'm heading to a meeting. I'll be right back.
+751. I'd like to take a compensatory day off this week.
+752. Teacher, may I ask a question?
+753. I don't really know how to solve this one.
+754. The homework is due next week.
+755. Our group is preparing the presentation together.
+756. What time does the library close?
+757. I'd like to apply for a scholarship.
+758. I get along well with my coworkers.
+759. You look tired today.
+760. Please stamp it here.
+761. Leave must be requested in advance.
+762. I'm changing jobs next month.
+763. I'd like to hear everyone's opinion on this project.
+764. Time is tight, so we need to decide the priorities first.
+765. This mistake is my responsibility, and I'll fix it as soon as possible.
+766. Professor, I'm very interested in this topic. Would you be willing to be my advisor?
+767. I have a few questions to confirm about the salary and working hours.
+768. My performance review for this month is out, and I'd like to talk with you about it.
+769. School rules require the report to be submitted before the final exam.
+770. I like listening to music.
+771. I like sports.
+772. I like playing soccer.
+773. I like reading.
+774. I like cooking.
+775. I like traveling.
+776. What do you do on weekends?
+777. Let's go together.
+778. Would you like to come along?
+779. Sure, I'd like to go too.
+780. It was fun.
+781. Let's take a photo.
+782. Do you have a partner?
+783. She is my best friend.
+784. Can you play the guitar?
+785. Let's go get a coffee.
+786. What do you usually do at home?
+787. I've been really into hiking lately.
+788. I go to the gym once a week.
+789. What kind of movies do you like?
+790. This movie is worth watching.
+791. I went to a concert with a friend yesterday.
+792. Let's go camping together next time.
+793. I studied piano for three years.
+794. I want to learn a new language.
+795. I haven't seen my old friend in a long time.
+796. It's been a long time!
+797. How have you been lately?
+798. Let's exchange contacts.
+799. I had a great time today. Thank you.
+800. I'd like to relax at the beach this weekend.
+801. I want to get a puppy.
+802. This cafe has a nice atmosphere.
+803. Let's go see a movie tonight.
+804. I recommend this book.
+805. I've loved drawing since I was a kid, and I still draw a picture or two every week.
+806. Even though work is busy, I try to make time for what I love.
+807. A friend recommended a documentary recently, and it gave me a lot to think about.
+808. Traveling alone has its own freedom, and going with friends has a different kind of fun.
+809. We haven't gotten together in a while. How about a meal this weekend?
+810. I've always wanted to learn to make desserts, but I never have time to start.
+811. If you're interested, I'll take you to the bookstore I often go to next time.
+812. I'd like to order a coffee.
+813. Could I get a clean set of utensils?
+814. This is delicious.
+815. Are pets allowed in here?
+816. Do you have any dishes without peanuts?
+817. There are four of us. Do you have a table for four?
+818. No sugar in the coffee, please.
+819. Do you have something for kids?
+820. Our food is taking a while. Could you check on it?
+821. I ordered the non-spicy one, but I think this is the wrong dish.
+822. We're celebrating a birthday. Could you prepare a small cake?
+823. Did you sleep well last night?
+824. I just moved to this city.
+825. Today is my birthday.
+826. What's your Chinese zodiac sign?
+827. Where's your hometown?
+828. It's my first time in this country.
+829. I've been studying Chinese for two years.
+830. How do you write your name?
+831. I work at a university, mostly handling student counseling.
+832. Nice to meet you. I hope we can stay in touch.
+833. I have two younger siblings, and I'm the eldest.
+834. This is the key to my house.
+835. Please come in.
+836. This is my room.
+837. We have a dog at home.
+838. I get up at seven every morning.
+839. After dinner, the whole family watches TV together.
+840. Our place is on the fifth floor, and there's no elevator.
+841. On weekends, we clean the house together.
+842. My parents live in the countryside, and I visit them once a month.
+843. We're planning to move somewhere closer to work next year.
+844. When I was little, I often lived in this house with my grandmother.
+845. It's a little cold today.
+846. It's snowing outside.
+847. I like autumn.
+848. The sun has come out.
+849. It might rain tomorrow, so take an umbrella.
+850. It's been very windy these past few days.
+851. Summer is hot and humid, which is hard to bear.
+852. Spring has come, and the flowers are blooming.
+853. The forecast says a typhoon is coming this weekend, so we'd better change our plans.
+854. Winters here are very cold, and temperatures can drop to minus ten.
+855. There was heavy rain last night, and there are puddles all over the road.
+856. I'm a little angry.

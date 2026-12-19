@@ -1,0 +1,136 @@
+346. I'd like to use a coupon.
+347. Your order is confirmed.
+348. Can I schedule delivery for tomorrow?
+349. I'd like to exchange it.
+350. When will the refund arrive?
+351. My order hasn't arrived after a week. Could you check on it?
+352. The item arrived damaged. I'd like to request a return.
+353. Please leave the delivery at the door and don't ring the bell.
+354. I'd like to change the delivery address of this order to my office.
+355. Can this item be returned within seven days with no reason?
+356. I'll give you five stars on the delivery app.
+357. It's raining today, so delivery may be a little late.
+358. Please check the order to make sure nothing is missing.
+359. This place delivers fast and the food is good.
+360. Please send the receipt together with the item.
+361. Excuse me, where is the subway station?
+362. Where is the bank?
+363. Is it far from here?
+364. It's close.
+365. It's far.
+366. Go straight.
+367. Turn left.
+368. Turn right.
+369. It's up ahead.
+370. It's behind.
+371. It's next to it.
+372. It's across the street.
+373. How many minutes on foot?
+374. I'm lost.
+375. Where am I?
+376. Could you show me on the map?
+377. Thanks for telling me.
+378. Where is the convenience store?
+379. How do I get to the train station?
+380. Walk along this road for about five minutes.
+381. Turn left at the intersection.
+382. It's right after the traffic light.
+383. It's right next to that building.
+384. You can take a bus.
+385. It's too far to walk. A taxi would be better.
+386. I want to go to this address. Could you take a look?
+387. Is there a restroom nearby?
+388. Which way is the exit?
+389. I took the wrong road.
+390. Could you tell me the directions once more?
+391. What time does that shop open?
+392. Is there a cafe nearby?
+393. Go back a little.
+394. Please stop here.
+395. It's about a ten-minute walk.
+396. Walk north from here.
+397. Turn right when you see the convenience store.
+398. We're here. This is the place.
+399. What's the easiest way to get from here to the city center?
+400. Go to the second intersection and turn right, and you'll see it.
+401. This is a one-way street, so watch your direction.
+402. I'm looking for a pharmacy. Is there one nearby?
+403. The location on my phone's map seems wrong.
+404. This road is dark at night, so please be careful.
+405. From that intersection, go about two hundred meters more.
+406. If you can't find it, give me a call.
+407. Is there a direct bus from here to the airport?
+408. How long will it take if I walk there alone?
+409. To this address, please.
+410. How much to the airport?
+411. Please use the meter.
+412. Please hurry.
+413. Please drive slowly.
+414. I'll get off here.
+415. I'd like to buy a ticket.
+416. One ticket to the city center, please.
+417. How much is the ticket?
+418. Where does this train go?
+419. What's the next station?
+420. Is this seat taken?
+421. Please take this seat.
+422. Where is the bus stop?
+423. Does this bus go to the train station?
+424. I took the wrong one.
+425. Please wait a moment.
+426. We've arrived.
+427. Where do I transfer?
+428. What time is the last train?
+429. Is this train express or local?
+430. I'll use my transit card.
+431. My card balance is low.
+432. I'd like to top up my card.
+433. Please stop at the intersection ahead.
+434. Could you open the trunk?
+435. Keep the change.
+436. There's traffic. How long will it take?
+437. Please take the shortest route.
+438. I'm getting off at the next stop.
+439. Excuse me, I'm getting off.
+440. This is a priority seat.
+441. Please transfer to Line 2 at the next station.
+442. I left something on the train.
+443. Where is the lost and found?
+444. How many people can ride?
+445. I want to take a taxi to the hospital.
+446. I called a car on the ride app.
+447. This is the license plate number.
+448. Please fasten your seat belt.
+449. Which line should I take to City Hall, and where do I get off?
+450. It's rush hour, so a taxi might be slower than the subway.
+451. I missed my stop. How do I get back?
+452. This train is delayed. How long until it arrives?
+453. If you leave something behind when getting off, ask at the station office.
+454. Is a monthly pass cheaper than buying a ticket each time?
+455. Driver, please stop in front of the convenience store ahead.
+456. This route runs less often on weekends.
+457. It's my first time here, so I'm not familiar with the transit yet.
+458. I'd like to check in.
+459. This is my passport.
+460. This is my plane ticket.
+461. I have one bag to check.
+462. I'd like a window seat.
+463. I'd like an aisle seat.
+464. Where is the boarding gate?
+465. What time do we board?
+466. The flight is delayed.
+467. My luggage hasn't come out.
+468. My luggage is lost.
+469. I'd like to exchange money.
+470. How do I fill out the arrival card?
+471. Please show your passport.
+472. What's the purpose of your visit?
+473. I'm here as a tourist.
+474. I'll stay for five days.
+475. I have nothing to declare.
+476. Is this bag overweight?
+477. How much extra if it's overweight?
+478. Can I carry this on board?
+479. Can't I bring liquids on the plane?
+480. Could I change to a seat toward the front?
+481. I only have an hour for my connection.

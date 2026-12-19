@@ -1,0 +1,96 @@
+857. I'm a little nervous.
+858. I didn't sleep well last night.
+859. That's a good idea.
+860. I'm not in a good mood today, and I don't feel like talking.
+861. I was so surprised to hear the news.
+862. You look tired. Why don't you take a break?
+863. You can talk to me anytime.
+864. When I think about next month's exam, I can't sleep.
+865. Even though things aren't going well, I don't want to give up like this.
+866. I really appreciate your understanding.
+867. How much are these apples?
+868. I'd like to buy a T-shirt.
+869. Do you have this in a bigger size?
+870. A smaller one, please.
+871. This piece is a bit darker than in the photo.
+872. Could you show me the shoes in the window?
+873. I don't have enough cash. Can I pay in two parts?
+874. How is the quality of this brand?
+875. I'd like to buy a practical gift for my parents. Do you have any recommendations?
+876. This shrank after one wash. Can I return it?
+877. Please write the date clearly on the receipt. I may need to claim it as an expense.
+878. I'd like to order a pizza.
+879. Please deliver it to the third floor.
+880. Please put the sauce on the side.
+881. Please add a drink too.
+882. Could I add one bowl of rice?
+883. The delivery person got lost and called to ask my exact location.
+884. Please note in the comments that it shouldn't be too spicy.
+885. I've already paid. Why does it still show as unpaid?
+886. I wrote "no onions" in the order notes, but the burger still has onions.
+887. If it doesn't arrive within thirty minutes, I'll cancel the order.
+888. I picked the wrong address when ordering. Can the order still be changed?
+889. Is there a convenience store nearby?
+890. It's another hundred meters.
+891. Turn right up ahead.
+892. How long does it take to walk from here?
+893. I think I took the wrong road. Could you show me the map?
+894. The post office is just past the traffic light.
+895. Does this road lead to the train station?
+896. I don't know the way well on my own. Could you take me there?
+897. To the museum from here, which is faster, walking or taking the bus?
+898. The map shows it's nearby, but I can't find the entrance.
+899. Is there a place near here where I can exchange money?
+900. Does this bus go to the airport?
+901. Where is the subway station?
+902. Please stop at the next intersection.
+903. Does this train stop at City Hall station?
+904. I'd like a ticket to the city center.
+905. This bus is full. Shall we wait for the next one?
+906. I left something in the taxi.
+907. How far is the walk for the transfer, and do I have to exit the gates?
+908. Traffic is terrible at rush hour, so the subway is safer.
+909. My transit card balance is low. Where can I top it up?
+910. Please charge by the meter and don't take a longer route.
+911. Please put your suitcase on the scale.
+912. I've lost my boarding pass.
+913. I'd like to change to an aisle seat.
+914. What time does boarding start?
+915. Where is the duty-free shop?
+916. The flight is delayed. What time does it take off?
+917. Please switch your phone to airplane mode.
+918. My bag hasn't come out on the belt. Where should I ask?
+919. Because of the delay I'll miss my connection. Could you rebook me?
+920. Do I need to fill out this form when entering the country?
+921. I'm here as a tourist and plan to stay for a week.
+922. I'd like to book a twin room.
+923. Two room keys, please.
+924. What time does the pool close?
+925. The air conditioner in my room is broken. Could you take a look?
+926. Could I have one more towel?
+927. Is there a hair dryer in the room?
+928. I'd like to extend by one night. Is a room available?
+929. We booked an ocean view, but we were given a room facing the parking lot.
+930. Could you recommend a good restaurant nearby?
+931. The room next door is too noisy. Could you change my room?
+932. There's a charge on the bill for something I didn't use. Could you check it?
+933. I'd like to send a package.
+934. I'd like to get a new bank card.
+935. How much is one stamp?
+936. I'd like to register as a foreign resident.
+937. How long will this transfer take to arrive?
+938. The ATM kept my card. What should I do?
+939. What documents do I need to bring for this procedure?
+940. My visa is about to expire. What are the requirements for an extension?
+941. I'd like to switch this bill to automatic payment. How do I set it up?
+942. Please issue an employment certificate. I need to submit it to the bank.
+943. I'm sending this package abroad. How is customs duty calculated?
+944. Just trim the bangs a little.
+945. A shampoo, please.
+946. When can I pick up this clothing?
+947. I'd like to dye it a slightly darker brown.
+948. The zipper on these pants is broken. Can you fix it?
+949. This one needs dry cleaning, please.
+950. My phone screen cracked. How much is the repair?
+951. My hair is fine and soft, so perms tend to fall flat. Is there anything I can do?
+952. This coat is wool. Can it be washed in water, or only dry-cleaned?
