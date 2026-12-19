@@ -111,8 +111,85 @@ select{font-size:13px;padding:4px 6px;border-radius:8px;border:1px solid var(--l
 
 #langs{margin-bottom:8px;align-items:center}
 </style>
+<style id="dsg">
+/* 디자인 2026-12: 밝은 바탕+어두운 글씨를 기본으로, 큰 터치 영역, 글자 크기 선택 */
+:root{--bg:#f7f6f2;--card:#fff;--ink:#17171b;--sub:#4d4e55;--line:#d8d7d0;--acc:#1c4fc4;--accbg:#e6ecfb;--ok:#13703c;--okbg:#dff2e6;--bad:#b32626;--badbg:#fae3e3;--sh:0 1px 2px rgba(20,20,30,.05),0 6px 18px rgba(20,20,30,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121214;--card:#1d1d21;--ink:#f4f3ee;--sub:#b4b3ab;--line:#34343a;--acc:#9ab8ff;--accbg:#232c47;--ok:#7bdca4;--okbg:#18301f;--bad:#ff9a9a;--badbg:#3a2020;--sh:none}}
+:root[data-theme=dark]{--bg:#121214;--card:#1d1d21;--ink:#f4f3ee;--sub:#b4b3ab;--line:#34343a;--acc:#9ab8ff;--accbg:#232c47;--ok:#7bdca4;--okbg:#18301f;--bad:#ff9a9a;--badbg:#3a2020;--sh:none}
+html[data-fs=big] body{zoom:1.22}
+body{font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{padding:14px 14px 48px}
+h1{font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.card,.bigc,.lvc{box-shadow:var(--sh);border-radius:18px}
+.card{padding:8px 16px}
+.bigc{padding:22px 20px}
+.bigc b{font-size:24px}
+.bigc span{font-size:15px}
+.lvc{padding:16px 18px}
+.lvn{font-size:20px}
+.lvd{font-size:14px}
+.lvk{font-size:14px;padding:5px 12px}
+.chip{min-height:44px;padding:9px 16px;font-size:16px}
+.tab{min-height:48px;font-size:15px;padding:10px 4px;border-radius:12px}
+.tab.on,.btn.pri,.chip.on{box-shadow:0 2px 8px rgba(28,79,196,.25)}
+.chip.on{box-shadow:none;font-weight:700}
+.opts{font-size:15px;gap:10px 16px}
+.opts label{min-height:40px;gap:8px}
+.opts input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+select{font-size:15px;min-height:42px;padding:6px 10px;border-radius:10px}
+.btn{min-height:52px;font-size:17px;border-radius:14px}
+.btn.big{font-size:20px;min-height:58px}
+.cnt{font-size:15px}
+.mini{min-height:42px;padding:8px 14px;font-size:15px}
+.back{font-size:17px;min-height:44px;padding:8px 4px}
+.row{padding:16px 0}
+.main{font-size:23px}
+.rd{font-size:15px}
+.tag{width:40px;font-size:14px;padding:4px 0}
+.spk{width:48px;height:48px;font-size:18px}
+.q{font-size:28px}
+.qs{font-size:15px}
+.ans{font-size:19px;padding:15px 16px;min-height:52px;border-radius:14px}
+.score{font-size:15px}
+.repc{padding:20px 14px 18px}
+.repno{font-size:32px}
+.repno small{font-size:16px}
+.repth{font-size:14px}
+.repko{font-size:26px;line-height:1.35}
+.repmain{font-size:38px;line-height:1.3}
+.reprd{font-size:19px}
+.rephg{font-size:21px}
+.repen{font-size:15px}
+.repst{font-size:15px;padding:7px 16px}
+.bar{height:7px}
+.hint{font-size:14px;line-height:1.6}
+.xt{width:34px;font-size:13px}
+.xm{font-size:19px}
+.xs{font-size:14px}
+.hq{font-size:22px}
+.foot{font-size:14px;margin-top:20px}
+.lnk{font-size:14px;display:inline-block;padding:8px 0}
+.tin{font-size:19px;min-height:52px}
+.comp{font-size:32px}
+.cand{min-height:48px;font-size:24px}
+.mbox{font-size:15px;line-height:1.7}
+.mx{width:44px;height:44px}
+h1{word-break:keep-all}
+#langs>*:first-child,.chips>.lab,.chips>span:first-child{white-space:nowrap}
+#langs{align-items:center;gap:8px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on,:root:not([data-theme=light]) .btn.pri{color:#0c1430}}
+:root[data-theme=dark] .tab.on,:root[data-theme=dark] .btn.pri{color:#0c1430}
+#langs{flex-wrap:wrap;overflow:visible}
+.opts label{white-space:nowrap}
+.opts label:has(#rpat){flex:1 1 100%}
+.opts label:has(#rpat) select{flex:1;min-width:0}
+.nav .btn{white-space:nowrap;padding:12px 6px}
+#langs .chip{padding:9px 11px;font-size:15px}
+#langs{gap:6px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
 <div class="wrap">
-<div class="top"><h1 id="h1">한·중·일·영·베 일상회화 반복학습</h1><button class="mini" id="homeBtn" data-home="1" style="display:none">처음으로</button></div>
+<div class="top"><h1 id="h1">한·중·일·영·베 일상회화 반복학습</h1><button class="mini" id="homeBtn" data-home="1" style="display:none">처음으로</button><button class="mini" id="fsb" type="button" aria-label="글자 크기 바꾸기">글자 크게</button></div>
 <div class="chips" id="langs"></div><div class="tabs" id="tabs"></div>
 <div class="chips" id="chips"></div>
 <div class="opts" id="opts"></div>
@@ -5659,7 +5736,7 @@ function startStudy(){
 function resetAll(){repStop();S.idx=0;S.rev={};S.q=null;P.d=null;W.d=null;buildList();}
 document.addEventListener('mousedown',e=>{if(e.target.closest('[data-cand],[data-wdel],[data-wclr]'))e.preventDefault();});
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tab],[data-theme],[data-rep],[data-go],[data-say],[data-rev],[data-pick],[data-next],[data-home],[data-kind],[data-step],[data-exam],[data-lvl],[data-type],[data-ps],[data-ppick],[data-pnext],[data-cand],[data-wcheck],[data-glang],[data-nsay],[data-ndel],[data-nstart],[data-wpyclr],[data-wtclr],[data-wnext],[data-wdel],[data-wclr],[data-whint],[data-ws],[data-lic],[data-close]');
+ const t=e.target.closest('[data-tab],[data-theme]:not(:root),[data-rep],[data-go],[data-say],[data-rev],[data-pick],[data-next],[data-home],[data-kind],[data-step],[data-exam],[data-lvl],[data-type],[data-ps],[data-ppick],[data-pnext],[data-cand],[data-wcheck],[data-glang],[data-nsay],[data-ndel],[data-nstart],[data-wpyclr],[data-wtclr],[data-wnext],[data-wdel],[data-wclr],[data-whint],[data-ws],[data-lic],[data-close]');
  if(!t){if(e.target.id==='modal')closeLic();return;}
  const ds=t.dataset;
  if(ds.lic!==undefined){e.preventDefault();openLic();}
@@ -5780,7 +5857,7 @@ window.__mc=function(c){try{if(c==='play'&&R.on)return;if(c==='pause'&&!R.on)ret
 
 /* ---------- 화면 테마(자동·어둡게·밝게) ---------- */
 const THN={auto:'자동',dark:'어둡게',light:'밝게'};
-let THEME='auto';try{const q=localStorage.getItem('lang-wkk-theme');if(THN[q])THEME=q;}catch(e){}
+let THEME='light';try{const q=localStorage.getItem('lang-wkk-theme');if(THN[q])THEME=q;}catch(e){}
 function applyTheme(){
  const r=document.documentElement;
  if(THEME==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',THEME);
@@ -5827,6 +5904,16 @@ document.addEventListener('click',e=>{
  try{stopCur();}catch(x){}
  speak(String(d[l.i]).replace(/\(.*?\)/g,'').replace(/~/g,''),{zh:'zh-CN',ja:'ja-JP',en:'en-US',vi:'vi-VN'}[R.lang]||'en-US');
 });
+</script>
+<script>
+/* 글자 크기: 보통 / 크게 (기기에 저장) */
+(function(){
+ var KEY='lang-wkk-fs',fs='norm';
+ try{var q=localStorage.getItem(KEY);if(q==='big')fs=q;}catch(e){}
+ function ap(){document.documentElement.setAttribute('data-fs',fs);var b=document.getElementById('fsb');if(b)b.textContent=fs==='big'?'글자 보통':'글자 크게';}
+ ap();
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#fsb');if(!b)return;e.preventDefault();fs=fs==='big'?'norm':'big';try{localStorage.setItem(KEY,fs);}catch(x){}ap();});
+})();
 </script>
 </body>
 </html>
