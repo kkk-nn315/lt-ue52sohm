@@ -1,3 +1,46 @@
+439. Excuse me, I'm getting off.
+440. This is a priority seat.
+441. Please transfer to Line 2 at the next station.
+442. I left something on the train.
+443. Where is the lost and found?
+444. How many people can ride?
+445. I want to take a taxi to the hospital.
+446. I called a car on the ride app.
+447. This is the license plate number.
+448. Please fasten your seat belt.
+449. Which line should I take to City Hall, and where do I get off?
+450. It's rush hour, so a taxi might be slower than the subway.
+451. I missed my stop. How do I get back?
+452. This train is delayed. How long until it arrives?
+453. If you leave something behind when getting off, ask at the station office.
+454. Is a monthly pass cheaper than buying a ticket each time?
+455. Driver, please stop in front of the convenience store ahead.
+456. This route runs less often on weekends.
+457. It's my first time here, so I'm not familiar with the transit yet.
+458. I'd like to check in.
+459. This is my passport.
+460. This is my plane ticket.
+461. I have one bag to check.
+462. I'd like a window seat.
+463. I'd like an aisle seat.
+464. Where is the boarding gate?
+465. What time do we board?
+466. The flight is delayed.
+467. My luggage hasn't come out.
+468. My luggage is lost.
+469. I'd like to exchange money.
+470. How do I fill out the arrival card?
+471. Please show your passport.
+472. What's the purpose of your visit?
+473. I'm here as a tourist.
+474. I'll stay for five days.
+475. I have nothing to declare.
+476. Is this bag overweight?
+477. How much extra if it's overweight?
+478. Can I carry this on board?
+479. Can't I bring liquids on the plane?
+480. Could I change to a seat toward the front?
+481. I only have an hour for my connection.
 482. Where is the gate for my connecting flight?
 483. I missed my flight.
 484. Could you rebook me on the next flight?
@@ -69,59 +112,3 @@
 550. What's today's exchange rate?
 551. Please fill out this form.
 552. Please sign here.
-553. Please show your ID.
-554. Please wait a moment.
-555. I'd like to send this package.
-556. How much to send it to Korea?
-557. How long will it take?
-558. I'd like to mail a letter.
-559. Please put a stamp on it.
-560. I'd like to get a bank card.
-561. I forgot my PIN.
-562. The ATM is out of order.
-563. Do I need an appointment?
-564. What's my number?
-565. I'd like to make a transfer.
-566. How much is the transfer fee?
-567. The machine kept my card.
-568. I'd like to report my card lost.
-569. I'd like to check my account balance.
-570. I'd like to sign up for mobile banking.
-571. What documents do I need?
-572. I'd like to get a residence certificate.
-573. Which counter is it?
-574. I'm here to pick up a package.
-575. This is my pickup notice.
-576. Can I send it by registered mail?
-577. Please weigh it for me.
-578. Please write the recipient's address here.
-579. I'd like to apply for a passport.
-580. How long does the process take?
-581. Is my paperwork complete?
-582. I'd like to open an account I can use abroad. Are there any requirements?
-583. I'd like to find out why this transfer hasn't arrived yet.
-584. There's a charge on my credit card that I didn't make, and I'd like to dispute it.
-585. This document needs a certified translation. Where can I get that done?
-586. Do I have to apply in person, or can someone apply on my behalf?
-587. This package contains fragile items, so please handle it with care.
-588. I missed my appointment time. Can I reschedule for next week?
-589. After the procedure, could you mail the certificate to me?
-590. I'm not familiar with the procedure. Could you walk me through it step by step?
-591. I'd like a haircut.
-592. Please cut it short.
-593. Just a little off, please.
-594. I'd like a perm.
-595. I'd like to dye my hair.
-596. Is this okay?
-597. It looks good, thank you.
-598. I'd like to have this cleaned.
-599. When can I pick it up?
-600. Will this stain come out?
-601. My phone is broken.
-602. The screen is cracked.
-603. The battery drains quickly.
-604. Can you fix it?
-605. How much will the repair cost?
-606. The heel came off.
-607. The zipper is broken.
-608. I'd like a receipt.

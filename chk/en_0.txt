@@ -161,22 +161,3 @@
 161. We moved into a new house.
 162. The utility bills are high this month.
 163. The kitchen faucet is leaking.
-164. Please help me carry this box upstairs.
-165. There's nothing in the fridge, so I need to go grocery shopping.
-166. The house is a mess. I need to tidy up.
-167. In my family, we traditionally eat together at New Year.
-168. I'd like to be alone and quiet for a while.
-169. Everyone's home, so let's eat.
-170. The weather is nice today.
-171. It's hot today.
-172. It's cold today.
-173. It's raining.
-174. It's snowing.
-175. It's windy.
-176. It's cool.
-177. It's cloudy.
-178. The sun is out.
-179. Will it rain tomorrow?
-180. How's the weather tomorrow?
-181. I like spring.
-182. Summer is hot.

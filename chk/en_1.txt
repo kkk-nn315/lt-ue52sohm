@@ -1,3 +1,22 @@
+164. Please help me carry this box upstairs.
+165. There's nothing in the fridge, so I need to go grocery shopping.
+166. The house is a mess. I need to tidy up.
+167. In my family, we traditionally eat together at New Year.
+168. I'd like to be alone and quiet for a while.
+169. Everyone's home, so let's eat.
+170. The weather is nice today.
+171. It's hot today.
+172. It's cold today.
+173. It's raining.
+174. It's snowing.
+175. It's windy.
+176. It's cool.
+177. It's cloudy.
+178. The sun is out.
+179. Will it rain tomorrow?
+180. How's the weather tomorrow?
+181. I like spring.
+182. Summer is hot.
 183. Autumn is comfortable.
 184. Winter is cold.
 185. Did you bring an umbrella?
@@ -126,38 +145,3 @@
 308. The price is fine, but I'd like to look at the colors a bit more.
 309. If I buy two, can you give me a better price?
 310. There's a problem with what I bought.
-311. I bought this yesterday and haven't opened it. Can I get a refund?
-312. When is the expiration date?
-313. Do you have any without additives?
-314. I'd like to buy a gift for a friend.
-315. My budget is limited. Do you have any recommendations?
-316. Thank you. I'll come back once I've decided.
-317. I'd like to order delivery.
-318. Please deliver it to this address.
-319. How long will it take?
-320. Is there a delivery fee?
-321. I'll pay online.
-322. I'll pay on delivery.
-323. Please leave it at the door.
-324. Your delivery is here.
-325. Thank you for your hard work.
-326. When will my order arrive?
-327. I haven't received it yet.
-328. The address is wrong.
-329. I'd like to cancel my order.
-330. I'll have a burger combo.
-331. No onions, please.
-332. Extra sauce, please.
-333. Is there a minimum order?
-334. The delivery driver called to say he's downstairs.
-335. The food has spilled.
-336. One item is missing.
-337. I got the wrong order.
-338. I ordered a piece of clothing online.
-339. How much is shipping?
-340. Will the package arrive today?
-341. Could you track my package?
-342. If I'm not home, please leave it with a neighbor.
-343. Can I change the delivery time?
-344. The item doesn't look like the photo.
-345. Please issue a receipt.

@@ -1,3 +1,66 @@
+890. It's another hundred meters.
+891. Turn right up ahead.
+892. How long does it take to walk from here?
+893. I think I took the wrong road. Could you show me the map?
+894. The post office is just past the traffic light.
+895. Does this road lead to the train station?
+896. I don't know the way well on my own. Could you take me there?
+897. To the museum from here, which is faster, walking or taking the bus?
+898. The map shows it's nearby, but I can't find the entrance.
+899. Is there a place near here where I can exchange money?
+900. Does this bus go to the airport?
+901. Where is the subway station?
+902. Please stop at the next intersection.
+903. Does this train stop at City Hall station?
+904. I'd like a ticket to the city center.
+905. This bus is full. Shall we wait for the next one?
+906. I left something in the taxi.
+907. How far is the walk for the transfer, and do I have to exit the gates?
+908. Traffic is terrible at rush hour, so the subway is safer.
+909. My transit card balance is low. Where can I top it up?
+910. Please charge by the meter and don't take a longer route.
+911. Please put your suitcase on the scale.
+912. I've lost my boarding pass.
+913. I'd like to change to an aisle seat.
+914. What time does boarding start?
+915. Where is the duty-free shop?
+916. The flight is delayed. What time does it take off?
+917. Please switch your phone to airplane mode.
+918. My bag hasn't come out on the belt. Where should I ask?
+919. Because of the delay I'll miss my connection. Could you rebook me?
+920. Do I need to fill out this form when entering the country?
+921. I'm here as a tourist and plan to stay for a week.
+922. I'd like to book a twin room.
+923. Two room keys, please.
+924. What time does the pool close?
+925. The air conditioner in my room is broken. Could you take a look?
+926. Could I have one more towel?
+927. Is there a hair dryer in the room?
+928. I'd like to extend by one night. Is a room available?
+929. We booked an ocean view, but we were given a room facing the parking lot.
+930. Could you recommend a good restaurant nearby?
+931. The room next door is too noisy. Could you change my room?
+932. There's a charge on the bill for something I didn't use. Could you check it?
+933. I'd like to send a package.
+934. I'd like to get a new bank card.
+935. How much is one stamp?
+936. I'd like to register as a foreign resident.
+937. How long will this transfer take to arrive?
+938. The ATM kept my card. What should I do?
+939. What documents do I need to bring for this procedure?
+940. My visa is about to expire. What are the requirements for an extension?
+941. I'd like to switch this bill to automatic payment. How do I set it up?
+942. Please issue an employment certificate. I need to submit it to the bank.
+943. I'm sending this package abroad. How is customs duty calculated?
+944. Just trim the bangs a little.
+945. A shampoo, please.
+946. When can I pick up this clothing?
+947. I'd like to dye it a slightly darker brown.
+948. The zipper on these pants is broken. Can you fix it?
+949. This one needs dry cleaning, please.
+950. My phone screen cracked. How much is the repair?
+951. My hair is fine and soft, so perms tend to fall flat. Is there anything I can do?
+952. This coat is wool. Can it be washed in water, or only dry-cleaned?
 953. After fixing it, please check it once more so the same problem doesn't come back.
 954. Bookings here are full until next week. Are there any cancellations?
 955. I have diarrhea.
@@ -23,26 +86,3 @@
 975. Something urgent came up. Can we move today's appointment to next week?
 976. The signal is bad in the subway. I'll call you back as soon as I get out.
 977. About next week's dinner, I'd like to confirm everyone's availability first.
-978. I work at a small company.
-979. I'm leaving work early today.
-980. Teacher, I have a question.
-981. I'll start working in a new department next month.
-982. Is it okay if I give you this report by noon tomorrow?
-983. I don't know how to read this word. Could you teach me?
-984. I'm working overtime today, so I'll probably get home quite late.
-985. I've been put in charge of this project, and I feel a bit of pressure.
-986. If the time of next week's presentation changes, please let me know in advance.
-987. I'd like to take one day of annual leave. How many days ahead do I need to apply?
-988. The final exam counts for forty percent of the grade in this course.
-989. I like drawing.
-990. I rarely watch TV.
-991. Let's go see a movie together.
-992. I'm not a very good swimmer.
-993. What sports do you usually play?
-994. This café is quiet and great for reading.
-995. I started learning guitar last month.
-996. Next time we get a chance, let's go hiking together.
-997. Work has been so busy lately that I have almost no time for what I like.
-998. I'm planning to go take photos at the beach this weekend. Want to come along?
-999. This film is highly rated, but I felt the pace was a little slow.
-1000. It's been a long time, so let's have dinner tonight and catch up slowly.

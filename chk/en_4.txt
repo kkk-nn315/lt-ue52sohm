@@ -1,3 +1,59 @@
+553. Please show your ID.
+554. Please wait a moment.
+555. I'd like to send this package.
+556. How much to send it to Korea?
+557. How long will it take?
+558. I'd like to mail a letter.
+559. Please put a stamp on it.
+560. I'd like to get a bank card.
+561. I forgot my PIN.
+562. The ATM is out of order.
+563. Do I need an appointment?
+564. What's my number?
+565. I'd like to make a transfer.
+566. How much is the transfer fee?
+567. The machine kept my card.
+568. I'd like to report my card lost.
+569. I'd like to check my account balance.
+570. I'd like to sign up for mobile banking.
+571. What documents do I need?
+572. I'd like to get a residence certificate.
+573. Which counter is it?
+574. I'm here to pick up a package.
+575. This is my pickup notice.
+576. Can I send it by registered mail?
+577. Please weigh it for me.
+578. Please write the recipient's address here.
+579. I'd like to apply for a passport.
+580. How long does the process take?
+581. Is my paperwork complete?
+582. I'd like to open an account I can use abroad. Are there any requirements?
+583. I'd like to find out why this transfer hasn't arrived yet.
+584. There's a charge on my credit card that I didn't make, and I'd like to dispute it.
+585. This document needs a certified translation. Where can I get that done?
+586. Do I have to apply in person, or can someone apply on my behalf?
+587. This package contains fragile items, so please handle it with care.
+588. I missed my appointment time. Can I reschedule for next week?
+589. After the procedure, could you mail the certificate to me?
+590. I'm not familiar with the procedure. Could you walk me through it step by step?
+591. I'd like a haircut.
+592. Please cut it short.
+593. Just a little off, please.
+594. I'd like a perm.
+595. I'd like to dye my hair.
+596. Is this okay?
+597. It looks good, thank you.
+598. I'd like to have this cleaned.
+599. When can I pick it up?
+600. Will this stain come out?
+601. My phone is broken.
+602. The screen is cracked.
+603. The battery drains quickly.
+604. Can you fix it?
+605. How much will the repair cost?
+606. The heel came off.
+607. The zipper is broken.
+608. I'd like a receipt.
 609. I'd like a hairstyle like this photo.
 610. Please trim my bangs.
 611. Short on the sides, longer on top, please.
@@ -67,69 +123,3 @@
 675. My friend has collapsed.
 676. Someone is hurt here.
 677. I've had a fever for three days, and fever reducers aren't helping.
-678. My blood pressure is usually high. Could you check whether I can take this medicine?
-679. My symptoms aren't improving, so I'd like a detailed checkup at a larger hospital.
-680. Could you tell me again whether to take it before or after meals?
-681. I don't speak the language well. Could I see a doctor who speaks English?
-682. This patient is having trouble breathing. Please call an ambulance right away.
-683. Is there anything I should be careful about before the surgery?
-684. Hello?
-685. Is this Mr. Wang?
-686. Who's calling?
-687. This is Kim Minsu.
-688. Please hold on.
-689. He's not here right now.
-690. I'll call you back later.
-691. I can't hear you well.
-692. Are you free tomorrow?
-693. What time shall we meet?
-694. Where shall we meet?
-695. How about 3 p.m.?
-696. Okay, that works.
-697. Sorry I'm late.
-698. I'll be there soon.
-699. I'll wait for you at the entrance.
-700. I'd like to book for tomorrow morning.
-701. That time doesn't work for me. Can we change it?
-702. I'd like to postpone our appointment until next week.
-703. I'd like to cancel my appointment.
-704. Could you put me through to Manager Li?
-705. Please tell him I called.
-706. Could I leave a message?
-707. I'll text you.
-708. My phone is almost out of battery.
-709. The signal is bad and I can't hear you.
-710. You have the wrong number.
-711. Let's set another day.
-712. I have other plans on the weekend.
-713. I'll arrive ten minutes early.
-714. There's traffic, so I may be a bit late.
-715. Let's meet online instead.
-716. Please confirm the time.
-717. Sorry to contact you so late. I wanted to confirm our meeting tomorrow.
-718. Something urgent came up, so I may not make it on time.
-719. If it's convenient, could we move the time up by an hour?
-720. He's in a meeting now. I'll have him call you back when it ends.
-721. If there's any change to the booking time, please let me know a day ahead.
-722. The three of us are having dinner this Friday. Can you come?
-723. I'm sorry, something came up, and I might have to cancel.
-724. When you arrive, give me a call and I'll come down to meet you.
-725. I work at a company.
-726. What time do we start work?
-727. What time do we finish work?
-728. I have to work overtime today.
-729. We have a meeting today.
-730. I'm busy.
-731. Please help me.
-732. Okay, I understand.
-733. Do you have any questions?
-734. The teacher is here.
-735. Please open your books.
-736. I didn't understand.
-737. Please explain it again.
-738. We have an exam today.
-739. Did you finish your homework?
-740. I'd like to take a day off.
-741. Let's have lunch together.
-742. Good work today.
-743. When is this report due?

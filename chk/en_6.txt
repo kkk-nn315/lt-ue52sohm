@@ -1,3 +1,66 @@
+794. I want to learn a new language.
+795. I haven't seen my old friend in a long time.
+796. It's been a long time!
+797. How have you been lately?
+798. Let's exchange contacts.
+799. I had a great time today. Thank you.
+800. I'd like to relax at the beach this weekend.
+801. I want to get a puppy.
+802. This cafe has a nice atmosphere.
+803. Let's go see a movie tonight.
+804. I recommend this book.
+805. I've loved drawing since I was a kid, and I still draw a picture or two every week.
+806. Even though work is busy, I try to make time for what I love.
+807. A friend recommended a documentary recently, and it gave me a lot to think about.
+808. Traveling alone has its own freedom, and going with friends has a different kind of fun.
+809. We haven't gotten together in a while. How about a meal this weekend?
+810. I've always wanted to learn to make desserts, but I never have time to start.
+811. If you're interested, I'll take you to the bookstore I often go to next time.
+812. I'd like to order a coffee.
+813. Could I get a clean set of utensils?
+814. This is delicious.
+815. Are pets allowed in here?
+816. Do you have any dishes without peanuts?
+817. There are four of us. Do you have a table for four?
+818. No sugar in the coffee, please.
+819. Do you have something for kids?
+820. Our food is taking a while. Could you check on it?
+821. I ordered the non-spicy one, but I think this is the wrong dish.
+822. We're celebrating a birthday. Could you prepare a small cake?
+823. Did you sleep well last night?
+824. I just moved to this city.
+825. Today is my birthday.
+826. What's your Chinese zodiac sign?
+827. Where's your hometown?
+828. It's my first time in this country.
+829. I've been studying Chinese for two years.
+830. How do you write your name?
+831. I work at a university, mostly handling student counseling.
+832. Nice to meet you. I hope we can stay in touch.
+833. I have two younger siblings, and I'm the eldest.
+834. This is the key to my house.
+835. Please come in.
+836. This is my room.
+837. We have a dog at home.
+838. I get up at seven every morning.
+839. After dinner, the whole family watches TV together.
+840. Our place is on the fifth floor, and there's no elevator.
+841. On weekends, we clean the house together.
+842. My parents live in the countryside, and I visit them once a month.
+843. We're planning to move somewhere closer to work next year.
+844. When I was little, I often lived in this house with my grandmother.
+845. It's a little cold today.
+846. It's snowing outside.
+847. I like autumn.
+848. The sun has come out.
+849. It might rain tomorrow, so take an umbrella.
+850. It's been very windy these past few days.
+851. Summer is hot and humid, which is hard to bear.
+852. Spring has come, and the flowers are blooming.
+853. The forecast says a typhoon is coming this weekend, so we'd better change our plans.
+854. Winters here are very cold, and temperatures can drop to minus ten.
+855. There was heavy rain last night, and there are puddles all over the road.
+856. I'm a little angry.
 857. I'm a little nervous.
 858. I didn't sleep well last night.
 859. That's a good idea.
@@ -31,66 +94,3 @@
 887. If it doesn't arrive within thirty minutes, I'll cancel the order.
 888. I picked the wrong address when ordering. Can the order still be changed?
 889. Is there a convenience store nearby?
-890. It's another hundred meters.
-891. Turn right up ahead.
-892. How long does it take to walk from here?
-893. I think I took the wrong road. Could you show me the map?
-894. The post office is just past the traffic light.
-895. Does this road lead to the train station?
-896. I don't know the way well on my own. Could you take me there?
-897. To the museum from here, which is faster, walking or taking the bus?
-898. The map shows it's nearby, but I can't find the entrance.
-899. Is there a place near here where I can exchange money?
-900. Does this bus go to the airport?
-901. Where is the subway station?
-902. Please stop at the next intersection.
-903. Does this train stop at City Hall station?
-904. I'd like a ticket to the city center.
-905. This bus is full. Shall we wait for the next one?
-906. I left something in the taxi.
-907. How far is the walk for the transfer, and do I have to exit the gates?
-908. Traffic is terrible at rush hour, so the subway is safer.
-909. My transit card balance is low. Where can I top it up?
-910. Please charge by the meter and don't take a longer route.
-911. Please put your suitcase on the scale.
-912. I've lost my boarding pass.
-913. I'd like to change to an aisle seat.
-914. What time does boarding start?
-915. Where is the duty-free shop?
-916. The flight is delayed. What time does it take off?
-917. Please switch your phone to airplane mode.
-918. My bag hasn't come out on the belt. Where should I ask?
-919. Because of the delay I'll miss my connection. Could you rebook me?
-920. Do I need to fill out this form when entering the country?
-921. I'm here as a tourist and plan to stay for a week.
-922. I'd like to book a twin room.
-923. Two room keys, please.
-924. What time does the pool close?
-925. The air conditioner in my room is broken. Could you take a look?
-926. Could I have one more towel?
-927. Is there a hair dryer in the room?
-928. I'd like to extend by one night. Is a room available?
-929. We booked an ocean view, but we were given a room facing the parking lot.
-930. Could you recommend a good restaurant nearby?
-931. The room next door is too noisy. Could you change my room?
-932. There's a charge on the bill for something I didn't use. Could you check it?
-933. I'd like to send a package.
-934. I'd like to get a new bank card.
-935. How much is one stamp?
-936. I'd like to register as a foreign resident.
-937. How long will this transfer take to arrive?
-938. The ATM kept my card. What should I do?
-939. What documents do I need to bring for this procedure?
-940. My visa is about to expire. What are the requirements for an extension?
-941. I'd like to switch this bill to automatic payment. How do I set it up?
-942. Please issue an employment certificate. I need to submit it to the bank.
-943. I'm sending this package abroad. How is customs duty calculated?
-944. Just trim the bangs a little.
-945. A shampoo, please.
-946. When can I pick up this clothing?
-947. I'd like to dye it a slightly darker brown.
-948. The zipper on these pants is broken. Can you fix it?
-949. This one needs dry cleaning, please.
-950. My phone screen cracked. How much is the repair?
-951. My hair is fine and soft, so perms tend to fall flat. Is there anything I can do?
-952. This coat is wool. Can it be washed in water, or only dry-cleaned?

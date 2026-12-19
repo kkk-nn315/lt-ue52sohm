@@ -1,3 +1,38 @@
+311. I bought this yesterday and haven't opened it. Can I get a refund?
+312. When is the expiration date?
+313. Do you have any without additives?
+314. I'd like to buy a gift for a friend.
+315. My budget is limited. Do you have any recommendations?
+316. Thank you. I'll come back once I've decided.
+317. I'd like to order delivery.
+318. Please deliver it to this address.
+319. How long will it take?
+320. Is there a delivery fee?
+321. I'll pay online.
+322. I'll pay on delivery.
+323. Please leave it at the door.
+324. Your delivery is here.
+325. Thank you for your hard work.
+326. When will my order arrive?
+327. I haven't received it yet.
+328. The address is wrong.
+329. I'd like to cancel my order.
+330. I'll have a burger combo.
+331. No onions, please.
+332. Extra sauce, please.
+333. Is there a minimum order?
+334. The delivery driver called to say he's downstairs.
+335. The food has spilled.
+336. One item is missing.
+337. I got the wrong order.
+338. I ordered a piece of clothing online.
+339. How much is shipping?
+340. Will the package arrive today?
+341. Could you track my package?
+342. If I'm not home, please leave it with a neighbor.
+343. Can I change the delivery time?
+344. The item doesn't look like the photo.
+345. Please issue a receipt.
 346. I'd like to use a coupon.
 347. Your order is confirmed.
 348. Can I schedule delivery for tomorrow?
@@ -91,46 +126,3 @@
 436. There's traffic. How long will it take?
 437. Please take the shortest route.
 438. I'm getting off at the next stop.
-439. Excuse me, I'm getting off.
-440. This is a priority seat.
-441. Please transfer to Line 2 at the next station.
-442. I left something on the train.
-443. Where is the lost and found?
-444. How many people can ride?
-445. I want to take a taxi to the hospital.
-446. I called a car on the ride app.
-447. This is the license plate number.
-448. Please fasten your seat belt.
-449. Which line should I take to City Hall, and where do I get off?
-450. It's rush hour, so a taxi might be slower than the subway.
-451. I missed my stop. How do I get back?
-452. This train is delayed. How long until it arrives?
-453. If you leave something behind when getting off, ask at the station office.
-454. Is a monthly pass cheaper than buying a ticket each time?
-455. Driver, please stop in front of the convenience store ahead.
-456. This route runs less often on weekends.
-457. It's my first time here, so I'm not familiar with the transit yet.
-458. I'd like to check in.
-459. This is my passport.
-460. This is my plane ticket.
-461. I have one bag to check.
-462. I'd like a window seat.
-463. I'd like an aisle seat.
-464. Where is the boarding gate?
-465. What time do we board?
-466. The flight is delayed.
-467. My luggage hasn't come out.
-468. My luggage is lost.
-469. I'd like to exchange money.
-470. How do I fill out the arrival card?
-471. Please show your passport.
-472. What's the purpose of your visit?
-473. I'm here as a tourist.
-474. I'll stay for five days.
-475. I have nothing to declare.
-476. Is this bag overweight?
-477. How much extra if it's overweight?
-478. Can I carry this on board?
-479. Can't I bring liquids on the plane?
-480. Could I change to a seat toward the front?
-481. I only have an hour for my connection.
