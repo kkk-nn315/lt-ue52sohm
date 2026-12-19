@@ -233,6 +233,16 @@ html[data-study] #chips .chip{min-height:34px;padding:4px 11px;font-size:15px}
 html[data-study] .top h1{font-size:18px;line-height:1.2}
 html[data-study] .wrap{padding-top:8px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.rephead{display:flex;justify-content:center;align-items:baseline;gap:10px;font-size:13px;color:var(--sub);margin-bottom:2px}
+.rephead .repno{font-size:14px;font-weight:600;color:var(--sub);line-height:1.2}
+.rephead .repno small{font-size:13px}
+.rephead .repth{margin:0;font-size:13px}
+.repmain{font-size:42px;line-height:1.22;margin:4px 2px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.repmain:active{opacity:.7}
+.repko{font-size:21px;font-weight:600;margin:10px 4px 6px;padding-top:10px;border-top:1px solid var(--line);color:var(--fg,inherit)}
+.reprd{font-size:18px}.rephg{font-size:20px;margin-top:4px}
+.xm,.main{cursor:pointer}
 </style>
 <div class="wrap">
 <div class="top"><h1 id="h1">한·중·일·영·베 일상회화 반복학습</h1><button class="mini" id="homeBtn" data-home="1" style="display:none">처음으로</button><button class="mini" id="fsb" type="button" aria-label="글자 크기 바꾸기">글자 크게</button></div>
@@ -5524,7 +5534,7 @@ function xrow(d,k){
  const l=L.find(x=>x.k===k),sub=[];
  if(l.r&&S.roman&&d[l.r])sub.push(d[l.r]);
  if(S.hgOn&&d[HGI[k]])sub.push(`<b>${d[HGI[k]]}</b>`);
- return `<div class="xr"><span class="xt">${SHORT[k]}</span><div class="xb"><div class="xm">${d[l.i]}</div>${sub.length?`<div class="xs">${sub.join(' · ')}</div>`:''}</div></div>`;
+ return `<div class="xr"><span class="xt">${SHORT[k]}</span><div class="xb"><div class="xm" data-xsay="${k}">${d[l.i]}</div>${sub.length?`<div class="xs">${sub.join(' · ')}</div>`:''}</div></div>`;
 }
 function updateRep(){
  mediaSync();
@@ -5534,10 +5544,11 @@ function updateRep(){
  if(!d){$('view').innerHTML='<div class="card"><div class="row">이 단계에는 아직 내용이 없어요.</div></div>';return;}
  const l=L.find(x=>x.k===R.lang);
  const show=R.show||!R.on;
- let h=`<div class="card repc"><div class="repno">${R.pos+1}<small> / ${R.list.length}</small></div>${d[8]?`<div class="repth"># ${d[8]}</div>`:''}<div class="repko">${d[1]}</div>`;
- h+=`<div class="repmain ${show?(R.listen?'on':''):'dim'}">${show?d[l.i]:'· · ·'}</div>`;
+ let h=`<div class="card repc"><div class="rephead"><span class="repno">${R.pos+1}<small> / ${R.list.length}</small></span>${d[8]?`<span class="repth"># ${d[8]}</span>`:''}</div>`;
+ h+=`<div class="repmain ${show?(R.listen?'on':''):'dim'}" data-main="1" role="button" aria-label="누르면 소리가 나와요">${show?d[l.i]:'· · ·'}</div>`;
  if(show&&l.r&&S.roman)h+=`<div class="reprd">${d[l.r]}</div>`;
  if(show&&S.hgOn&&d[HGI[R.lang]])h+=`<div class="rephg">${d[HGI[R.lang]]}</div>`;
+ h+=`<div class="repko">${d[1]}</div>`;
  if(show){const ex=['zh','ja','en','vi'].filter(k=>k!==R.lang&&SH[k]);if(ex.length)h+=`<div class="repx">${ex.map(k=>xrow(d,k)).join('')}</div>`;}
  h+=`<div class="repst">${R.on?(R.phase||'…'):(R.resumed?'멈춤 · 지난번에 보던 곳에서 이어서 시작해요':'멈춤')}</div>`;
  h+=`<div style="margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${HAS_TTS?'<button class="chip" data-devsay="1">📱 폰 음성으로 비교</button>':''}<button class="chip" data-flag="1">${isFlag(d)?'🚩 신고함 (누르면 취소)':'🚩 소리가 이상해요'}</button></div>`;
@@ -5549,7 +5560,7 @@ function updateRep(){
 function rowHtml(d,l,hide){
  const t=d[l.i],r=l.r&&S.roman?d[l.r]:'',hg=S.hgOn&&HGI[l.k]?d[HGI[l.k]]:'';
  if(hide)return `<div class="row"><span class="tag">${l.tag}</span><div class="txt"><div class="cover" data-rev="${l.k}">탭하면 ${NAME[l.k]}가 보여요</div></div></div>`;
- return `<div class="row"><span class="tag">${l.tag}</span><div class="txt"><div class="main">${t}</div>${r?`<div class="rd">${r}</div>`:''}${hg?`<div class="rd">한글 읽기 · ${hg}</div>`:''}</div>${(l.k!=='ko'||HAS_TTS)?`<button class="spk" data-say="${l.k}" aria-label="${NAME[l.k]} 듣기">🔊</button>`:''}</div>`;
+ return `<div class="row"><span class="tag">${l.tag}</span><div class="txt"><div class="main"${(l.k!=='ko'||HAS_TTS)?` data-say="${l.k}"`:''}>${t}</div>${r?`<div class="rd">${r}</div>`:''}${hg?`<div class="rd">한글 읽기 · ${hg}</div>`:''}</div>${(l.k!=='ko'||HAS_TTS)?`<button class="spk" data-say="${l.k}" aria-label="${NAME[l.k]} 듣기">🔊</button>`:''}</div>`;
 }
 function renderStudy(){
  const p=spool();
@@ -5785,7 +5796,7 @@ function startStudy(){
 function resetAll(){repStop();S.idx=0;S.rev={};S.q=null;P.d=null;W.d=null;buildList();}
 document.addEventListener('mousedown',e=>{if(e.target.closest('[data-cand],[data-wdel],[data-wclr]'))e.preventDefault();});
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tab],[data-theme]:not(:root),[data-rep],[data-go],[data-say],[data-rev],[data-pick],[data-next],[data-home],[data-kind],[data-step],[data-exam],[data-lvl],[data-type],[data-ps],[data-ppick],[data-pnext],[data-cand],[data-wcheck],[data-glang],[data-nsay],[data-ndel],[data-nstart],[data-wpyclr],[data-wtclr],[data-wnext],[data-wdel],[data-wclr],[data-whint],[data-ws],[data-lic],[data-close]');
+ const t=e.target.closest('[data-tab],[data-theme]:not(:root),[data-rep],[data-go],[data-say],[data-main],[data-xsay],[data-rev],[data-pick],[data-next],[data-home],[data-kind],[data-step],[data-exam],[data-lvl],[data-type],[data-ps],[data-ppick],[data-pnext],[data-cand],[data-wcheck],[data-glang],[data-nsay],[data-ndel],[data-nstart],[data-wpyclr],[data-wtclr],[data-wnext],[data-wdel],[data-wclr],[data-whint],[data-ws],[data-lic],[data-close]');
  if(!t){if(e.target.id==='modal')closeLic();return;}
  const ds=t.dataset;
  if(ds.lic!==undefined){e.preventDefault();openLic();}
@@ -5812,6 +5823,8 @@ document.addEventListener('click',e=>{
  else if(ds.rep){repAct(ds.rep);}
  else if(ds.go){S.idx+=+ds.go;S.rev={};render();}
  else if(ds.rev){S.rev[ds.rev]=true;render();}
+ else if(ds.main!==undefined){if(!R.on){const d=R.list[R.pos];if(d)playRow(d,R.lang);}else{note('반복 중에는 ⏸ 멈춤을 먼저 눌러 주세요.');setTimeout(()=>note(''),2000);}}
+ else if(ds.xsay){const d=R.list[R.pos];if(d&&!R.on)playRow(d,ds.xsay);}
  else if(ds.say){
   const l=L.find(x=>x.k===ds.say);
   const d=S.tab==='study'?spool()[S.idx]:S.tab==='pick'?P.d:S.tab==='dict'?W.d:S.q.a;
