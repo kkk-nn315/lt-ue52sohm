@@ -5089,7 +5089,7 @@ function buildList(){
 function repOpts(){
  const sel=(id,obj,cur)=>`<select id="${id}">${Object.entries(obj).map(([k,v])=>`<option value="${k}" ${cur===k?'selected':''}>${typeof v==='string'?v:(v.n||v[0])}</option>`).join('')}</select>`;
  const lg={zh:'중국어',ja:'일본어',en:'영어',vi:'베트남어'};
- let o=R.lang==='vi'?`<label>목소리 <select id="vsel" disabled><option>여자 (1가지뿐)</option></select></label>`:`<label>목소리 <select id="vsel"><option value="f" ${S.voice==='f'?'selected':''}>여자</option><option value="m" ${S.voice==='m'?'selected':''}>남자</option></select></label>`+`<label>음량 <select id="volsel"><option value="norm" ${S.vol==='norm'?'selected':''}>보통</option><option value="big" ${S.vol==='big'?'selected':''}>크게</option><option value="huge" ${S.vol==='huge'?'selected':''}>아주 크게</option></select></label>`
+ let o=(R.lang==='vi'?`<label>목소리 <select id="vsel" disabled><option>여자 (1가지뿐)</option></select></label>`:`<label>목소리 <select id="vsel"><option value="f" ${S.voice==='f'?'selected':''}>여자</option><option value="m" ${S.voice==='m'?'selected':''}>남자</option></select></label>`)+`<label>음량 <select id="volsel"><option value="norm" ${S.vol==='norm'?'selected':''}>보통</option><option value="big" ${S.vol==='big'?'selected':''}>크게</option><option value="huge" ${S.vol==='huge'?'selected':''}>아주 크게</option></select></label>`
  +`<label>반복 ${sel('rpat',PATS,R.pat)}</label><label>따라 말할 시간 ${sel('rgap',GAPS,R.gap)}</label>`
  +`<label><input type="checkbox" id="rshuf" ${R.shuf?'checked':''}> 섞어서</label>`
  +`<label><input type="checkbox" id="rom" ${S.roman?'checked':''}> 병음·로마자</label><label><input type="checkbox" id="rhg" ${S.hgOn?'checked':''}> 한글 읽기</label>`
