@@ -273,7 +273,7 @@ html[data-fs=big] .btn.pri.big{min-height:46px}
 html[data-study] .nav{position:sticky;bottom:78px;z-index:6;background:var(--bg);padding:6px 0 4px;margin-top:6px}
 </style>
 <div class="wrap">
-<div class="top"><h1 id="h1">한·중·일·영·베 일상회화 반복학습</h1><button class="mini" id="homeBtn" data-home="1" style="display:none">처음으로</button><button class="mini" id="fsb" type="button" aria-label="글자 크기 바꾸기">글자 크게</button></div>
+<div class="top"><h1 id="h1">일상회화 반복학습</h1><button class="mini" id="homeBtn" data-home="1" style="display:none">처음으로</button><button class="mini" id="fsb" type="button" aria-label="글자 크기 바꾸기">글자 크게</button></div>
 <div class="row1"><div class="chips" id="langs"></div><button class="mini" id="optb" type="button" aria-expanded="false" aria-label="설정" style="display:none">⚙ 설정</button></div><div class="tabs" id="tabs"></div>
 <div class="chips" id="chips"></div>
 <div id="sheet"><div class="opts" id="opts"></div><div id="sheetfoot"></div></div>
@@ -9838,7 +9838,7 @@ function renderHome(){
 }
 function renderTop(){
  $('homeBtn').style.display=S.home?'none':'';
- $('h1').textContent=S.home?'한·중·일·영·베 일상회화 반복학습':crumb();
+ $('h1').textContent=S.home?'일상회화 반복학습':crumb();
  {const ob=$('optb');if(ob)ob.style.display=S.home?'none':'';}
  {const f=$('thm')&&$('thm').parentNode,tgt=S.home?$('footslot'):$('sheetfoot');if(f&&tgt&&f.parentNode!==tgt)tgt.appendChild(f);}
  {if(S.home)document.documentElement.removeAttribute('data-study');else document.documentElement.setAttribute('data-study','1');}
