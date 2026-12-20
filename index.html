@@ -9527,7 +9527,7 @@ const SH={zh:false,ja:false,en:false,vi:false,es:false};
 const ACT={en:true,zh:true,ja:true,vi:true,es:false},ORDL=['zh','ja','en','vi','es'],MAXL=5;
 const actList=()=>ORDL.filter(k=>ACT[k]);
 const LGN=()=>{const o={};actList().forEach(k=>{o[k]=NAME[k];});return o;};
-function LA(){let ks=actList();if(S.kind==='cert'&&!ks.includes(R.lang)){ks=ks.slice(0,MAXL-2);ks.push(R.lang);}return L.filter(l=>l.k==='ko'||ks.includes(l.k));}
+function LA(){let ks=actList();if(S.kind==='cert'&&!ks.includes(R.lang)){ks=ks.slice(0,MAXL-1);ks.push(R.lang);}return L.filter(l=>l.k==='ko'||ks.includes(l.k));}
 function emptyMsg(){return R.lang==='es'?'스페인어는 아직 "왕초보" 단계(일상 문장과 단어)만 있어요.':'이 단계에는 아직 내용이 없어요.';}
 const $=id=>document.getElementById(id);
 const lvOf=d=>d[13]||'beg';
@@ -9811,7 +9811,7 @@ function load(){
   if(typeof o.hg==='boolean')S.hgOn=o.hg;
   if(typeof o.roman==='boolean')S.roman=o.roman;
   if(o.voice==='f'||o.voice==='m')S.voice=o.voice;
-  if(o.act){ORDL.forEach(k=>{if(typeof o.act[k]==='boolean')ACT[k]=o.act[k];});while(actList().length>MAXL-1)ACT[actList().pop()]=false;if(!actList().length)ACT.zh=true;}
+  if(o.act){ORDL.forEach(k=>{if(typeof o.act[k]==='boolean')ACT[k]=o.act[k];});while(actList().length>MAXL)ACT[actList().pop()]=false;if(!actList().length)ACT.zh=true;}
   if(ORDL.includes(o.rl)&&ACT[o.rl])R.lang=o.rl;else if(!ACT[R.lang])R.lang=actList()[0];
   if(PATS[o.pat])R.pat=o.pat;
   if(GAPS[o.gap])R.gap=o.gap;
@@ -9865,7 +9865,7 @@ function renderTop(){
  if(S.home){$('tabs').innerHTML='';$('chips').innerHTML='';$('opts').innerHTML='';$('langs').innerHTML='';$('lselbox').innerHTML='';return;}
  {const lgn=LGN();
   $('langs').innerHTML=S.kind==='cert'?'':`<span class="optlab" style="align-self:center">언어</span>`+Object.entries(lgn).map(([k,v])=>`<button class="chip ${R.lang===k?'on':''}" data-glang="${k}">${v}</button>`).join('');
-  $('lselbox').innerHTML=(S.kind!=='cert'?(`<div class="lsb">${R.lang==='es'&&S.kind==='daily'?`<button class="chip ${S.type!=='word'?'on':''}" data-etype="sent">문장 (${setRows('daily',S.level,S.exam,'sent').length})</button><button class="chip ${S.type==='word'?'on':''}" data-etype="word">단어 (${setRows('daily',S.level,S.exam,'word').length})</button>`:''}<button class="chip" data-lsel="1" aria-expanded="${S.lsel?'true':'false'}">${S.lsel?'닫기':'언어 고르기'} (${actList().length+1}/${MAXL})</button></div>`+(S.lsel?`<div class="lsb lsp"><span class="rd" style="flex-basis:100%">한국어를 포함해서 최대 ${MAXL}개까지 고를 수 있어요. 새 언어를 넣으려면 다른 언어를 먼저 빼 주세요.</span>${ORDL.map(k=>`<label><input type="checkbox" data-act="${k}" ${ACT[k]?'checked':''}> ${NAME[k]}</label>`).join('')}</div>`:'')):'');}
+  $('lselbox').innerHTML=(S.kind!=='cert'?(`<div class="lsb">${R.lang==='es'&&S.kind==='daily'?`<button class="chip ${S.type!=='word'?'on':''}" data-etype="sent">문장 (${setRows('daily',S.level,S.exam,'sent').length})</button><button class="chip ${S.type==='word'?'on':''}" data-etype="word">단어 (${setRows('daily',S.level,S.exam,'word').length})</button>`:''}<button class="chip" data-lsel="1" aria-expanded="${S.lsel?'true':'false'}">${S.lsel?'닫기':'언어 고르기'} (${actList().length}/${MAXL})</button></div>`+(S.lsel?`<div class="lsb lsp"><span class="rd" style="flex-basis:100%">한국어를 뺀 외국어를 최대 ${MAXL}개까지 고를 수 있어요. 새 언어를 넣으려면 다른 언어를 먼저 빼 주세요.</span>${ORDL.map(k=>`<label><input type="checkbox" data-act="${k}" ${ACT[k]?'checked':''}> ${NAME[k]}</label>`).join('')}</div>`:'')):'');}
  $('tabs').innerHTML=[['rep','🔁','반복듣기'],['study','🃏','카드'],['pick','👂','고르기'],['dict','✍️','쓰기'],['quiz','❓','퀴즈'],['note','📒','오답']].map(([k,i,n])=>`<button class="tab ${S.tab===k?'on':''}" data-tab="${k}" aria-label="${n}"><span class="ti">${i}</span><span class="tn">${n}</span></button>`).join('');
  $('chips').innerHTML=themes().map(c=>`<button class="chip ${S.theme===c?'on':''}" data-theme="${c}">${c==='전체'?'전체':c}</button>`).join('');
  const vs=(R.lang==='vi'||(S.tab==='dict'&&W.lang==='vi')||(S.tab==='pick'&&P.lang==='vi'))?`<label>목소리 <select id="vsel" disabled><option>여자 (1가지뿐)</option></select></label>`:`<label>목소리 <select id="vsel"><option value="f" ${S.voice==='f'?'selected':''}>여자</option><option value="m" ${S.voice==='m'?'selected':''}>남자</option></select></label>`+`<label>음량 <select id="volsel"><option value="norm" ${S.vol==='norm'?'selected':''}>보통</option><option value="big" ${S.vol==='big'?'selected':''}>크게</option><option value="huge" ${S.vol==='huge'?'selected':''}>아주 크게</option></select></label>`;
@@ -10321,7 +10321,7 @@ document.addEventListener('change',e=>{
  const t=e.target;
  if(t.dataset&&t.dataset.sh){SH[t.dataset.sh]=t.checked;save();updateRep();return;}
  if(t.dataset&&t.dataset.act){const k=t.dataset.act;
-  if(t.checked){if(actList().length>=MAXL-1){t.checked=false;note('한국어를 포함해서 최대 '+MAXL+'개까지만 고를 수 있어요. 다른 언어를 먼저 빼 주세요.');return;}ACT[k]=true;note('');}
+  if(t.checked){if(actList().length>=MAXL){t.checked=false;note('한국어를 뺀 외국어는 최대 '+MAXL+'개까지만 고를 수 있어요. 다른 언어를 먼저 빼 주세요.');return;}ACT[k]=true;note('');}
   else{if(actList().length<=1){t.checked=true;note('언어는 하나 이상 남겨야 해요.');return;}ACT[k]=false;note('');}
   repStop();if(!ACT[R.lang]){setLang(actList()[0]);return;}save();render();return;}
  if(t.id==='rom'){S.roman=t.checked;save();render();}
