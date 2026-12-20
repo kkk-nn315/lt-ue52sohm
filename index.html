@@ -117,6 +117,7 @@ select{font-size:13px;padding:4px 6px;border-radius:8px;border:1px solid var(--l
 .lvk{text-align:center;line-height:1.4}
 
 #langs{margin-bottom:8px;align-items:center}
+.lsb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:2px 2px 8px}.lsb label{font-size:15px}.lsb.lsp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 </style>
 <style id="dsg">
 /* 디자인 2026-12: 밝은 바탕+어두운 글씨를 기본으로, 큰 터치 영역, 글자 크기 선택 */
@@ -274,7 +275,7 @@ html[data-study] .nav{position:sticky;bottom:78px;z-index:6;background:var(--bg)
 </style>
 <div class="wrap">
 <div class="top"><h1 id="h1">일상회화 반복학습</h1><button class="mini" id="homeBtn" data-home="1" style="display:none">처음으로</button><button class="mini" id="fsb" type="button" aria-label="글자 크기 바꾸기">글자 크게</button></div>
-<div class="row1"><div class="chips" id="langs"></div><button class="mini" id="optb" type="button" aria-expanded="false" aria-label="설정" style="display:none">⚙ 설정</button></div><div class="tabs" id="tabs"></div>
+<div class="row1"><div class="chips" id="langs"></div><button class="mini" id="optb" type="button" aria-expanded="false" aria-label="설정" style="display:none">⚙ 설정</button></div><div id="lselbox"></div><div class="tabs" id="tabs"></div>
 <div class="chips" id="chips"></div>
 <div id="sheet"><div class="opts" id="opts"></div><div id="sheetfoot"></div></div>
 <div id="view"></div>
@@ -9842,9 +9843,10 @@ function renderTop(){
  {const ob=$('optb');if(ob)ob.style.display=S.home?'none':'';}
  {const f=$('thm')&&$('thm').parentNode,tgt=S.home?$('footslot'):$('sheetfoot');if(f&&tgt&&f.parentNode!==tgt)tgt.appendChild(f);}
  {if(S.home)document.documentElement.removeAttribute('data-study');else document.documentElement.setAttribute('data-study','1');}
- if(S.home){$('tabs').innerHTML='';$('chips').innerHTML='';$('opts').innerHTML='';$('langs').innerHTML='';return;}
+ if(S.home){$('tabs').innerHTML='';$('chips').innerHTML='';$('opts').innerHTML='';$('langs').innerHTML='';$('lselbox').innerHTML='';return;}
  {const lgn=LGN();
-  $('langs').innerHTML=S.kind==='cert'?'':`<span class="optlab" style="align-self:center">언어</span>`+Object.entries(lgn).map(([k,v])=>`<button class="chip ${R.lang===k?'on':''}" data-glang="${k}">${v}</button>`).join('')+`<button class="chip" data-lsel="1" aria-expanded="${S.lsel?'true':'false'}">${S.lsel?'닫기':'언어 고르기'} (${actList().length+1}/${MAXL})</button>`+(R.lang==='es'&&S.kind==='daily'?`<div style="flex-basis:100%;display:flex;gap:8px"><button class="chip ${S.type!=='word'?'on':''}" data-etype="sent">문장 (${setRows('daily',S.level,S.exam,'sent').length})</button><button class="chip ${S.type==='word'?'on':''}" data-etype="word">단어 (${setRows('daily',S.level,S.exam,'word').length})</button></div>`:'')+(S.lsel?`<div style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px;padding:6px 2px"><span class="rd" style="flex-basis:100%">한국어를 포함해서 최대 ${MAXL}개까지 고를 수 있어요. 새 언어를 넣으려면 다른 언어를 먼저 빼 주세요.</span>${ORDL.map(k=>`<label><input type="checkbox" data-act="${k}" ${ACT[k]?'checked':''}> ${NAME[k]}</label>`).join('')}</div>`:'');}
+  $('langs').innerHTML=S.kind==='cert'?'':`<span class="optlab" style="align-self:center">언어</span>`+Object.entries(lgn).map(([k,v])=>`<button class="chip ${R.lang===k?'on':''}" data-glang="${k}">${v}</button>`).join('');
+  $('lselbox').innerHTML=(S.kind!=='cert'?(`<div class="lsb">${R.lang==='es'&&S.kind==='daily'?`<button class="chip ${S.type!=='word'?'on':''}" data-etype="sent">문장 (${setRows('daily',S.level,S.exam,'sent').length})</button><button class="chip ${S.type==='word'?'on':''}" data-etype="word">단어 (${setRows('daily',S.level,S.exam,'word').length})</button>`:''}<button class="chip" data-lsel="1" aria-expanded="${S.lsel?'true':'false'}">${S.lsel?'닫기':'언어 고르기'} (${actList().length+1}/${MAXL})</button></div>`+(S.lsel?`<div class="lsb lsp"><span class="rd" style="flex-basis:100%">한국어를 포함해서 최대 ${MAXL}개까지 고를 수 있어요. 새 언어를 넣으려면 다른 언어를 먼저 빼 주세요.</span>${ORDL.map(k=>`<label><input type="checkbox" data-act="${k}" ${ACT[k]?'checked':''}> ${NAME[k]}</label>`).join('')}</div>`:'')):'');}
  $('tabs').innerHTML=[['rep','🔁','반복듣기'],['study','🃏','카드'],['pick','👂','고르기'],['dict','✍️','쓰기'],['quiz','❓','퀴즈'],['note','📒','오답']].map(([k,i,n])=>`<button class="tab ${S.tab===k?'on':''}" data-tab="${k}" aria-label="${n}"><span class="ti">${i}</span><span class="tn">${n}</span></button>`).join('');
  $('chips').innerHTML=themes().map(c=>`<button class="chip ${S.theme===c?'on':''}" data-theme="${c}">${c==='전체'?'전체':c}</button>`).join('');
  const vs=(R.lang==='vi'||(S.tab==='dict'&&W.lang==='vi')||(S.tab==='pick'&&P.lang==='vi'))?`<label>목소리 <select id="vsel" disabled><option>여자 (1가지뿐)</option></select></label>`:`<label>목소리 <select id="vsel"><option value="f" ${S.voice==='f'?'selected':''}>여자</option><option value="m" ${S.voice==='m'?'selected':''}>남자</option></select></label>`+`<label>음량 <select id="volsel"><option value="norm" ${S.vol==='norm'?'selected':''}>보통</option><option value="big" ${S.vol==='big'?'selected':''}>크게</option><option value="huge" ${S.vol==='huge'?'selected':''}>아주 크게</option></select></label>`;
