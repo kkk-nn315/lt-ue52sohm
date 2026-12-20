@@ -9584,6 +9584,21 @@ function speak(t,lang){
   setTimeout(()=>{if(!started){const n=VOICES.filter(x=>x.lang.slice(0,2)===lang.slice(0,2)).length;note('소리가 시작되지 않았어요. 이 기기에서 감지된 '+lang+' 음성: '+n+'개 (전체 '+VOICES.length+'개)');}},1500);
  }catch(e){note('음성 오류: '+e.message);}
 }
+const ESSUSP=new Set([140,5383,2551,2786,2809,2843]);/* 합성 소리가 어색할 수 있어 기기 음성으로 읽는 6개: ¡Ánimo!, Abra la boca, ella, gustar, ver, abrir */
+function pickEsVoice(){loadVoices();const pr=['es-MX','es-US','es-419','es-CO','es-AR','es-CL','es-PE'];for(const c of pr){const v=VOICES.find(x=>x.lang.replace('_','-')===c);if(v)return v;}return VOICES.find(x=>x.lang.slice(0,2)==='es')||null;}
+function esPhoneOk(d){return R.lang==='es'&&d&&ESSUSP.has(d.id)&&HAS_TTS&&!!pickEsVoice();}
+function speakEsWait(t,tok,rate){return new Promise(res=>{try{
+ loadVoices();try{speechSynthesis.cancel();}catch(e){}
+ const v=pickEsVoice();if(!v){res({ok:false,ms:0});return;}
+ const u=new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)/g,''));u.voice=v;u.lang=v.lang;u.rate=rate||.85;
+ let done=false,started=false,t0=0,iv=0,to=0,ck=0;
+ const fin=()=>{if(done)return;done=true;clearInterval(iv);clearTimeout(to);clearTimeout(ck);res({ok:started,ms:started?Date.now()-t0:0});};
+ u.onstart=()=>{started=true;t0=Date.now();};u.onend=fin;u.onerror=fin;
+ iv=setInterval(()=>{if(tok!=null&&tok!==R.tok){try{speechSynthesis.cancel();}catch(e){}fin();}},100);
+ to=setTimeout(fin,Math.max(4000,String(t).length*600));
+ ck=setTimeout(()=>{if(!started){try{speechSynthesis.cancel();}catch(e){}fin();}},1500);
+ setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u);}catch(e){fin();}},60);
+}catch(e){res({ok:false,ms:0});}});}
 const AUD={};
 function audKey(l,d){return aKey(d,l.k,S.speed);}
 function playEl(d,l){
@@ -9722,6 +9737,7 @@ function playSeg(sg,tok){
 }
 function play(d,l){
  if(l.k==='ko')return playEl(d,l);
+ if(l.k==='es'&&ESSUSP.has(d.id)&&HAS_TTS){const v=pickEsVoice();if(v){try{stopCur();}catch(e){}speak(String(d[16]).replace(/\(.*?\)/g,''),v.lang);return;}}
  const key=audKey(l,d),sp=SPR[key]&&SPR[key][A(d).cv?A(d).ci:A(d).id];
  if(!sp)return playEl(d,l);
  note('');
@@ -9752,11 +9768,14 @@ async function repRun(tok){
     if(tok!==R.tok)return;
     const sg=segOf(d,sp);
     if(!sg){note('이 문장의 소리 파일을 찾지 못했어요.');R.on=false;updateRep();return;}
-    R.phase=SPN[sp]+' 듣기 '+j+'/'+n;R.listen=true;updateRep();
-    await playSeg(sg,tok);
+    const ph=esPhoneOk(d);
+    R.phase=SPN[sp]+' 듣기 '+j+'/'+n+(ph?' · 기기 음성':'');R.listen=true;updateRep();
+    let dur=sg.e-sg.s;
+    if(ph){const r=await speakEsWait(d[16],tok,sp==='s'?.6:.85);if(r.ok)dur=Math.max(.6,r.ms/1000);else{if(tok!==R.tok)return;await playSeg(sg,tok);}}
+    else await playSeg(sg,tok);
     if(tok!==R.tok)return;
     R.phase='따라 말해 보세요';R.listen=false;updateRep();
-    await wait(GAPS[R.gap][1](sg.e-sg.s)*1000,tok);
+    await wait(GAPS[R.gap][1](dur)*1000,tok);
    }
   }
   if(tok!==R.tok)return;
@@ -10196,7 +10215,7 @@ const LIC=`<h2>출처 · 라이선스</h2>
 <li>음성 파일은 위 모델로 만든 합성 음성이에요.</li>
 </ul>
 <h2>알림</h2>
-<p>문장은 모두 직접 지은 것이고, 실제 사용 빈도를 조사해 고른 것은 아니에요. 한국어·일본어·영어·베트남어 뜻과 한글 읽기는 Claude가 붙인 것이라 검수가 필요하고, 스페인어 문장 249개와 단어 203개(왕초보 일상 표현만)도 Claude가 직접 쓴 것으로 원어민 검수를 받지 않았으며 스페인과 중남미에서 두루 쓰는 표현 위주로 골랐어요(스페인어 소리는 z·c를 s로 읽는 중남미식 발음 규칙으로 만들었고, 실제 억양이 자연스러운지는 확인하지 못했어요), 한글 읽기는 참고용이에요. 소리는 컴퓨터로 만든 합성 음성이고(베트남어는 여성 음성 하나뿐, 한국어 소리는 없어요), 단어와 문장의 HSK 급수는 HSK 3.0(2021 공표) 단어표로 자동 분류한 것이라 2025년 개정과 다르거나 틀린 곳이 있을 수 있어요. 급수 묶음(1급 / 2~3급 / 4급 / 5~6급)은 제가 나눈 거예요.</p>`;
+<p>문장은 모두 직접 지은 것이고, 실제 사용 빈도를 조사해 고른 것은 아니에요. 한국어·일본어·영어·베트남어 뜻과 한글 읽기는 Claude가 붙인 것이라 검수가 필요하고, 스페인어 문장 249개와 단어 203개(왕초보 일상 표현만)도 Claude가 직접 쓴 것으로 원어민 검수를 받지 않았으며 스페인과 중남미에서 두루 쓰는 표현 위주로 골랐어요(스페인어 소리는 z·c를 s로 읽는 중남미식 발음 규칙으로 만들었고, 실제 억양이 자연스러운지는 확인하지 못했어요. 어색할 수 있는 6개 ¡Ánimo!·Abra la boca·ella·gustar·ver·abrir는 기기(폰) 음성으로 읽어요), 한글 읽기는 참고용이에요. 소리는 컴퓨터로 만든 합성 음성이고(베트남어는 여성 음성 하나뿐, 한국어 소리는 없어요), 단어와 문장의 HSK 급수는 HSK 3.0(2021 공표) 단어표로 자동 분류한 것이라 2025년 개정과 다르거나 틀린 곳이 있을 수 있어요. 급수 묶음(1급 / 2~3급 / 4급 / 5~6급)은 제가 나눈 거예요.</p>`;
 function openLic(){$('mbody').innerHTML=LIC;$('modal').hidden=false;try{history.pushState({n:navSnap()},'');}catch(e){}}
 function closeLic(){$('modal').hidden=true;}
 /* ---------- 화면 그리기 ---------- */
