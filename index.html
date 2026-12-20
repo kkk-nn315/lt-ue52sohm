@@ -291,7 +291,7 @@ var PACKS={
  en:'https://kkk-nn315.github.io/lt-ue52soh3/',
  vi:'https://kkk-nn315.github.io/lt-ue52soh4/'
 };
-function AUDURL(key){var p=String(key).split('_');var lg=p[0].length===1?p[1]:p[0];var u=PACKS[lg]||'';if(u&&location.hostname==='appassets.local'){var m=u.match(/github\.io\/([^\/]+)\//);if(m)return '/p/'+m[1]+'/audio/'+key+'.mp3';}return u+'audio/'+key+'.mp3'+(/vi_f_s$/.test(key)?'?v=2':(/^(q|1)_ko_f_n$/.test(key)?'?v=2':''));}
+function AUDURL(key){var p=String(key).split('_');var lg=p[0].length===1?p[1]:p[0];var u=PACKS[lg]||'';if(u&&location.hostname==='appassets.local'){var m=u.match(/github\.io\/([^\/]+)\//);if(m)return '/p/'+m[1]+'/audio/'+key+'.mp3';}return u+'audio/'+key+'.mp3'+(/vi_f_s$/.test(key)?'?v=2':(/^(q|1)_ko_f_n$/.test(key)?'?v=3':''));}
 </script>
 <script>
 // [분류, 한국어, 영어, 중국어, 병음, 일본어, 로마자(일본어 읽기)]
