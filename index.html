@@ -19,7 +19,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Hiragino Sans","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.spk{margin-top:10px;text-align:center}.spks{font-size:44px;font-weight:800;line-height:1}.spks small{font-size:16px;margin-left:2px}.spkm{font-size:16px;margin:6px 0}.spkt{font-size:22px;letter-spacing:1px;margin:6px 0}.spkt .g{color:#1a7f37}.spkt .x{color:#c62828;text-decoration:underline}.spkh{font-size:14px;color:#555}.spkn{font-size:12px;color:#888;margin-top:6px}</style>
+.spkc{margin-top:10px;text-align:center;padding:12px 14px}.spkc svg{margin:6px auto;display:block}.spks{font-size:44px;font-weight:800;line-height:1}.spks small{font-size:16px;margin-left:2px}.spkm{font-size:16px;margin:6px 0}.spkt{font-size:22px;letter-spacing:1px;margin:6px 0}.spkt .g{color:#1a7f37}.spkt .x{color:#c62828;text-decoration:underline}.spkh{font-size:14px;color:#555}.spkn{font-size:12px;color:#888;margin-top:6px}</style>
 </head>
 <body>
 <style>
@@ -15854,8 +15854,8 @@ h+=`<div class="repmain ${show?((R.listen||isClk(R.lang))?'on':''):'dim'}" data-
  if(show){const ex=actList().filter(k=>k!==R.lang&&SH[k]&&(k!=='es'||d[16]));if(ex.length)h+=`<div class="repx">${ex.map(k=>xrow(d,k)).join('')}</div>`;}
 }
  h+=`<div class="repst">${R.on?(R.phase||'…'):(R.resumed?'멈춤 · 지난번에 보던 곳에서 이어서 시작해요':'멈춤')}</div>`;
- h+=`<div style="margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${M.on?'':(HAS_TTS?'<button class="chip" data-devsay="1">📱 폰 음성으로 비교</button>':'')+`<button class="chip" data-speak="1">${SPK.st==='listen'?'🎤 듣는 중… (누르면 취소)':'🎤 말하기 점수'}</button><button class="chip" data-flag="1">${isFlag(d)?'🚩 신고함 (누르면 취소)':'🚩 소리가 이상해요'}</button>`}</div>`;
- if(!M.on)h+=spkCard(d);
+ h+=`<div style="margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${M.on?'':(HAS_TTS?'<button class="chip" data-devsay="1">📱 폰 음성으로 비교</button>':'')+`<button class="chip" data-speak="1">${SPK.st==='listen'?'🎤 듣는 중… (누르면 취소)':'🎤 말하기 점수'}</button>${R.lang==='zh'?`<button class="chip" data-tone="1">${TONE.st==='rec'?'🎙 녹음 중… (누르면 취소)':'🎵 성조 보기'}</button>`:''}<button class="chip" data-flag="1">${isFlag(d)?'🚩 신고함 (누르면 취소)':'🚩 소리가 이상해요'}</button>`}</div>`;
+ if(!M.on){h+=spkCard(d);h+=toneCard(d);}
  h+=`<div class="bar"><i style="width:${Math.round((R.pos+1)/R.list.length*100)}%"></i></div></div>`;
  h+=`<div class="nav"><button class="btn" data-rep="prev">⏮ 이전</button><button class="btn pri big" data-rep="toggle">${R.on?'⏸ 멈춤':'▶ 시작'}</button><button class="btn" data-rep="next">다음 ⏭</button></div>`;
  $('view').innerHTML=h;
@@ -16308,11 +16308,11 @@ window.onSpeechResult=function(j){try{const r=typeof j==='string'?JSON.parse(j):
 function spkStop(){try{window.__spkrec&&window.__spkrec.abort();}catch(e){}try{window.AndroidSpeech&&window.AndroidSpeech.stop&&window.AndroidSpeech.stop();}catch(e){}window.__spkrec=null;}
 const SPKERR={'not-allowed':'마이크 사용을 허용해 주세요.','service-not-allowed':'이 기기에서는 음성인식을 쓸 수 없어요.','no-speech':'소리가 잘 안 들렸어요. 다시 말해 보세요.','audio-capture':'마이크를 찾지 못했어요.','network':'음성인식에는 인터넷이 필요해요.','language-not-supported':'이 언어는 이 기기 음성인식이 지원하지 않아요.','aborted':''};
 function spkCard(d){
- if(SPK.id!==d.id||!SPK.st||SPK.st==='listen'){return SPK.st==='listen'?'<div class="card spk"><div class="spkm">🎤 지금 말해 보세요…</div></div>':'';}
- if(SPK.st==='err')return SPK.msg?`<div class="card spk"><div class="spkm">${SPK.msg}</div></div>`:'';
+ if(SPK.id!==d.id||!SPK.st||SPK.st==='listen'){return SPK.st==='listen'?'<div class="card spkc"><div class="spkm">🎤 지금 말해 보세요…</div></div>':'';}
+ if(SPK.st==='err')return SPK.msg?`<div class="card spkc"><div class="spkm">${SPK.msg}</div></div>`:'';
  const r=SPK.res;const sc=r.score;
  const face=sc>=90?'👍 아주 좋아요':sc>=70?'🙂 좋아요, 거의 맞아요':sc>=40?'🙂 조금만 더 또박또박':'🔁 다시 한 번 해 봐요';
- return `<div class="card spk"><div class="spks">${sc}<small>점</small></div><div class="spkm">${face}</div><div class="spkt">${r.D.map((c,i)=>{const k=r.map.indexOf(i);return k<0?c:`<span class="${r.ok[k]?'g':'x'}">${c}</span>`;}).join('')}</div><div class="spkh">들린 말 · ${r.heard||'(없음)'}</div><div class="spkn">기계가 알아들은 결과예요. 억양과 성조는 비교하지 않아요.</div></div>`;
+ return `<div class="card spkc"><div class="spks">${sc}<small>점</small></div><div class="spkm">${face}</div><div class="spkt">${r.D.map((c,i)=>{const k=r.map.indexOf(i);return k<0?c:`<span class="${r.ok[k]?'g':'x'}">${c}</span>`;}).join('')}</div><div class="spkh">들린 말 · ${r.heard||'(없음)'}</div><div class="spkn">기계가 알아들은 글자 결과예요.${R.lang==='zh'?' 성조는 "🎵 성조 보기"로 따로 확인해요.':' 억양은 비교하지 않아요.'}</div></div>`;
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('[data-speak]');if(!t)return;e.preventDefault();
@@ -16332,6 +16332,117 @@ document.addEventListener('click',e=>{
  });
 });
 /*SPK_END*/
+/*TONE*/
+const TONE={st:'',id:null,res:null,msg:''};
+let TONEREC=null;
+function toneF0(x,sr){/* 목소리 높낮이(F0) 추출: YIN 방식. 프레임마다 Hz, 못 찾으면 0 */
+ const q=Math.max(1,Math.round(sr/16000)),fs=sr/q,n=Math.floor(x.length/q),y=new Float32Array(n);
+ for(let i=0;i<n;i++){let s=0;for(let k=0;k<q;k++)s+=x[i*q+k];y[i]=s/q;}
+ let m=0;for(let i=0;i<n;i++)m+=y[i];m/=(n||1);for(let i=0;i<n;i++)y[i]-=m;
+ const W=Math.round(fs*0.032),H=Math.round(fs*0.010),tmax=Math.round(fs/70),tmin=Math.max(2,Math.round(fs/450));
+ const out=[],rms=[];let mx=0;
+ for(let p=0;p+W+tmax<n;p+=H){let e=0;for(let j=0;j<W;j++)e+=y[p+j]*y[p+j];e=Math.sqrt(e/W);rms.push(e);if(e>mx)mx=e;}
+ const d=new Float32Array(tmax+1),cm=new Float32Array(tmax+1);let fi=0;
+ for(let p=0;p+W+tmax<n;p+=H,fi++){
+  if(rms[fi]<Math.max(0.12*mx,0.002)){out.push(0);continue;}
+  for(let t=1;t<=tmax;t++){let s=0;for(let j=0;j<W;j++){const v=y[p+j]-y[p+j+t];s+=v*v;}d[t]=s;}
+  let run=0;cm[0]=1;for(let t=1;t<=tmax;t++){run+=d[t];cm[t]=run>0?d[t]*t/run:1;}
+  let tau=-1;for(let t=tmin;t<=tmax;t++){if(cm[t]<0.2){while(t+1<=tmax&&cm[t+1]<cm[t])t++;tau=t;break;}}
+  if(tau<0){out.push(0);continue;}
+  let t2=tau;if(tau>1&&tau<tmax){const a=cm[tau-1],b=cm[tau],c=cm[tau+1],den=a-2*b+c;if(den>1e-9)t2=tau+0.5*(a-c)/den;}
+  out.push(fs/t2);
+ }
+ return out;
+}
+function toneContour(f){/* Hz 프레임 → 반음(st) 흐름(유성음만). 평균 높이는 빼서 사람마다 달라도 비교 가능 */
+ let v=f.map(x=>x>0?12*Math.log2(x):0);
+ // 짧은 유성 구간 제거
+ let i=0;while(i<v.length){if(v[i]===0){i++;continue;}let j=i;while(j<v.length&&v[j]!==0)j++;if(j-i<5)for(let k=i;k<j;k++)v[k]=0;i=j;}
+ // 주변 중앙값에서 크게 벗어난 점(옥타브 오류) 제거
+ const w=v.slice();for(let a=0;a<v.length;a++){if(!v[a])continue;const nb=[];for(let k=Math.max(0,a-6);k<=Math.min(v.length-1,a+6);k++)if(v[k])nb.push(v[k]);nb.sort((p,q)=>p-q);const med=nb[nb.length>>1];if(Math.abs(v[a]-med)>5)w[a]=0;}
+ let s=w.filter(x=>x>0);if(s.length<8)return [];
+ const mean=s.reduce((p,q)=>p+q,0)/s.length;s=s.map(x=>x-mean);
+ // 3점 이동평균
+ return s.map((x,k)=>{let t=0,c=0;for(let u=k-1;u<=k+1;u++)if(u>=0&&u<s.length){t+=s[u];c++;}return t/c;});
+}
+function toneShrink(a,n){if(a.length<=n)return a.slice();const o=[];for(let i=0;i<n;i++){const s=Math.floor(i*a.length/n),e=Math.max(s+1,Math.floor((i+1)*a.length/n));let t=0;for(let k=s;k<e;k++)t+=a[k];o.push(t/(e-s));}return o;}
+function toneDTW(a,b){/* 두 흐름의 모양 차이(반음). 속도는 조금만 늘려 맞추고, 늘릴수록 벌점 */
+ const n=a.length,m=b.length,INF=1e9,band=0.12,pen=0.5;
+ const D=Array.from({length:n+1},()=>new Float32Array(m+1).fill(INF)),L=Array.from({length:n+1},()=>new Int16Array(m+1));D[0][0]=0;
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){
+  if(Math.abs(i/n-j/m)>band)continue;
+  const c=Math.min(Math.abs(a[i-1]-b[j-1]),8);
+  let bd=D[i-1][j-1],bl=L[i-1][j-1];
+  if(D[i-1][j]+pen<bd){bd=D[i-1][j]+pen;bl=L[i-1][j];}
+  if(D[i][j-1]+pen<bd){bd=D[i][j-1]+pen;bl=L[i][j-1];}
+  D[i][j]=bd+c;L[i][j]=bl+1;
+ }
+ return D[n][m]>=INF?8:D[n][m]/Math.max(1,L[n][m]);
+}
+function toneCompare(ref,usr){
+ const a=toneShrink(ref,100),b=toneShrink(usr,100);if(a.length<8||b.length<8)return null;
+ const c=toneDTW(a,b);return {cost:c,score:Math.max(0,Math.min(100,Math.round(100*Math.exp(-Math.pow(c/2.2,1.4))))),a:toneShrink(ref,60),b:toneShrink(usr,60)};
+}
+function toneRecord(cb){/* 마이크로 한 문장 녹음. 말이 끝나고 잠깐 조용하면 자동 종료 */
+ let ac=null,stream=null,proc=null,done=false;const chunks=[];
+ const fin=(err)=>{if(done)return;done=true;try{proc&&proc.disconnect();}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop());}catch(e){}const sr=ac?ac.sampleRate:44100;try{ac&&ac.close();}catch(e){}TONEREC=null;
+  if(err){cb({ok:false,err});return;}
+  let n=0;chunks.forEach(c=>n+=c.length);const x=new Float32Array(n);let o=0;chunks.forEach(c=>{x.set(c,o);o+=c.length;});cb({ok:true,x,sr});};
+ TONEREC={stop:()=>fin('aborted')};
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fin('unsupported');return;}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}}).then(s=>{
+  if(done){s.getTracks().forEach(t=>t.stop());return;}
+  stream=s;const C=window.AudioContext||window.webkitAudioContext;ac=new C();const src=ac.createMediaStreamSource(s);
+  proc=ac.createScriptProcessor(4096,1,1);const z=ac.createGain();z.gain.value=0;src.connect(proc);proc.connect(z);z.connect(ac.destination);
+  let t=0,floor=0.004,started=false,quiet=0,fl=0;const blk=4096/ac.sampleRate;
+  proc.onaudioprocess=ev=>{if(done)return;const a=ev.inputBuffer.getChannelData(0);const c=new Float32Array(a);chunks.push(c);t+=blk;
+   let e=0;for(let i=0;i<c.length;i+=4)e+=c[i]*c[i];e=Math.sqrt(e/(c.length/4));
+   if(!started){if(fl<6){floor=Math.max(floor,e);fl++;}else if(e>Math.max(0.015,floor*3)){started=true;quiet=0;}
+    if(t>7&&!started)fin('no-speech');}
+   else{if(e<Math.max(0.008,floor*1.8)){quiet+=blk;}else quiet=0;if(quiet>0.9||t>12)fin(null);}};
+ }).catch(e=>fin(e&&e.name==='NotAllowedError'?'not-allowed':'audio-capture'));
+}
+function toneRef(d){/* 지금 보고 있는 문장의 원본 음성에서 높낮이 흐름 뽑기 */
+ const sg=segOf(d,'n');if(!sg||!ensureAC())return Promise.reject(new Error('no ref'));
+ return getBuf(sg.key).then(buf=>{const sr=buf.sampleRate,ch=buf.getChannelData(0);const s=Math.max(0,Math.floor(sg.s*sr)),e=Math.min(ch.length,Math.ceil(sg.e*sr));return toneContour(toneF0(ch.subarray(s,e),sr));});
+}
+const TONEERR={'not-allowed':'마이크 사용을 허용해 주세요.','audio-capture':'마이크를 찾지 못했어요.','no-speech':'소리가 잘 안 들렸어요. 다시 해 보세요.','unsupported':'이 기기에서는 녹음을 쓸 수 없어요.','aborted':'','tooshort':'목소리 높낮이를 읽지 못했어요. 조금 더 크게, 조용한 곳에서 다시 해 보세요.'};
+function toneGraph(a,b){
+ const W=300,Hh=100,mx=Math.max(6,...a.map(Math.abs),...b.map(Math.abs));const sc=(Hh/2-8)/mx;
+ const pl=(s,col,w)=>`<polyline fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" points="${s.map((v,i)=>(6+i*(W-12)/Math.max(1,s.length-1)).toFixed(1)+','+(Hh/2-v*sc).toFixed(1)).join(' ')}"/>`;
+ return `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;max-width:340px;background:#f6f7f9;border-radius:10px"><line x1="0" y1="${Hh/2}" x2="${W}" y2="${Hh/2}" stroke="#d5d8dd" stroke-dasharray="3 3"/>${pl(a,'#3b82f6',4)}${pl(b,'#f97316',3)}</svg>`;
+}
+function toneCard(d){
+ if(R.lang!=='zh'||TONE.id!==d.id||!TONE.st)return '';
+ if(TONE.st==='rec')return '<div class="card spkc"><div class="spkm">🎙 지금 말해 보세요… 다 하면 잠깐 멈추세요.</div></div>';
+ if(TONE.st==='busy')return '<div class="card spkc"><div class="spkm">높낮이 분석 중…</div></div>';
+ if(TONE.st==='err')return TONE.msg?`<div class="card spkc"><div class="spkm">${TONE.msg}</div></div>`:'';
+ const r=TONE.res,sc=r.score;
+ const face=sc>=80?'👍 성조 흐름이 잘 맞아요':sc>=60?'🙂 대체로 비슷해요':sc>=40?'🙂 오르내림이 조금 달라요':'🔁 높낮이가 많이 달라요. 파란 선을 따라해 보세요';
+ return `<div class="card spkc"><div class="spks">${sc}<small>점</small></div><div class="spkm">${face}</div>${toneGraph(r.a,r.b)}<div class="spkh"><span style="color:#3b82f6">━ 원본</span> &nbsp; <span style="color:#f97316">━ 내 목소리</span></div><div class="spkt" style="font-size:18px">${esc(d[4]||'')}</div><div class="spkn">목소리 높낮이 모양을 비교한 값이에요(소리 크기·말 속도·높은 목소리 낮은 목소리는 상관없어요). 기계로 잰 참고용이고 선생님 평가는 아니에요.</div></div>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest&&e.target.closest('[data-tone]');if(!t)return;e.preventDefault();
+ const d=R.list&&R.list[R.pos];if(!d||R.lang!=='zh')return;
+ if(TONE.st==='rec'){try{TONEREC&&TONEREC.stop();}catch(x){}TONE.st='';updateRep();return;}
+ if(R.on){repStop();R.show=true;R.listen=false;R.phase='멈춤';}
+ try{stopCur();}catch(x){}try{spkStop();}catch(x){}SPK.st='';
+ const id=d.id;TONE.id=id;TONE.st='rec';TONE.res=null;TONE.msg='';updateRep();
+ const refP=toneRef(d);refP.catch(()=>{});
+ toneRecord(r=>{
+  if(TONE.id!==id||TONE.st!=='rec')return;
+  if(!r.ok){TONE.st='err';TONE.msg=TONEERR[r.err]!==undefined?TONEERR[r.err]:'녹음에 실패했어요.';updateRep();return;}
+  TONE.st='busy';updateRep();
+  setTimeout(()=>{refP.then(ref=>{
+   if(TONE.id!==id)return;
+   const u=toneContour(toneF0(r.x,r.sr));const c=(ref.length>=8&&u.length>=8)?toneCompare(ref,u):null;
+   if(!c){TONE.st='err';TONE.msg=TONEERR.tooshort;}else{TONE.st='done';TONE.res=c;}
+   updateRep();
+  }).catch(()=>{TONE.st='err';TONE.msg='원본 소리를 불러오지 못했어요. 인터넷을 확인해 주세요.';updateRep();});},30);
+ });
+});
+/*TONE_END*/
+
 /* ---------- 폰(기기) 음성으로 같은 말 들어보기: 앱 소리와 귀로 비교 ---------- */
 document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('[data-devsay]');
