@@ -13011,7 +13011,7 @@ document.addEventListener('click',e=>{
  if(t.hasAttribute('data-flag')){const d=R.list&&R.list[R.pos];if(!d)return;const k=flagKey(d,R.lang),i=FLAGS.indexOf(k);if(i>=0)FLAGS.splice(i,1);else FLAGS.push(k);saveFlags();updateRep();}
  else if(t.hasAttribute('data-flaglist'))openFlags();
  else if(t.hasAttribute('data-flagcopy')){const x=flagText();let ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(x);ok=true;}}catch(err){}if(!ok){try{const r=document.createRange();r.selectNodeContents(document.getElementById('flgtxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');}catch(err){}}t.textContent=ok?'복사했어요':'글자를 길게 눌러 복사하세요';}
- else if(t.hasAttribute('data-flagclear')){if(confirm('신고 목록을 모두 지울까요?')){FLAGS=[];saveFlags();openFlags();updateRep();}}
+ else if(t.hasAttribute('data-flagclear')){if(t.dataset.sure==='1'){FLAGS=[];saveFlags();openFlags();updateRep();}else{t.dataset.sure='1';t.textContent='정말 모두 지울까요? 한 번 더 누르세요';setTimeout(()=>{try{t.dataset.sure='';t.textContent='모두 지우기';}catch(err){}},4000);}}
 });
 saveFlags();
 
