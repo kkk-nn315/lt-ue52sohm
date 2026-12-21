@@ -61,6 +61,7 @@ select{font-size:13px;padding:4px 6px;border-radius:8px;border:1px solid var(--l
 .repth{font-size:12px;color:var(--sub);margin-top:4px}
 .repko{font-size:24px;font-weight:700;margin:16px 6px 14px;word-break:keep-all}
 .repmain{font-size:34px;font-weight:700;margin:6px 4px;word-break:keep-all;min-height:46px;line-height:1.3}
+.repmain .hp{margin-right:-.5em}.repmain .hq{margin-right:-.3em}
 .repmain.dim{color:var(--line)}
 .repmain.on{color:var(--acc)}
 .reprd{font-size:17px;color:var(--sub)}
@@ -13709,6 +13710,7 @@ window.addEventListener('popstate',e=>{
 });
 
 /* ---------- 반복듣기 ---------- */
+function cjkTail(t){t=String(t);return t.replace(/([。，、])$/,'<span class="hp">$1</span>').replace(/([！？])$/,'<span class="hq">$1</span>');}
 let CLKT=0;
 function isClk(k){return R.clk===k&&R.clkPos===R.pos;}
 function clipMs(d,lang,tier){
@@ -13738,7 +13740,7 @@ function updateRep(){
  const show=R.show||!R.on;
  let h=`<div class="card repc"><div class="rephead"><span class="repno">${R.pos+1}<small> / ${R.list.length}</small></span>${d[8]?`<span class="repth"># ${d[8]}</span>`:''}</div>`;
  if(M.on){h+=mBody(d);}else{
-h+=`<div class="repmain ${show?((R.listen||isClk(R.lang))?'on':''):'dim'}" data-main="1" data-len="${show?(String(d[l.i]).length>26?3:String(d[l.i]).length>14?2:1):1}" role="button" aria-label="누르면 소리가 나와요">${show?d[l.i]:'· · ·'}</div>`;
+h+=`<div class="repmain ${show?((R.listen||isClk(R.lang))?'on':''):'dim'}" data-main="1" data-len="${show?(String(d[l.i]).length>26?3:String(d[l.i]).length>14?2:1):1}" role="button" aria-label="누르면 소리가 나와요">${show?cjkTail(d[l.i]):'· · ·'}</div>`;
  if(show&&l.r&&S.roman)h+=`<div class="reprd">${d[l.r]}</div>`;
  if(show&&S.hgOn&&d[HGI[R.lang]])h+=`<div class="rephg">${d[HGI[R.lang]]}</div>`;
  h+=`<div class="repko">${d[1]}</div>`;
