@@ -16204,6 +16204,9 @@ document.addEventListener('change',e=>{
  else if(t.id==='ssel'){S.speed=t.value;}
 });
 document.addEventListener('keyup',e=>{if(e.key==='Escape')closeLic();});
+/*WARM*/let WARMT=0;function warmBuf(){try{if(R.on||M.on||!R.list||!R.list.length)return;const d=R.list[R.pos];if(!d)return;const sg=segOf(d,'n');if(!sg||!sg.key||BUF[sg.key])return;if(!ensureAC())return;getBuf(sg.key).catch(()=>{});}catch(e){}}
+function warmSoon(){try{clearTimeout(WARMT);WARMT=setTimeout(warmBuf,300);}catch(e){}}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);warmSoon();return x;};const _u=updateRep;updateRep=function(){const x=_u.apply(this,arguments);if(!R.on)warmSoon();return x;};}/*WARM_END*/
 function start(d){load();render();}
 const hot=window.claude?.hot;
 hot?.ready?hot.ready(start):start({});
