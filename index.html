@@ -10133,7 +10133,7 @@ const MSPD={n:'보통',s:'느리게',sn:'느리게 → 보통'};
 const MGAPS={z:['없음',()=>0.2],x:['아주 짧게',()=>0.6],s:['짧게',()=>1.2],m:['보통',x=>x+1],l:['길게',x=>x*2+1.5]};
 const MSG={s:['1초',1],m:['2초',2],l:['3초',3],x:['5초',5]};
 const MPOOL={};
-const KOP={on:true};
+const KOP={on:true};  /* 한국어는 항상 폰 음성(선택 없음) */
 const useKoPhone=()=>{try{loadVoices();}catch(e){}return KOP.on&&HAS_TTS&&!!pickVoice('ko-KR');};
 /*MSLICE*/
 const MHD={},MSB={},MSBK=[];
@@ -10274,7 +10274,7 @@ function mOpts(){
  +`<label>속도 ${sel('rmsp',MSPD,M.sp)}</label><label>언어 사이 쉬는 시간 ${sel('rmgap',MGAPS,M.gap)}</label><label>문장 사이 쉬는 시간 ${sel('rmsg',MSG,M.sgap)}</label>`
  +`<span class="optlab" style="flex-basis:100%">읽을 언어와 순서 (▲▼로 순서를 바꿔요)</span>`
  +ks.map((k,i)=>`<div style="display:flex;align-items:center;gap:6px;flex-basis:100%"><label style="flex:1"><input type="checkbox" data-muse="${k}" ${M.use[k]!==false?'checked':''}> ${i+1}. ${mName(k)}</label><button class="chip" data-mmv="${k}|-1" ${i?'':'disabled'} aria-label="위로">▲</button><button class="chip" data-mmv="${k}|1" ${i<ks.length-1?'':'disabled'} aria-label="아래로">▼</button></div>`).join('')
- +`<label><input type="checkbox" id="rkop" ${KOP.on?'checked':''}> 한국어는 폰 음성</label><label><input type="checkbox" id="rshuf" ${R.shuf?'checked':''}> 섞어서</label><label><input type="checkbox" id="rom" ${S.roman?'checked':''}> 병음·로마자</label><label><input type="checkbox" id="rhg" ${S.hgOn?'checked':''}> 한글 읽기</label>`
+ +`<label><input type="checkbox" id="rshuf" ${R.shuf?'checked':''}> 섞어서</label><label><input type="checkbox" id="rom" ${S.roman?'checked':''}> 병음·로마자</label><label><input type="checkbox" id="rhg" ${S.hgOn?'checked':''}> 한글 읽기</label>`
 ;
 }
 function mBody(d){
@@ -10319,7 +10319,7 @@ function repOpts(){
  const lg=LGN();
  let o=mt+(R.lang==='vi'?`<label>목소리 <select id="vsel" disabled><option>여자 (1가지뿐)</option></select></label>`:`<label>목소리 <select id="vsel"><option value="f" ${S.voice==='f'?'selected':''}>여자</option><option value="m" ${S.voice==='m'?'selected':''}>남자</option></select></label>`)+`<label>음량 <select id="volsel"><option value="norm" ${S.vol==='norm'?'selected':''}>보통</option><option value="big" ${S.vol==='big'?'selected':''}>크게</option><option value="huge" ${S.vol==='huge'?'selected':''}>아주 크게</option></select></label>`
  +`<label>반복 ${sel('rpat',PATS,R.pat)}</label><label>따라 말할 시간 ${sel('rgap',GAPS,R.gap)}</label>`
- +`<label><input type="checkbox" id="rkop" ${KOP.on?'checked':''}> 한국어는 폰 음성</label><label><input type="checkbox" id="rshuf" ${R.shuf?'checked':''}> 섞어서</label>`
+ +`<label><input type="checkbox" id="rshuf" ${R.shuf?'checked':''}> 섞어서</label>`
  +`<label><input type="checkbox" id="rom" ${S.roman?'checked':''}> 병음·로마자</label><label><input type="checkbox" id="rhg" ${S.hgOn?'checked':''}> 한글 읽기</label>`
  +`<label><input type="checkbox" id="rko" ${R.ko?'checked':''}> 한국어 뜻 먼저 읽어주기</label>`
  +`<span class="optlab">아래에 보일 언어</span>`
@@ -10336,7 +10336,7 @@ function repOpt(t){
  if(t.id==='rgap'){R.gap=t.value;return true;}
  if(t.id==='rhg'){S.hgOn=t.checked;updateRep();return true;}
  if(t.id==='rko'){R.ko=t.checked;if(!R.ko){try{speechSynthesis.cancel();}catch(e){}}save();return true;}
- if(t.id==='rkop'){KOP.on=t.checked;save();return true;}
+ 
  if(t.id==='rshuf'){repStop();R.shuf=t.checked;if(R.shuf){const o=pget();o.seed=newSeed();delete o.rep;psave();}buildList();render();return true;}
  return false;
 }
@@ -10470,7 +10470,7 @@ function repAct(a){
  }
 }
 const KEY='lang-wkk-v2';
-function save(){try{localStorage.setItem(KEY,JSON.stringify({v:4,SH,act:ACT,hg:S.hgOn,roman:S.roman,voice:S.voice,rl:R.lang,pat:R.pat,gap:R.gap,mean:R.mean,ko:R.ko,vol:S.vol,shuf:R.shuf,kop:KOP.on,mm:{ord:M.ord,use:M.use,sp:M.sp,gap:M.gap,sgap:M.sgap}}));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:4,SH,act:ACT,hg:S.hgOn,roman:S.roman,voice:S.voice,rl:R.lang,pat:R.pat,gap:R.gap,mean:R.mean,ko:R.ko,vol:S.vol,shuf:R.shuf,mm:{ord:M.ord,use:M.use,sp:M.sp,gap:M.gap,sgap:M.sgap}}));}catch(e){}}
 function load(){
  try{
   const o=JSON.parse(localStorage.getItem(KEY)||'{}');
@@ -10486,7 +10486,6 @@ function load(){
   if(typeof o.shuf==='boolean')R.shuf=o.shuf;
   if(o.v>=4&&typeof o.ko==='boolean')R.ko=o.ko;
   if(VOLG[o.vol])S.vol=o.vol;
-  if(typeof o.kop==='boolean')KOP.on=o.kop;
   if(o.mm){if(Array.isArray(o.mm.ord)&&o.mm.ord.every(k=>typeof k==='string'))M.ord=o.mm.ord.filter(k=>['ko','zh','ja','en','vi','es'].includes(k));['ko','zh','ja','en','vi','es'].forEach(k=>{if(!M.ord.includes(k))M.ord.push(k);});if(o.mm.use)Object.keys(M.use).forEach(k=>{if(typeof o.mm.use[k]==='boolean')M.use[k]=o.mm.use[k];});if(MSPD[o.mm.sp])M.sp=o.mm.sp;if(MGAPS[o.mm.gap])M.gap=o.mm.gap;if(MSG[o.mm.sgap])M.sgap=o.mm.sgap;}
  }catch(e){}
 }
