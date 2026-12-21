@@ -12218,7 +12218,7 @@ function mBody(d){
  const rows=mUsed().map(k=>{
   const l=L.find(x=>x.k===k),t=d[l.i];if(!t)return '';
   const sub=[];if(l.r&&S.roman&&d[l.r])sub.push(d[l.r]);if(S.hgOn&&d[HGI[k]])sub.push(`<b>${d[HGI[k]]}</b>`);
-  const on=R.on&&M.cur===k;
+  const on=(R.on&&M.cur===k)||isClk(k);
   return `<div class="xr" style="padding:7px 8px;border-radius:10px;${on?'background:var(--accbg)':(R.on&&M.cur?'opacity:.55':'')}"><span class="xt">${k==='ko'?'한':SHORT[k]}</span><div class="xb"><div class="xm" data-xsay="${k}" style="${on?'font-weight:700;color:var(--acc)':''}">${t}</div>${sub.length?`<div class="xs">${sub.join(' · ')}</div>`:''}</div></div>`;
  }).join('');
  return `<div class="repx" style="margin-top:8px">${rows||'<div class="rd">고른 언어가 없어요. 옵션에서 언어를 골라 주세요.</div>'}</div>`;
@@ -12577,11 +12577,24 @@ window.addEventListener('popstate',e=>{
 });
 
 /* ---------- 반복듣기 ---------- */
+let CLKT=0;
+function isClk(k){return R.clk===k&&R.clkPos===R.pos;}
+function clipMs(d,lang,tier){
+ const t=tier||S.speed;
+ if(lang==='ko'){try{const ks=koSeg(d);if(ks&&!useKoPhone())return Math.max(800,(ks.e-ks.s)*1000+250);}catch(e){}return 2500;}
+ const sp=SPR[aKey(d,lang,t)]&&SPR[aKey(d,lang,t)][aIdx(d,lang)];
+ if(sp)return Math.max(800,(sp[1]-sp[0])*(tier==='s'?1/0.75:1)*1000+250);
+ return 3000;
+}
+function clickHL(d,lang,tier){
+ R.clk=lang;R.clkPos=R.pos;updateRep();clearTimeout(CLKT);
+ CLKT=setTimeout(()=>{R.clk='';updateRep();},clipMs(d,lang,tier));
+}
 function xrow(d,k){
  const l=L.find(x=>x.k===k),sub=[];
  if(l.r&&S.roman&&d[l.r])sub.push(d[l.r]);
  if(S.hgOn&&d[HGI[k]])sub.push(`<b>${d[HGI[k]]}</b>`);
- return `<div class="xr"><span class="xt">${SHORT[k]}</span><div class="xb"><div class="xm" data-xsay="${k}">${d[l.i]}</div>${sub.length?`<div class="xs">${sub.join(' · ')}</div>`:''}</div></div>`;
+ const on=isClk(k);return `<div class="xr" style="${on?'padding:7px 8px;border-radius:10px;background:var(--accbg)':''}"><span class="xt">${SHORT[k]}</span><div class="xb"><div class="xm" data-xsay="${k}" style="${on?'font-weight:700;color:var(--acc)':''}">${d[l.i]}</div>${sub.length?`<div class="xs">${sub.join(' · ')}</div>`:''}</div></div>`;
 }
 function updateRep(){
  mediaSync();
@@ -12593,7 +12606,7 @@ function updateRep(){
  const show=R.show||!R.on;
  let h=`<div class="card repc"><div class="rephead"><span class="repno">${R.pos+1}<small> / ${R.list.length}</small></span>${d[8]?`<span class="repth"># ${d[8]}</span>`:''}</div>`;
  if(M.on){h+=mBody(d);}else{
-h+=`<div class="repmain ${show?(R.listen?'on':''):'dim'}" data-main="1" data-len="${show?(String(d[l.i]).length>26?3:String(d[l.i]).length>14?2:1):1}" role="button" aria-label="누르면 소리가 나와요">${show?d[l.i]:'· · ·'}</div>`;
+h+=`<div class="repmain ${show?((R.listen||isClk(R.lang))?'on':''):'dim'}" data-main="1" data-len="${show?(String(d[l.i]).length>26?3:String(d[l.i]).length>14?2:1):1}" role="button" aria-label="누르면 소리가 나와요">${show?d[l.i]:'· · ·'}</div>`;
  if(show&&l.r&&S.roman)h+=`<div class="reprd">${d[l.r]}</div>`;
  if(show&&S.hgOn&&d[HGI[R.lang]])h+=`<div class="rephg">${d[HGI[R.lang]]}</div>`;
  h+=`<div class="repko">${d[1]}</div>`;
@@ -12875,8 +12888,8 @@ document.addEventListener('click',e=>{
  else if(ds.rep){repAct(ds.rep);}
  else if(ds.go){S.idx+=+ds.go;S.rev={};render();}
  else if(ds.rev){S.rev[ds.rev]=true;render();}
- else if(ds.main!==undefined){if(!R.on){const d=R.list[R.pos];if(d)playRow(d,R.lang);}else{note('반복 중에는 ⏸ 멈춤을 먼저 눌러 주세요.');setTimeout(()=>note(''),2000);}}
- else if(ds.xsay){const d=R.list[R.pos];if(d&&!R.on)playRow(d,ds.xsay);}
+ else if(ds.main!==undefined){if(!R.on){const d=R.list[R.pos];if(d){playRow(d,R.lang);clickHL(d,R.lang);}}else{note('반복 중에는 ⏸ 멈춤을 먼저 눌러 주세요.');setTimeout(()=>note(''),2000);}}
+ else if(ds.xsay){const d=R.list[R.pos];if(d&&!R.on){playRow(d,ds.xsay);clickHL(d,ds.xsay);}}
  else if(ds.say){
   const l=L.find(x=>x.k===ds.say);
   const d=S.tab==='study'?spool()[S.idx]:S.tab==='pick'?P.d:S.tab==='dict'?W.d:S.q.a;
