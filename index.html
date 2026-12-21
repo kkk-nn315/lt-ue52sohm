@@ -19,7 +19,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Hiragino Sans","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.spk{margin-top:10px;text-align:center}.spks{font-size:44px;font-weight:800;line-height:1}.spks small{font-size:16px;margin-left:2px}.spkm{font-size:16px;margin:6px 0}.spkt{font-size:22px;letter-spacing:1px;margin:6px 0}.spkt .g{color:#1a7f37}.spkt .x{color:#c62828;text-decoration:underline}.spkh{font-size:14px;color:#555}.spkn{font-size:12px;color:#888;margin-top:6px}</style>
 </head>
 <body>
 <style>
@@ -15854,7 +15854,8 @@ h+=`<div class="repmain ${show?((R.listen||isClk(R.lang))?'on':''):'dim'}" data-
  if(show){const ex=actList().filter(k=>k!==R.lang&&SH[k]&&(k!=='es'||d[16]));if(ex.length)h+=`<div class="repx">${ex.map(k=>xrow(d,k)).join('')}</div>`;}
 }
  h+=`<div class="repst">${R.on?(R.phase||'…'):(R.resumed?'멈춤 · 지난번에 보던 곳에서 이어서 시작해요':'멈춤')}</div>`;
- h+=`<div style="margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${M.on?'':(HAS_TTS?'<button class="chip" data-devsay="1">📱 폰 음성으로 비교</button>':'')+`<button class="chip" data-flag="1">${isFlag(d)?'🚩 신고함 (누르면 취소)':'🚩 소리가 이상해요'}</button>`}</div>`;
+ h+=`<div style="margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${M.on?'':(HAS_TTS?'<button class="chip" data-devsay="1">📱 폰 음성으로 비교</button>':'')+`<button class="chip" data-speak="1">${SPK.st==='listen'?'🎤 듣는 중… (누르면 취소)':'🎤 말하기 점수'}</button><button class="chip" data-flag="1">${isFlag(d)?'🚩 신고함 (누르면 취소)':'🚩 소리가 이상해요'}</button>`}</div>`;
+ if(!M.on)h+=spkCard(d);
  h+=`<div class="bar"><i style="width:${Math.round((R.pos+1)/R.list.length*100)}%"></i></div></div>`;
  h+=`<div class="nav"><button class="btn" data-rep="prev">⏮ 이전</button><button class="btn pri big" data-rep="toggle">${R.on?'⏸ 멈춤':'▶ 시작'}</button><button class="btn" data-rep="next">다음 ⏭</button></div>`;
  $('view').innerHTML=h;
@@ -16272,6 +16273,65 @@ document.addEventListener('click',e=>{
 });
 saveFlags();
 
+
+/*SPK*/
+const SPK={st:'',id:null,res:null,msg:''};
+const SPKL={ko:'ko-KR',zh:'zh-CN',ja:'ja-JP',en:'en-US',vi:'vi-VN',es:'es-ES'};
+function spkSupported(){return !!(window.AndroidSpeech||window.SpeechRecognition||window.webkitSpeechRecognition);}
+function spkNorm(t){return String(t||'').replace(/\(.*?\)/g,'').normalize('NFC').toLowerCase().replace(/[\s.,!?;:'"“”‘’~…，。！？、；：·\-—()\[\]～]/g,'');}
+function spkAlign(t,h){/* 정답 글자 t 와 들린 글자 h 의 최장 공통 부분열로 맞은 글자 표시 */
+ const A=[...t],B=[...h],n=A.length,m=B.length;
+ const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+ const ok=new Array(n).fill(false);let i=0,j=0;
+ while(i<n&&j<m){if(A[i]===B[j]){ok[i]=true;i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
+ const lcs=dp[0][0];return {ok,score:(n+m)?Math.round(200*lcs/(n+m)):0};
+}
+function spkJudge(target,alts){let best=null;
+ const disp=String(target).replace(/\(.*?\)/g,'');const D=[...disp],map=[];let T='';
+ D.forEach((c,i)=>{const n=spkNorm(c);if(n){map.push(i);T+=n;}});
+ (alts||[]).forEach(a=>{const H=spkNorm(a);const r=spkAlign(T,H);if(!best||r.score>best.score)best={score:r.score,ok:r.ok,heard:a,T,D,map};});
+ return best;}
+function spkListen(lang,cb){
+ let done=false;const fin=r=>{if(done)return;done=true;cb(r);};
+ try{
+  if(window.AndroidSpeech){window.__spkcb=fin;window.AndroidSpeech.start(SPKL[lang]||'en-US');return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const r=new SR();r.lang=SPKL[lang]||'en-US';r.interimResults=false;r.maxAlternatives=3;r.continuous=false;
+  r.onresult=e=>{const alts=[];try{for(const a of e.results[0])alts.push(a.transcript);}catch(x){}fin({ok:true,alts});};
+  r.onerror=e=>fin({ok:false,err:e&&e.error||'error'});
+  r.onend=()=>fin({ok:false,err:'no-speech'});
+  window.__spkrec=r;r.start();
+ }catch(e){fin({ok:false,err:'start-fail'});}
+}
+window.onSpeechResult=function(j){try{const r=typeof j==='string'?JSON.parse(j):j;if(window.__spkcb)window.__spkcb(r);}catch(e){}};
+function spkStop(){try{window.__spkrec&&window.__spkrec.abort();}catch(e){}try{window.AndroidSpeech&&window.AndroidSpeech.stop&&window.AndroidSpeech.stop();}catch(e){}window.__spkrec=null;}
+const SPKERR={'not-allowed':'마이크 사용을 허용해 주세요.','service-not-allowed':'이 기기에서는 음성인식을 쓸 수 없어요.','no-speech':'소리가 잘 안 들렸어요. 다시 말해 보세요.','audio-capture':'마이크를 찾지 못했어요.','network':'음성인식에는 인터넷이 필요해요.','language-not-supported':'이 언어는 이 기기 음성인식이 지원하지 않아요.','aborted':''};
+function spkCard(d){
+ if(SPK.id!==d.id||!SPK.st||SPK.st==='listen'){return SPK.st==='listen'?'<div class="card spk"><div class="spkm">🎤 지금 말해 보세요…</div></div>':'';}
+ if(SPK.st==='err')return SPK.msg?`<div class="card spk"><div class="spkm">${SPK.msg}</div></div>`:'';
+ const r=SPK.res;const sc=r.score;
+ const face=sc>=90?'👍 아주 좋아요':sc>=70?'🙂 좋아요, 거의 맞아요':sc>=40?'🙂 조금만 더 또박또박':'🔁 다시 한 번 해 봐요';
+ return `<div class="card spk"><div class="spks">${sc}<small>점</small></div><div class="spkm">${face}</div><div class="spkt">${r.D.map((c,i)=>{const k=r.map.indexOf(i);return k<0?c:`<span class="${r.ok[k]?'g':'x'}">${c}</span>`;}).join('')}</div><div class="spkh">들린 말 · ${r.heard||'(없음)'}</div><div class="spkn">기계가 알아들은 결과예요. 억양과 성조는 비교하지 않아요.</div></div>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest&&e.target.closest('[data-speak]');if(!t)return;e.preventDefault();
+ const d=R.list&&R.list[R.pos];if(!d)return;
+ if(SPK.st==='listen'){spkStop();SPK.st='';updateRep();return;}
+ if(!spkSupported()){SPK.id=d.id;SPK.st='err';SPK.msg='이 기기·앱에서는 아직 음성인식을 쓸 수 없어요. 크롬 브라우저에서 열거나 앱을 새로 받아 주세요.';updateRep();return;}
+ if(R.on){repStop();R.show=true;R.listen=false;R.phase='멈춤';}
+ try{stopCur();}catch(x){}
+ const l=L.find(x=>x.k===R.lang);if(!l)return;
+ const target=String(d[l.i]);const id=d.id;
+ SPK.id=id;SPK.st='listen';SPK.res=null;SPK.msg='';updateRep();
+ spkListen(R.lang,r=>{
+  if(SPK.st!=='listen'||SPK.id!==id)return;
+  if(!r.ok){SPK.st='err';SPK.msg=SPKERR[r.err]!==undefined?SPKERR[r.err]:'음성인식에 실패했어요. ('+r.err+')';}
+  else{const j=spkJudge(target,r.alts);if(!j){SPK.st='err';SPK.msg=SPKERR['no-speech'];}else{SPK.st='done';SPK.res=j;}}
+  updateRep();
+ });
+});
+/*SPK_END*/
 /* ---------- 폰(기기) 음성으로 같은 말 들어보기: 앱 소리와 귀로 비교 ---------- */
 document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('[data-devsay]');
