@@ -15321,10 +15321,15 @@ function mHsz(ab){const b=new Uint8Array(ab);let H=0;if(b[0]===73&&b[1]===68&&b[
  const f1=mFrameLen(b,H);let fr=f1?mFrameLen(b,H+f1):0;if(!fr)return {H,fr:MFR};
  /* 정보 프레임이 더 클 수 있음(저비트레이트): 실제 소리는 H+f1부터. mBuf는 H+fr*(F0+1)을 쓰므로 맞춰 둔다 */
  let hasInfo=false;for(let q=H+4;q<H+40;q++){const t=String.fromCharCode(b[q],b[q+1],b[q+2],b[q+3]);if(t==='Info'||t==='Xing'){hasInfo=true;break;}}return {H:hasInfo?H+f1-fr:H,fr};}
+/* 앱(APK) 안: 예전 앱은 '일부만 받기'를 처리하지 못하므로 파일 전체를 받고, 새 앱(UA에 lang5range)은 주소의 ?r=시작-끝 으로 받는다 */
+const INAPP=location.hostname==='appassets.local',APPR=INAPP&&/lang5range/.test(navigator.userAgent);
+function rangeFetch(key,a,b){const u=AUDURL(key);if(!INAPP)return fetch(u,{headers:{Range:'bytes='+a+'-'+b}}).then(r=>({r,part:r.status===206}));
+ if(APPR)return fetch(u+(u.indexOf('?')<0?'?':'&')+'r='+a+'-'+b).then(r=>({r,part:r.headers.get('X-Part')==='1'}));
+ return fetch(u).then(r=>({r,part:false}));}
 function mHead(key){
  if(MHD[key])return MHD[key];
- const p=fetch(AUDURL(key),{headers:{Range:'bytes=0-1023'}}).then(async r=>{
-  if(r.status===206){const ab=await r.arrayBuffer();const q=mHsz(ab);return {H:q.H,fr:q.fr,full:null};}
+ const p=rangeFetch(key,0,1023).then(async({r,part})=>{
+  if(part){const ab=await r.arrayBuffer();const q=mHsz(ab);return {H:q.H,fr:q.fr,full:null};}
   if(r.ok){const ab=await r.arrayBuffer();const q=mHsz(ab);return {H:q.H,fr:q.fr,full:ab};}
   throw new Error('http '+r.status);});
  const ks=Object.keys(MHD);if(ks.length>=8)delete MHD[ks[0]];
@@ -15339,8 +15344,8 @@ function mBuf(sg){
   let ab;
   if(h.full)ab=h.full.slice(a,b+1);
   else{
-   const r=await fetch(AUDURL(sg.key),{headers:{Range:'bytes='+a+'-'+b}});
-   if(r.status===206)ab=await r.arrayBuffer();
+   const {r,part}=await rangeFetch(sg.key,a,b);
+   if(part)ab=await r.arrayBuffer();
    else if(r.ok){const full=await r.arrayBuffer();h.full=full;ab=full.slice(a,b+1);}
    else throw new Error('http '+r.status);
   }
