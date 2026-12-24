@@ -300,9 +300,36 @@ html[data-fs=big] #tabs .tn{font-size:11px;letter-spacing:-.04em}
 .ailist{text-align:left;font-size:16px;line-height:1.7;margin:12px 0;padding-left:24px;word-break:keep-all}
 .aitxt{text-align:left;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.6;background:var(--bg);border-radius:12px;padding:12px;margin:0;max-height:220px;overflow:auto;user-select:text;-webkit-user-select:text}
 .aopen{line-height:1.2;display:flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* 학습마다 화면 하나 */
+html[data-study] .wrap,html[data-fs=big][data-study] .wrap{padding-bottom:28px;padding-top:12px}
+html[data-study] .top{margin-bottom:12px;gap:10px}
+html[data-study] .top h1{font-size:20px;flex:1}
+.top h1 small{display:inline-block;font-size:14px;font-weight:500;color:var(--sub);margin-left:4px}
+html[data-fs=big] .top h1{display:block;font-size:18px}
+html[data-study] .top .bk{min-width:44px;min-height:44px;padding:0;font-size:20px}
+html[data-study] .top #optb,html[data-study] .top #fsb{min-height:44px;padding:4px 12px}
+.row1{display:none}
+html[data-m=menu] .row1{display:flex;margin-bottom:8px}
+html[data-m=menu] #langs{flex-wrap:wrap;overflow:visible}
+html[data-m=menu] #langs .chip{min-height:44px;padding:8px 13px;font-size:16px}
+html[data-study] .nav{bottom:8px}
+html[data-study][data-opts=open] #sheet{bottom:12px;max-height:70vh}
+.mth{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font-size:16px}
+.mth select{flex:1;min-width:0;min-height:46px;font-size:16px}
+.bigc.tab1{padding:18px 20px;margin-bottom:10px}
+.ans{word-break:keep-all}
+.bigc.tab1 b{font-size:21px;margin-bottom:2px}
+.tgoo{margin-top:16px}
+.swbar{display:flex;gap:4px;margin:0 0 6px}
+.swbar i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.swbar i.on{background:var(--acc)}
+.swh{font-size:16px;font-weight:700;color:var(--acc);margin-bottom:8px}
+.exs{font-size:52px;font-weight:800;line-height:1.1}
+.exs small{font-size:22px;font-weight:600;color:var(--sub)}
 </style>
 <div class="wrap">
-<div class="top"><h1 id="h1">일상회화 반복학습</h1><button class="mini" id="homeBtn" data-home="1" style="display:none">처음으로</button><button class="mini" id="fsb" type="button" aria-label="글자 크기 바꾸기">글자 크게</button></div>
+<div class="top"><button class="mini bk" id="homeBtn" data-back="1" aria-label="뒤로" style="display:none">←</button><h1 id="h1">일상회화 반복학습</h1><button class="mini" id="fsb" type="button" aria-label="글자 크기 바꾸기">글자 크게</button></div>
 <div class="row1"><div class="chips" id="langs"></div><button class="mini" id="optb" type="button" aria-expanded="false" aria-label="설정" style="display:none">⚙ 설정</button></div><div id="lselbox"></div><div class="tabs" id="tabs"></div>
 <div class="chips" id="chips"></div>
 <div id="sheet"><div class="opts" id="opts"></div><div id="sheetfoot"></div></div>
@@ -1681,7 +1708,7 @@ const D=[
   ["단어", "에어컨", "air conditioner", "空调", "kōngtiáo", "エアコン", "eakon", "máy điều hòa", "", "콩탸오", "에아콘", "에어 컨디셔너", "마이 디에우 호아", "", 3],
   ["단어", "울다", "cry", "哭", "kū", "泣く", "naku", "khóc", "", "쿠", "나쿠", "크라이", "콕", "", 3],
   ["단어", "젓가락", "chopstick", "筷子", "kuàizi", "箸", "hashi", "đũa", "", "콰이쯔", "하시", "찹스틱스", "두어", "", 3],
-  ["단어", "생수", "mineral water", "矿泉水", "kuàngquánshuǐ", "ミネラルウォーター", "mineraru wōtā", "nước khoáng", "", "쾅취앤수이", "미네라루 워-타-", "미네랄 워터", "느억 코앙", "", 3],
+  ["단어", "생수", "mineral water", "矿泉水", "kuàngquánshuǐ", "ミネラルウォーター", "mineraru wōtā", "nước khoáng", "", "쾅취앤수이", "미네라루 워타", "미네랄 워터", "느억 코앙", "", 3],
   ["단어", "~에서 오다", "come from", "来自", "láizì", "〜から来る", "kara kuru", "đến từ", "", "라이쯔", "카라 쿠루", "컴 프롬", "덴 뜨", "", 3],
   ["단어", "파란색", "blue", "蓝", "lán", "青い、青色", "aoi, aoiro", "màu xanh dương", "", "란", "아오이, 아오이로", "블루", "마우 싸인 즈엉", "", 3],
 ["단어", "떠나다", "leave", "离开", "líkāi", "離れる", "hanareru", "rời khỏi", "", "리카이", "하나레루", "리브", "러이 코이", "", 3],
@@ -1742,7 +1769,7 @@ const D=[
   ["단어", "만약", "if", "如果", "rúguǒ", "もし", "moshi", "nếu", "", "루궈", "모시", "이프", "네우", "", 3],
   ["단어", "우산", "umbrella", "伞", "sǎn", "傘", "kasa", "cái ô", "", "싼", "가사", "엄브렐라", "까이 오", "", 3],
   ["단어", "쓸다", "sweep", "扫", "sǎo", "掃く", "haku", "quét", "", "사오", "하쿠", "스윕", "꾸앳", "", 3],
-  ["단어", "소파", "sofa", "沙发", "shāfā", "ソファー", "sofā", "ghế sofa", "", "사파", "소파-", "소파", "게 소 파", "", 3],
+  ["단어", "소파", "sofa", "沙发", "shāfā", "ソファー", "sofā", "ghế sofa", "", "사파", "소파", "소파", "게 소 파", "", 3],
   ["단어", "윗옷", "top", "上衣", "shàngyī", "上着", "uwagi", "áo", "", "상이", "우와기", "탑", "아오", "", 3],
   ["단어", "숟가락", "spoon", "勺子", "sháozi", "スプーン", "supūn", "cái thìa", "", "사오쯔", "스푸-운", "스푼", "까이 티어", "", 3],
   ["단어", "곁", "by your side", "身边", "shēnbiān", "そば、身の回り", "soba, mi no mawari", "bên cạnh", "", "선비앤", "소바, 미노마와리", "바이 유어 사이드", "벤 까인", "", 3],
@@ -1787,7 +1814,7 @@ const D=[
   ["단어", "연착되다", "late", "晚点", "wǎndiǎn", "遅れる", "okureru", "trễ, chậm giờ", "", "완디앤", "오쿠레루", "레이트", "쩨, 쩜 저", "", 3],
   ["단어", "저녁 파티", "evening party", "晚会", "wǎnhuì", "夜の会", "yoru no kai", "buổi tối liên hoan", "", "완후이", "요루노 카이", "이브닝 파티", "부오이 또이 리엔 호안", "", 3],
   ["단어", "테니스", "tennis", "网球", "wǎngqiú", "テニス", "tenisu", "quần vợt", "", "왕치우", "테니스", "테니스", "꾸언 벗", "", 3],
-  ["단어", "웹사이트", "website", "网站", "wǎngzhàn", "ウェブサイト", "webusaito", "trang web", "", "왕잔", "웨브사이토", "웹사이트", "짱 웹", "", 3],
+  ["단어", "웹사이트", "website", "网站", "wǎngzhàn", "ウェブサイト", "webusaito", "trang web", "", "왕잔", "웨부사이토", "웹사이트", "짱 웹", "", 3],
   ["단어", "~을 위하여, ~이 되다", "for", "为", "wèi", "〜のために", "no tame ni", "vì, cho", "", "웨이", "노 다메니", "포", "비, 쪼", "", 3],
   ["단어", "~하기 위하여", "in order to", "为了", "wèile", "〜のために", "no tame ni", "để, vì", "", "웨이러", "노 다메니", "인 오더 투", "데, 비", "", 3],
 ["단어", "화장실", "restroom", "卫生间", "wèishēngjiān", "トイレ", "toire", "nhà vệ sinh", "", "웨이성지앤", "토이레", "레스트룸", "냐 베 신", "", 3],
@@ -1896,7 +1923,7 @@ const D=[
   ["단어", "숙제", "homework", "作业", "zuòyè", "宿題", "shukudai", "bài tập về nhà", "", "쭈어예", "슈쿠다이", "홈워크", "바이 떱 베 냐", "", 3],
   ["단어", "사랑, 애정", "love", "爱情", "àiqíng", "愛情", "aijō", "tình yêu", "", "아이칭", "아이죠-", "러브", "띤 예우", "", 4],
   ["단어", "사랑하는 마음, 자비심", "kindness", "爱心", "àixīn", "思いやり", "omoiyari", "lòng nhân ái", "", "아이신", "오모이야리", "카인드니스", "롱 년 아이", "", 4],
-  ["단어", "보안 검사", "security check", "安检", "ānjiǎn", "セキュリティチェック", "sekyuriti chekku", "kiểm tra an ninh", "", "안지앤", "세큐리티 책쿠", "시큐리티 체크", "끼엠 짜 안 닌", "", 4],
+  ["단어", "보안 검사", "security check", "安检", "ānjiǎn", "セキュリティチェック", "sekyuriti chekku", "kiểm tra an ninh", "", "안지앤", "세큐리티 쳇쿠", "시큐리티 체크", "끼엠 짜 안 닌", "", 4],
   ["단어", "배정하다, 일정을 짜다", "arrange", "安排", "ānpái", "手配する、段取りをする", "tehai suru, dandori o suru", "sắp xếp", "", "안파이", "데하이 스루, 단도리오 스루", "어레인지", "삽 쎕", "", 4],
   ["단어", "누르다, ~대로", "press", "按", "àn", "押す、〜に従って", "osu, ni shitagatte", "ấn, nhấn", "", "안", "오스, 니 시타갓테", "프레스", "언, 년", "", 4],
   ["단어", "제시간에", "on time", "按时", "ànshí", "時間通りに", "jikan dōri ni", "đúng giờ", "", "안스", "지칸 도-리니", "온 타임", "둥 저", "", 4],
@@ -2475,7 +2502,7 @@ const D=[
   ["단어", "상황", "situation", "情况", "qíngkuàng", "状況", "jōkyō", "tình hình", "", "칭쿠앙", "죠-쿄-", "시추에이션", "띤 힌", "", 4],
   ["단어", "축하하다", "celebrate", "庆祝", "qìngzhù", "祝う", "iwau", "ăn mừng", "", "칭주", "이와우", "셀러브레이트", "안 믕", "", 4],
   ["단어", "구단, 팀", "sports team", "球队", "qiúduì", "チーム", "chīmu", "đội bóng", "", "치우뚜이", "치-무", "스포츠 팀", "도이 봉", "", 4],
-  ["단어", "팬, 구기 팬", "fan", "球迷", "qiúmí", "ファン", "fan", "người hâm mộ", "", "치우미", "환", "팬", "응으어이 험 모", "", 4],
+  ["단어", "팬, 구기 팬", "fan", "球迷", "qiúmí", "ファン", "fan", "người hâm mộ", "", "치우미", "판", "팬", "응으어이 험 모", "", 4],
   ["단어", "구역", "area", "区", "qū", "区", "ku", "khu", "", "취", "쿠", "에어리어", "쿠", "", 4],
   ["단어", "차이, 구별하다", "difference", "区别", "qūbié", "違い、区別", "chigai, kubetsu", "sự khác biệt", "", "취비에", "치가이, 쿠베쓰", "디퍼런스", "스 칵 비엣", "", 4],
   ["단어", "가지다, 찾다", "take", "取", "qǔ", "取る", "toru", "lấy", "", "취", "도루", "테이크", "러이", "", 4],
@@ -2507,7 +2534,7 @@ const D=[
   ["단어", "들어가다", "enter", "入", "rù", "入る", "hairu", "vào", "", "루", "하이루", "엔터", "바오", "", 4],
   ["단어", "입구", "entrance", "入口", "rùkǒu", "入口", "iriguchi", "lối vào", "", "루커우", "이리구치", "엔트런스", "로이 바오", "", 4],
   ["단어", "입학하다", "enter school", "入学", "rùxué", "入学する", "nyūgaku suru", "nhập học", "", "루쉬에", "뉴-가쿠 스루", "엔터 스쿨", "녑 혹", "", 4],
-  ["단어", "입주하다, 숙박하다", "check in", "入住", "rùzhù", "チェックインする", "chekkuin suru", "nhận phòng", "", "루주", "책쿠인 스루", "체크 인", "년 퐁", "", 4],
+  ["단어", "입주하다, 숙박하다", "check in", "入住", "rùzhù", "チェックインする", "chekkuin suru", "nhận phòng", "", "루주", "쳇쿠인 스루", "체크 인", "년 퐁", "", 4],
   ["단어", "산책하다", "take a walk", "散步", "sànbù", "散歩する", "sanpo suru", "đi dạo", "", "싼뿌", "산포 스루", "테이크 어 워크", "디 자오", "", 4],
   ["단어", "QR 코드를 스캔하다", "scan code", "扫码", "sǎomǎ", "コードを読み取る", "kōdo o yomitoru", "quét mã", "", "사오마", "코-도오 요미토루", "스캔 코드", "꾸앳 마", "", 4],
 ["단어", "숲", "forest", "森林", "sēnlín", "森林", "shinrin", "rừng", "", "선린", "신린", "포레스트", "릉", "", 4],
@@ -2648,7 +2675,7 @@ const D=[
   ["단어", "저녁 식사", "dinner", "晚餐", "wǎncān", "夕食", "yūshoku", "bữa tối", "", "완찬", "유-쇼쿠", "디너", "브어 또이", "", 4],
   ["단어", "온라인 쇼핑", "shop online", "网购", "wǎnggòu", "ネットショッピング", "netto shoppingu", "mua sắm trực tuyến", "", "왕거우", "넷토 숍핑구", "샵 온라인", "무어 삼 쯕 뚜옌", "", 4],
   ["단어", "흔히, 자주", "often", "往往", "wǎngwǎng", "よく、往々にして", "yoku, ōō ni shite", "thường", "", "왕왕", "요쿠, 오-오-니시테", "오픈", "트엉", "", 4],
-  ["단어", "웹 페이지", "web page", "网页", "wǎngyè", "ウェブページ", "webu pēji", "trang web", "", "왕예", "웨브 페-지", "웹 페이지", "짱 웹", "", 4],
+  ["단어", "웹 페이지", "web page", "网页", "wǎngyè", "ウェブページ", "webu pēji", "trang web", "", "왕예", "웨부 페지", "웹 페이지", "짱 웹", "", 4],
   ["단어", "웹 주소", "web address", "网址", "wǎngzhǐ", "URL", "yūārueru", "địa chỉ web", "", "왕즈", "유-아-루에-루", "웹 어드레스", "지아 찌 웹", "", 4],
   ["단어", "위험하다", "danger", "危险", "wēixiǎn", "危険な", "kiken na", "nguy hiểm", "", "웨이시앤", "키켄 나", "데인저", "응우이 히엠", "", 4],
   ["단어", "맛", "taste", "味", "wèi", "味", "aji", "vị", "", "웨이", "아지", "테이스트", "비", "", 4],
@@ -3228,7 +3255,7 @@ const D=[
   ["단어", "축제", "festival", "节日", "jiérì", "祭り", "matsuri", "lễ hội", "", "졔르", "마츠리", "페스티벌", "레 호이", "ele", 0, "jl"],
   ["단어", "휴일, 쉬는 날", "holiday, rest", "假期", "jiàqī", "休み", "yasumi", "ngày nghỉ", "", "쟈치", "야스미", "할러데이, 레스트", "응아이 응이", "ele", 0, "jl"],
   ["단어", "여름방학", "summer vacation", "暑假", "shǔjià", "夏休み", "natsuyasumi", "nghỉ hè", "", "수쟈", "나츠야스미", "서머 베이케이션", "응이 해", "ele", 0, "jl"],
-  ["단어", "파티", "party", "聚会", "jùhuì", "パーティー", "paateii", "bữa tiệc", "", "쥐휘", "파테", "파티", "브어 띠엑", "ele", 0, "jl"],
+  ["단어", "파티", "party", "聚会", "jùhuì", "パーティー", "pātī", "bữa tiệc", "", "쥐휘", "파티", "파티", "브어 띠엑", "ele", 0, "jl"],
   ["단어", "경기, 시합", "match, game", "比赛", "bǐsài", "試合", "shiai", "trận đấu", "", "비쌔", "시아이", "매치, 게임", "쩐 더우", "ele", 0, "jl"],
   ["단어", "스포츠", "sport", "运动", "yùndòng", "スポーツ", "supootsu", "thể thao", "", "윈둥", "스포츠", "스포츠", "테 타오", "ele", 0, "jl"],
   ["단어", "취미", "hobby", "兴趣", "xìngqù", "趣味", "shumi", "sở thích", "", "싱취", "슈미", "하비", "서 틱", "ele", 0, "jl"],
@@ -3710,7 +3737,7 @@ const D=[
   ["단어", "팀", "team", "队", "duì", "チーム", "chiimu", "đội", "", "뒤", "치무", "팀", "도이", "ele", 0, "ec"],
   ["단어", "경기", "match", "比赛", "bǐsài", "試合", "shiai", "trận đấu", "", "비쌔", "시아이", "매치", "쩐 더우", "ele", 0, "ec"],
   ["단어", "취미", "hobby", "爱好", "àihào", "趣味", "shumi", "sở thích", "", "애하오", "슈미", "하비", "서 틱", "ele", 0, "ec"],
-  ["단어", "파티", "party", "派对", "pàiduì", "パーティー", "paateii", "bữa tiệc", "", "패뒤", "파테", "파티", "브어 띠엑", "ele", 0, "ec"],
+  ["단어", "파티", "party", "派对", "pàiduì", "パーティー", "pātī", "bữa tiệc", "", "패뒤", "파티", "파티", "브어 띠엑", "ele", 0, "ec"],
   ["단어", "선물", "gift", "礼物", "lǐwù", "プレゼント", "purezento", "món quà", "", "리우", "푸레젠토", "기프트", "몬 꽈", "ele", 0, "ec"],
   ["단어", "생일", "birthday", "生日", "shēngrì", "誕生日", "tanjoubi", "sinh nhật", "", "성르", "탄조비", "버스데이", "신 녓", "ele", 0, "ec"],
   ["단어", "결혼식", "wedding", "婚礼", "hūnlǐ", "結婚式", "kekkonshiki", "đám cưới", "", "훈리", "켓콘시키", "웨딩", "담 끄어이", "ele", 0, "ec"],
@@ -3761,7 +3788,7 @@ const D=[
   ["단어", "메뉴", "menu", "菜单", "càidān", "メニュー", "menyuu", "thực đơn", "", "채단", "메뉴", "메뉴", "특 던", "ele", 0, "ec"],
   ["단어", "계산서", "bill", "账单", "zhàngdān", "勘定", "kanjou", "hoá đơn", "", "장단", "칸조", "빌", "호아 던", "ele", 0, "ec"],
   ["단어", "숟가락", "spoon", "勺子", "sháozi", "スプーン", "supuun", "cái thìa", "", "사오쯔", "스푼", "스푼", "까이 티어", "ele", 0, "ec"],
-  ["단어", "포크", "fork", "叉子", "chāzi", "フォーク", "fooku", "cái dĩa", "", "차쯔", "후쿠", "포크", "까이 지어", "ele", 0, "ec"],
+  ["단어", "포크", "fork", "叉子", "chāzi", "フォーク", "fōku", "cái dĩa", "", "차쯔", "포쿠", "포크", "까이 지어", "ele", 0, "ec"],
   ["단어", "칼", "knife", "刀", "dāo", "ナイフ", "naifu", "con dao", "", "다오", "나이후", "나이프", "꼰 자오", "ele", 0, "ec"],
   ["단어", "접시", "plate", "盘子", "pánzi", "皿", "sara", "cái đĩa", "", "판쯔", "사라", "플레이트", "까이 디어", "ele", 0, "ec"],
   ["단어", "컵", "cup", "杯子", "bēizi", "コップ", "koppu", "cái cốc", "", "베쯔", "콧푸", "컵", "까이 꼭", "ele", 0, "ec"],
@@ -3769,7 +3796,7 @@ const D=[
   ["단어", "그릇", "bowl", "碗", "wǎn", "お椀", "owan", "cái bát", "", "원", "오완", "보울", "까이 밧", "ele", 0, "ec"],
   ["단어", "냄비", "pot", "锅", "guō", "鍋", "nabe", "cái nồi", "", "궈", "나베", "팟", "까이 노이", "ele", 0, "ec"],
   ["단어", "냉장고", "refrigerator", "冰箱", "bīngxiāng", "冷蔵庫", "reizouko", "tủ lạnh", "", "빙샹", "레조코", "리프리저레이터", "뚜 라인", "ele", 0, "ec"],
-  ["단어", "소파", "sofa", "沙发", "shāfā", "ソファー", "sofaa", "ghế sô pha", "", "사파", "소후", "소파", "게 소 파", "ele", 0, "ec"],
+  ["단어", "소파", "sofa", "沙发", "shāfā", "ソファー", "sofā", "ghế sô pha", "", "사파", "소파", "소파", "게 소 파", "ele", 0, "ec"],
   ["단어", "전등, 전기", "light", "灯", "dēng", "電気", "denki", "đèn", "", "덩", "덴키", "라이트", "댄", "ele", 0, "ec"],
   ["단어", "거울", "mirror", "镜子", "jìngzi", "鏡", "kagami", "cái gương", "", "징쯔", "카가미", "미러", "까이 그엉", "ele", 0, "ec"],
   ["단어", "시계", "clock", "时钟", "shízhōng", "時計", "tokei", "đồng hồ", "", "스중", "토케", "클락", "동 호", "ele", 0, "ec"],
@@ -3979,7 +4006,7 @@ const D=[
   ["단어", "포기하다", "give up", "放弃", "fàngqì", "あきらめる", "akirameru", "từ bỏ", "", "팡치", "아키라메루", "기브 업", "뜨 보", "mid", 0, "ec"],
   ["단어", "예약하다", "book", "预订", "yùdìng", "予約する", "yoyakusuru", "đặt trước", "", "위딩", "요야쿠스루", "북", "닷 쯔억", "mid", 0, "ec"],
   ["단어", "취소하다", "cancel", "取消", "qǔxiāo", "キャンセルする", "kyanserusuru", "huỷ", "", "취쇼", "캰세루스루", "캔슬", "후이", "mid", 0, "ec"],
-  ["단어", "확인하다, 검사하다", "check", "检查", "jiǎnchá", "チェックする", "chekkusuru", "kiểm tra", "", "졘차", "칫쿠스루", "체크", "끼엠 짜", "mid", 0, "ec"],
+  ["단어", "확인하다, 검사하다", "check", "检查", "jiǎnchá", "チェックする", "chekku suru", "kiểm tra", "", "졘차", "쳇쿠 스루", "체크", "끼엠 짜", "mid", 0, "ec"],
 ["단어", "고치다", "repair", "修理", "xiūlǐ", "直す", "naosu", "sửa chữa", "", "슈리", "나오스", "리페어", "스어 쯔어", "mid", 0, "ec"],
   ["단어", "준비하다", "prepare", "准备", "zhǔnbèi", "準備する", "junbisuru", "chuẩn bị", "", "준베", "준비스루", "프리페어", "쭈언 비", "mid", 0, "ec"],
   ["단어", "연습하다", "practise", "练习", "liànxí", "練習する", "renshuusuru", "luyện tập", "", "롄시", "렌슈스루", "프랙티스", "루옌 떱", "mid", 0, "ec"],
@@ -3998,7 +4025,7 @@ const D=[
   ["단어", "재활용하다", "recycle", "回收", "huíshōu", "リサイクルする", "risaikurusuru", "tái chế", "", "휘소우", "리사이쿠루스루", "리사이클", "따이 쩨", "mid", 0, "ec"],
   ["단어", "낭비하다", "waste", "浪费", "làngfèi", "無駄にする", "mudanisuru", "lãng phí", "", "랑페", "무다니스루", "웨이스트", "랑 피", "mid", 0, "ec"],
   ["단어", "기부하다", "donate", "捐赠", "juānzèng", "寄付する", "kifusuru", "quyên góp", "", "쥐엔쩡", "키후스루", "도네이트", "꾸옌 곱", "mid", 0, "ec"],
-  ["단어", "자원봉사자", "volunteer", "志愿者", "zhìyuànzhě", "ボランティア", "boranteia", "tình nguyện viên", "", "즈위엔저", "보란테아", "볼런티어", "띤 응우옌 비엔", "mid", 0, "ec"],
+  ["단어", "자원봉사자", "volunteer", "志愿者", "zhìyuànzhě", "ボランティア", "borantia", "tình nguyện viên", "", "즈위엔저", "보란티아", "볼런티어", "띤 응우옌 비엔", "mid", 0, "ec"],
   ["단어", "지역 사회", "community", "社区", "shèqū", "地域社会", "chiikishakai", "cộng đồng", "", "서취", "치이키샤카이", "커뮤니티", "꽁 동", "mid", 0, "ec"],
   ["단어", "이웃", "neighbour", "邻居", "línjū", "隣人", "rinjin", "hàng xóm", "", "린쥐", "린진", "네이버", "항 쏨", "mid", 0, "ec"],
   ["단어", "낯선 사람", "stranger", "陌生人", "mòshēngrén", "知らない人", "shiranaihito", "người lạ", "", "모성런", "시라나이히토", "스트레인저", "응으어이 라", "mid", 0, "ec"],
@@ -4015,11 +4042,11 @@ const D=[
   ["단어", "경험담", "experience story", "经历", "jīnglì", "経験談", "keikendan", "câu chuyện kinh nghiệm", "", "징리", "케켄단", "익스피리언스 스토리", "꺼우 쭈옌 낀 응이엠", "mid", 0, "ec"],
   ["단어", "알림, 소식", "notice", "通知", "tōngzhī", "知らせ", "shirase", "thông báo", "", "퉁즈", "시라세", "노티스", "통 바오", "mid", 0, "ec"],
   ["단어", "광고", "advertisement", "广告", "guǎnggào", "広告", "koukoku", "quảng cáo", "", "광가오", "코코쿠", "애드버타이즈먼트", "꽝 까오", "mid", 0, "ec"],
-  ["단어", "웹사이트", "website", "网站", "wǎngzhàn", "ウェブサイト", "uebusaito", "trang web", "", "왕잔", "우부사이토", "웹사이트", "짱 웹", "mid", 0, "ec"],
+  ["단어", "웹사이트", "website", "网站", "wǎngzhàn", "ウェブサイト", "webusaito", "trang web", "", "왕잔", "웨부사이토", "웹사이트", "짱 웹", "mid", 0, "ec"],
   ["단어", "비밀번호", "password", "密码", "mìmǎ", "パスワード", "pasuwaado", "mật khẩu", "", "미마", "파스와도", "패스워드", "멋 커우", "mid", 0, "ec"],
   ["단어", "내려받기", "download", "下载", "xiàzài", "ダウンロード", "daunroodo", "tải xuống", "", "샤째", "다운로도", "다운로드", "따이 쑤옹", "mid", 0, "ec"],
   ["단어", "정보", "information", "信息", "xìnxī", "情報", "jouhou", "thông tin", "", "신시", "조호", "인포메이션", "통 띤", "mid", 0, "ec"],
-  ["단어", "소셜 미디어", "social media", "社交媒体", "shèjiāoméitǐ", "ソーシャルメディア", "soosharumedia", "mạng xã hội", "", "서죠메티", "소샤루메데아", "소셜 미디어", "망 싸 호이", "mid", 0, "ec"],
+  ["단어", "소셜 미디어", "social media", "社交媒体", "shèjiāoméitǐ", "ソーシャルメディア", "sōsharu media", "mạng xã hội", "", "서죠메티", "소샤루 메디아", "소셜 미디어", "망 싸 호이", "mid", 0, "ec"],
   ["단어", "안녕하세요", "hello", "你好", "nǐhǎo", "こんにちは", "konnichiha", "xin chào", "", "니하오", "콘니치하", "헬로", "씬 짜오", "beg", 0, "vc"],
   ["단어", "안녕히 가세요", "goodbye", "再见", "zàijiàn", "さようなら", "sayounara", "tạm biệt", "", "째졘", "사요나라", "굿바이", "땀 비엣", "beg", 0, "vc"],
   ["단어", "고맙습니다", "thank you", "谢谢", "xièxie", "ありがとう", "arigatou", "cảm ơn", "", "셰셰", "아리가토", "땡큐", "깜 언", "beg", 0, "vc"],
@@ -4121,7 +4148,7 @@ const D=[
   ["단어", "늦다", "late", "晚", "wǎn", "遅い", "osoi", "muộn", "", "원", "오소이", "레이트", "무온", "beg", 0, "vc"],
   ["단어", "물", "water", "水", "shuǐ", "水", "mizu", "nước", "", "쉬", "미즈", "워터", "느억", "beg", 0, "vc"],
   ["단어", "밥", "rice, meal", "饭", "fàn", "ご飯", "gohan", "cơm", "", "판", "고한", "라이스, 밀", "껌", "beg", 0, "vc"],
-  ["단어", "쌀국수", "pho", "河粉", "héfěn", "フォー", "foo", "phở", "", "허펀", "후", "포", "퍼", "beg", 0, "vc"],
+  ["단어", "쌀국수", "pho", "河粉", "héfěn", "フォー", "fō", "phở", "", "허펀", "포", "포", "퍼", "beg", 0, "vc"],
   ["단어", "빵", "bread", "面包", "miànbāo", "パン", "pan", "bánh mì", "", "몐바오", "판", "브레드", "바인 미", "beg", 0, "vc"],
   ["단어", "스프링롤", "spring roll", "春卷", "chūnjuǎn", "春巻き", "harumaki", "nem", "", "춘쥐엔", "하루마키", "스프링 롤", "냄", "beg", 0, "vc"],
   ["단어", "고기", "meat", "肉", "ròu", "肉", "niku", "thịt", "", "로우", "니쿠", "미트", "팃", "beg", 0, "vc"],
@@ -4377,7 +4404,7 @@ const D=[
   ["단어", "아이스커피", "iced coffee", "冰咖啡", "bīngkāfēi", "アイスコーヒー", "aisukoohii", "cà phê đá", "", "빙카페", "아이스코히", "아이스드 커피", "까 페 다", "ele", 0, "vc"],
 ["단어", "연유 커피", "condensed milk coffee", "炼乳咖啡", "liànrǔkāfēi", "練乳コーヒー", "rennyuukoohii", "cà phê sữa", "", "롄루카페", "렌뉴코히", "컨덴스드 밀크 커피", "까 페 스어", "ele", 0, "vc"],
   ["단어", "사탕수수 주스", "sugarcane juice", "甘蔗汁", "gānzhèzhī", "サトウキビジュース", "satoukibijuusu", "nước mía", "", "간저즈", "사토키비주스", "슈거케인 주스", "느억 미어", "ele", 0, "vc"],
-  ["단어", "코코넛 워터", "coconut water", "椰子水", "yēzishuǐ", "ココナッツウォーター", "kokonattsuuootaa", "nước dừa", "", "예쯔쉬", "코코낫츠타", "코코넛 워터", "느억 즈어", "ele", 0, "vc"],
+  ["단어", "코코넛 워터", "coconut water", "椰子水", "yēzishuǐ", "ココナッツウォーター", "kokonattsu wōtā", "nước dừa", "", "예쯔쉬", "코코낫츠 워타", "코코넛 워터", "느억 즈어", "ele", 0, "vc"],
   ["단어", "흰밥", "white rice", "白饭", "báifàn", "白ご飯", "shirogohan", "cơm trắng", "", "배판", "시로고한", "화이트 라이스", "껌 짱", "ele", 0, "vc"],
 ["단어", "볶음밥", "fried rice", "炒饭", "chǎofàn", "チャーハン", "chaahan", "cơm rang", "", "차오판", "차한", "프라이드 라이스", "껌 랑", "ele", 0, "vc"],
   ["단어", "볶음면", "fried noodles", "炒面", "chǎomiàn", "焼きそば", "yakisoba", "mì xào", "", "차오몐", "야키소바", "프라이드 누들스", "미 싸오", "ele", 0, "vc"],
@@ -4949,7 +4976,7 @@ const D=[
   ["단어", "무성하다", "lush", "茂盛", "màoshèng", "茂った", "shigetta", "um tùm", "", "마오성", "시겟타", "러시", "움 뚬", "adv", 5, ""],
   ["단어", "모험", "adventure", "冒险", "màoxiǎn", "冒険", "bouken", "mạo hiểm", "", "마오셴", "보켄", "어드벤처", "마오 히엠", "adv", 5, ""],
   ["단어", "무역", "trade", "贸易", "màoyì", "貿易", "boueki", "thương mại", "", "마오이", "보에키", "트레이드", "트엉 마이", "adv", 5, ""],
-  ["단어", "매체", "media", "媒体", "méitǐ", "メディア", "media", "truyền thông", "", "메티", "메데아", "미디어", "쭈옌 통", "adv", 5, ""],
+  ["단어", "매체", "media", "媒体", "méitǐ", "メディア", "media", "truyền thông", "", "메티", "메디아", "미디어", "쭈옌 통", "adv", 5, ""],
   ["단어", "석탄", "coal", "煤炭", "méitàn", "石炭", "sekitan", "than đá", "", "메탄", "세키탄", "코울", "탄 다", "adv", 5, ""],
   ["단어", "미술", "fine arts", "美术", "měishù", "美術", "bijutsu", "mỹ thuật", "", "메수", "비주츠", "파인 아츠", "미 투엇", "adv", 5, ""],
   ["단어", "매력", "charm", "魅力", "mèilì", "魅力", "miryoku", "sức hấp dẫn", "", "메리", "미료쿠", "참", "슥 헙 전", "adv", 5, ""],
@@ -5047,7 +5074,7 @@ const D=[
   ["단어", "명예", "honour", "荣誉", "róngyù", "栄誉", "eiyo", "danh dự", "", "룽위", "에요", "오너", "자인 즈", "adv", 5, ""],
   ["단어", "어떻게", "how", "如何", "rúhé", "どう", "dou", "như thế nào", "", "루허", "도", "하우", "니으 테 나오", "adv", 5, ""],
   ["단어", "오늘날", "nowadays", "如今", "rújīn", "今では", "imadeha", "ngày nay", "", "루진", "이마데하", "나우어데이즈", "응아이 나이", "adv", 5, ""],
-  ["단어", "소프트웨어", "software", "软件", "ruǎnjiàn", "ソフトウェア", "sofutouea", "phần mềm", "", "뤈졘", "소후토아", "소프트웨어", "펀 멤", "adv", 5, ""],
+  ["단어", "소프트웨어", "software", "软件", "ruǎnjiàn", "ソフトウェア", "sofutowea", "phần mềm", "", "뤈졘", "소후토웨아", "소프트웨어", "펀 멤", "adv", 5, ""],
   ["단어", "색채", "colour", "色彩", "sècǎi", "色彩", "shikisai", "màu sắc", "", "써채", "시키사이", "컬러", "마우 삭", "adv", 5, ""],
   ["단어", "죽이다", "kill", "杀", "shā", "殺す", "korosu", "giết", "", "사", "코로스", "킬", "젯", "adv", 5, ""],
   ["단어", "사막", "desert", "沙漠", "shāmò", "砂漠", "sabaku", "sa mạc", "", "사모", "사바쿠", "데저트", "사 막", "adv", 5, ""],
@@ -6557,7 +6584,7 @@ const D=[
 ["단어", "경쟁", "competition", "竞争", "jìngzhēng", "競争", "kyousou", "cạnh tranh", "", "징정", "쿄소", "컴피티션", "까인 짜인", "mid", 0, "vc"],
 ["단어","시장","market","市场","shìchǎng","市場","shijou","thị trường","","스창","시조","마켓","티 쯔엉","mid",0,"vc"],
 ["단어", "광고", "advertisement", "广告", "guǎnggào", "広告", "koukoku", "quảng cáo", "", "광가오", "코코쿠", "애드버타이즈먼트", "꽝 까오", "mid", 0, "vc"],
-["단어","프로젝트","project","项目","xiàngmù","プロジェクト","purojiekuto","dự án","","샹무","푸로지쿠토","프로젝트","즈 안","mid",0,"vc"],
+["단어","프로젝트","project","项目","xiàngmù","プロジェクト","purojekuto","dự án","","샹무","푸로제쿠토","프로젝트","즈 안","mid",0,"vc"],
 ["단어","회의실","meeting room","会议室","huìyìshì","会議室","kaigishitsu","phòng họp","","휘이스","카이기시츠","미팅 룸","퐁 홉","mid",0,"vc"],
 ["단어","보고","report","报告","bàogào","報告","houkoku","báo cáo","","바오가오","호코쿠","리포트","바오 까오","mid",0,"vc"],
 ["단어","마감일","deadline","截止日期","jiézhǐrìqī","締め切り","shimekiri","hạn chót","","졔즈르치","시메키리","데드라인","한 쫏","mid",0,"vc"],
@@ -6569,7 +6596,7 @@ const D=[
 ["단어", "지연", "delay", "延误", "yánwù", "遅延", "chien", "chậm trễ", "", "옌우", "치엔", "딜레이", "쩜 쩨", "mid", 0, "vc"],
 ["단어", "환승", "transfer", "转机", "zhuǎnjī", "乗り継ぎ", "noritsugi", "quá cảnh", "", "줜지", "노리츠기", "트랜스퍼", "꽈 까인", "mid", 0, "vc"],
 ["단어","숙박 예약","booking","订房","dìngfáng","宿泊予約","shukuhakuyoyaku","đặt phòng","","딩팡","슈쿠하쿠요야쿠","부킹","닷 퐁","mid",0,"vc"],
-["단어","체크아웃","check-out","退房","tuìfáng","チェックアウト","chekkuauto","trả phòng","","튀팡","칫쿠아우토","체크아웃","짜 퐁","mid",0,"vc"],
+["단어","체크아웃","check-out","退房","tuìfáng","チェックアウト","chekkuauto","trả phòng","","튀팡","쳇쿠아우토","체크아웃","짜 퐁","mid",0,"vc"],
 ["단어","관광지","tourist spot","景点","jǐngdiǎn","観光地","kankouchi","điểm tham quan","","징뎬","칸코치","투어리스트 스팟","디엠 탐 꽌","mid",0,"vc"],
 ["단어","가이드","guide","导游","dǎoyóu","ガイド","gaido","hướng dẫn viên","","다오유","가이도","가이드","흐엉 전 비엔","mid",0,"vc"],
 ["단어", "기념품", "souvenir", "纪念品", "jìniànpǐn", "お土産", "omiyage", "quà lưu niệm", "", "지녠핀", "오미야게", "수버니어", "꽈 르우 니엠", "mid", 0, "vc"],
@@ -6578,7 +6605,7 @@ const D=[
 ["단어","교통 체증","traffic jam","堵车","dǔchē","渋滞","juutai","tắc đường","","두처","주타이","트래픽 잼","딱 드엉","mid",0,"vc"],
 ["단어","집세","rent","房租","fángzū","家賃","yachin","tiền thuê nhà","","팡쭈","야친","렌트","띠엔 투에 냐","mid",0,"vc"],
 ["단어","이사","moving house","搬家","bānjiā","引っ越し","hikkoshi","chuyển nhà","","반쟈","힛코시","무빙 하우스","쭈옌 냐","mid",0,"vc"],
-["단어", "리모델링", "renovation", "装修", "zhuāngxiū", "リフォーム", "rifoomu", "sửa nhà", "", "좡슈", "리후무", "레노베이션", "스어 냐", "mid", 0, "vc"],
+["단어", "리모델링", "renovation", "装修", "zhuāngxiū", "リフォーム", "rifōmu", "sửa nhà", "", "좡슈", "리포무", "레노베이션", "스어 냐", "mid", 0, "vc"],
 ["단어","열쇠","key","钥匙","yàoshi","鍵","kagi","chìa khóa","","요스","카기","키","찌어 코아","mid",0,"vc"],
 ["단어", "쓰레기", "trash", "垃圾", "lājī", "ゴミ", "gomi", "rác", "", "라지", "고미", "트래시", "락", "mid", 0, "vc"],
 ["단어", "빨래", "laundry", "洗衣服", "xǐyīfú", "洗濯", "sentaku", "giặt giũ", "", "시이푸", "센타쿠", "런드리", "잣 주", "mid", 0, "vc"],
@@ -6720,7 +6747,7 @@ const D=[
 ["단어", "팀", "team", "团队", "tuánduì", "チーム", "chiimu", "đội nhóm", "", "퉌뒤", "치무", "팀", "도이 뇸", "mid", 0, "vc"],
 ["단어", "조직", "organization", "组织", "zǔzhī", "組織", "soshiki", "tổ chức", "", "쭈즈", "소시키", "오거니제이션", "또 쯕", "mid", 0, "vc"],
 ["단어","활동","activity","活动","huódòng","活動","katsudou","hoạt động","","훠둥","카츠도","액티비티","호앗 동","mid",0,"vc"],
-["단어","자원봉사자","volunteer","志愿者","zhìyuànzhě","ボランティア","boranteia","tình nguyện viên","","즈위엔저","보란테아","발런티어","띤 응우옌 비엔","mid",0,"vc"],
+["단어","자원봉사자","volunteer","志愿者","zhìyuànzhě","ボランティア","borantia","tình nguyện viên","","즈위엔저","보란티아","발런티어","띤 응우옌 비엔","mid",0,"vc"],
 ["단어","기부","donation","捐款","juānkuǎn","寄付","kifu","quyên góp","","쥐엔퀀","키후","도네이션","꾸옌 곱","mid",0,"vc"],
 ["단어","제안","proposal","建议","jiànyì","提案","teian","đề nghị","","졘이","테안","프러포절","데 응이","mid",0,"vc"],
 ["단어","서로 의논하다","discuss","讨论","tǎolùn","話し合う","hanashiau","thảo luận","","타오룬","하나시아우","디스커스","타오 루언","mid",0,"vc"],
@@ -7001,13 +7028,13 @@ const D=[
 ["단어","소득세","income tax","所得税","suǒdéshuì","所得税","shotokuzei","thuế thu nhập","","쒀더쉬","쇼토쿠제","인컴 택스","투에 투 녑","adv",0,"vc"],
 ["단어","근로계약","employment contract","劳动合同","láodònghétóng","労働契約","roudoukeiyaku","hợp đồng lao động","","라오둥허퉁","로도케야쿠","임플로이먼트 컨트랙트","헙 동 라오 동","adv",0,"vc"],
 ["단어","사회보험","social insurance","社会保险","shèhuìbǎoxiǎn","社会保険","shakaihoken","bảo hiểm xã hội","","서휘바오셴","샤카이호켄","소셜 인슈어런스","바오 히엠 싸 호이","adv",0,"vc"],
-["단어","미디어","media","传媒","chuánméi","メディア","media","truyền thông","","춴메","메데아","미디어","쭈옌 통","adv",0,"vc"],
-["단어","소셜 미디어","social media","社交网络","shèjiāowǎngluò","ソーシャルメディア","soosharumedia","mạng xã hội","","서죠왕뤄","소샤루메데아","소셜 미디어","망 싸 호이","adv",0,"vc"],
+["단어","미디어","media","传媒","chuánméi","メディア","media","truyền thông","","춴메","메디아","미디어","쭈옌 통","adv",0,"vc"],
+["단어","소셜 미디어","social media","社交网络","shèjiāowǎngluò","ソーシャルメディア","sōsharu media","mạng xã hội","","서죠왕뤄","소샤루 메디아","소셜 미디어","망 싸 호이","adv",0,"vc"],
 ["단어", "허위 정보", "misinformation", "假信息", "jiǎxìnxī", "偽情報", "nisejouhou", "thông tin sai lệch", "", "쟈신시", "니세조호", "미스인포메이션", "통 띤 사이 렉", "adv", 0, "vc"],
 ["단어", "사생활", "privacy", "隐私", "yǐnsī", "プライバシー", "puraibashii", "quyền riêng tư", "", "인쓰", "푸라이바시", "프라이버시", "꾸옌 리엥 뜨", "adv", 0, "vc"],
 ["단어","저작권","copyright","版权","bǎnquán","著作権","chosakuken","bản quyền","","반취엔","초사쿠켄","카피라이트","반 꾸옌","adv",0,"vc"],
 ["단어", "문화유산", "cultural heritage", "文化遗产", "wénhuàyíchǎn", "文化遺産", "bunkaisan", "di sản văn hóa", "", "원화이찬", "분카이산", "컬처럴 헤리티지", "지 산 반 호아", "adv", 0, "vc"],
-["단어", "정체성", "identity", "身份认同", "shēnfènrèntóng", "アイデンティティ", "aidenteitei", "bản sắc", "", "선펀런퉁", "아이덴테테", "아이덴티티", "반 삭", "adv", 0, "vc"],
+["단어", "정체성", "identity", "身份认同", "shēnfènrèntóng", "アイデンティティ", "aidentiti", "bản sắc", "", "선펀런퉁", "아이덴티티", "아이덴티티", "반 삭", "adv", 0, "vc"],
 ["단어", "교류", "exchange", "交流", "jiāoliú", "交流", "kouryuu", "giao lưu", "", "죠류", "코류", "익스체인지", "자오 르우", "adv", 0, "vc"],
 ["단어","신앙","belief","信仰","xìnyǎng","信仰","shinkou","tín ngưỡng","","신양","신코","빌리프","띤 응으엉","adv",0,"vc"],
 ["단어","문학","literature","文学","wénxué","文学","bungaku","văn học","","원쉬에","분가쿠","리터러처","반 혹","adv",0,"vc"],
@@ -7023,7 +7050,7 @@ const D=[
 ["단어", "지속 가능한 발전", "sustainable development", "可持续发展", "kěchíxùfāzhǎn", "持続可能な発展", "jizokukanounahatten", "phát triển bền vững", "", "커츠쉬파잔", "지조쿠카노나핫텐", "서스테이너블 디벨럽먼트", "팟 찌엔 벤 븡", "adv", 0, "vc"],
 ["단어", "생명공학", "biotechnology", "生物技术", "shēngwùjìshù", "バイオテクノロジー", "baiotekunorojii", "công nghệ sinh học", "", "성우지수", "바이오테쿠노로지", "바이오테크놀로지", "꽁 응에 신 혹", "adv", 0, "vc"],
 ["단어","알고리즘","algorithm","算法","suànfǎ","アルゴリズム","arugorizumu","thuật toán","","쒄파","아루고리즈무","앨거리듬","투엇 또안","adv",0,"vc"],
-["단어", "사이버 보안", "cybersecurity", "网络安全", "wǎngluòānquán", "サイバーセキュリティ", "saibaasekyuritei", "an ninh mạng", "", "왕뤄안취엔", "사이바세큐리테", "사이버시큐리티", "안 닌 망", "adv", 0, "vc"],
+["단어", "사이버 보안", "cybersecurity", "网络安全", "wǎngluòānquán", "サイバーセキュリティ", "saibā sekyuriti", "an ninh mạng", "", "왕뤄안취엔", "사이바 세큐리티", "사이버시큐리티", "안 닌 망", "adv", 0, "vc"],
 ["단어","언급하다","mention","提及","tíjí","言及する","genkyuusuru","đề cập","","티지","겐큐스루","멘션","데 껍","adv",0,"vc"],
 ["단어", "강조하다", "emphasize", "强调", "qiángdiào", "強調する", "kyouchousuru", "nhấn mạnh", "", "챵됴", "쿄초스루", "엠퍼사이즈", "년 마인", "adv", 0, "vc"],
 ["단어","단언하다","affirm","肯定","kěndìng","断言する","dangensuru","khẳng định","","컨딩","단겐스루","어펌","캉 딘","adv",0,"vc"],
@@ -7115,7 +7142,7 @@ const D=[
 ["단어", "조정", "mediation", "调解", "tiáojiě", "調停", "choutei", "hòa giải", "", "툐졔", "초테", "미디에이션", "호아 자이", "adv", 0, "vc"],
 ["단어","협의","negotiation","协议","xiéyì","協議","kyougi","thỏa thuận","","셰이","쿄기","니고시에이션","토아 투언","adv",0,"vc"],
 ["단어", "공동 경영", "partnership", "合伙", "héhuǒ", "共同経営", "kyoudoukeiei", "hợp tác kinh doanh", "", "허훠", "쿄도케에", "파트너십", "헙 딱 낀 조안", "adv", 0, "vc"],
-["단어","공급망","supply chain","供应链","gōngyìngliàn","サプライチェーン","sapuraicheen","chuỗi cung ứng","","궁잉롄","사푸라이친","서플라이 체인","쭈오이 꿍 응","adv",0,"vc"],
+["단어","공급망","supply chain","供应链","gōngyìngliàn","サプライチェーン","sapurai chēn","chuỗi cung ứng","","궁잉롄","사푸라이 첸","서플라이 체인","쭈오이 꿍 응","adv",0,"vc"],
 ["단어", "재고", "inventory", "库存", "kùcún", "在庫", "zaiko", "hàng tồn kho", "", "쿠춘", "자이코", "인벤토리", "항 똔 코", "adv", 0, "vc"],
 ["단어","흑자","surplus","盈利","yínglì","黒字","kuroji","có lãi","","잉리","쿠로지","서플러스","꼬 라이","adv",0,"vc"],
 ["단어", "적자", "deficit", "亏损", "kuīsǔn", "赤字", "akaji", "thua lỗ", "", "퀴쑨", "아카지", "데피싯", "투어 로", "adv", 0, "vc"],
@@ -10121,7 +10148,7 @@ const NB=84;
 ["단어","컵, 찻잔","cup","咖啡杯","kāfēibēi","カップ","kappu","tách","","카페베","캇푸","컵","딱","beg",0,"jl"],
 ["단어","접시","plate","盘子","pánzi","お皿","osara","đĩa","","판쯔","오사라","플레이트","디어","beg",0,"jl"],
 ["단어","칼, 나이프","knife","刀","dāo","ナイフ","naifu","dao","","다오","나이후","나이프","자오","beg",0,"jl"],
-["단어","포크","fork","叉子","chāzi","フォーク","fooku","nĩa","","차쯔","후쿠","포크","니어","beg",0,"jl"],
+["단어","포크","fork","叉子","chāzi","フォーク","fōku","nĩa","","차쯔","포쿠","포크","니어","beg",0,"jl"],
 ["단어","숟가락, 스푼","spoon","勺子","sháozi","スプーン","supuun","thìa","","사오쯔","스푼","스푼","티어","beg",0,"jl"],
 ["단어","밥그릇","rice bowl","饭碗","fànwǎn","お茶碗","ochawan","bát cơm","","판원","오차완","라이스 보울","밧 껌","beg",0,"jl"],
 ["단어","셔츠","shirt","衬衫","chènshān","シャツ","shatsu","áo sơ mi","","천산","샤츠","셔츠","아오 서 미","beg",0,"jl"],
@@ -10527,7 +10554,7 @@ const NB=84;
 ["단어","세관","customs","海关","hǎiguān","税関","zeikan","hải quan","","해권","제칸","커스텀스","하이 꽌","ele",0,"jl"],
 ["단어","관광","sightseeing","观光","guānguāng","観光","kankou","tham quan","","권광","칸코","사이트시잉","탐 꽌","ele",0,"jl"],
 ["단어","가이드","guide","导游","dǎoyóu","ガイド","gaido","hướng dẫn viên","","다오유","가이도","가이드","흐엉 전 비엔","ele",0,"jl"],
-["단어","팬","fan","爱好者","àihàozhě","ファン","fan","người hâm mộ","","애하오저","훈","팬","응으어이 험 모","ele",0,"jl"],
+["단어","팬","fan","爱好者","àihàozhě","ファン","fan","người hâm mộ","","애하오저","판","팬","응으어이 험 모","ele",0,"jl"],
 ["단어","가수","singer","歌手","gēshǒu","歌手","kashu","ca sĩ","","거소우","카슈","싱어","까 시","ele",0,"jl"],
 ["단어","배우","actor","演员","yǎnyuán","俳優","haiyuu","diễn viên","","옌위엔","하이유","액터","지엔 비엔","ele",0,"jl"],
 ["단어","화가","painter","画家","huàjiā","画家","gaka","họa sĩ","","화쟈","가카","페인터","화 시","ele",0,"jl"],
@@ -10581,7 +10608,7 @@ const NB=84;
 ["단어","예절, 매너","manners","礼仪","lǐyí","マナー","manaa","cách cư xử","","리이","마나","매너","깍 끄 쓰","ele",0,"jl"],
 ["단어","주소(이메일 등)","address","邮件地址","yóujiàndìzhǐ","アドレス","adoresu","địa chỉ","","유졘디즈","아도레스","어드레스","디어 찌","ele",0,"jl"],
 ["단어","비밀번호","password","密码","mìmǎ","パスワード","pasuwaado","mật khẩu","","미마","파스와도","패스워드","멋 커우","ele",0,"jl"],
-["단어","파일","file","文件","wénjiàn","ファイル","fairu","tệp","","원졘","후이루","파일","뗍","ele",0,"jl"],
+["단어","파일","file","文件","wénjiàn","ファイル","fairu","tệp","","원졘","파이루","파일","뗍","ele",0,"jl"],
 ["단어","소프트웨어","software","软件","ruǎnjiàn","ソフト","sofuto","phần mềm","","뤈졘","소후토","소프트웨어","펀 멤","ele",0,"jl"],
 ["단어","키보드","keyboard","键盘","jiànpán","キーボード","kiiboodo","bàn phím","","졘판","키보도","키보드","반 핌","ele",0,"jl"],
 ["단어","프린터","printer","打印机","dǎyìnjī","プリンター","purintaa","máy in","","다인지","푸린타","프린터","마이 인","ele",0,"jl"],
@@ -10900,8 +10927,8 @@ const NB=84;
 ["단어","숙박","lodging","住宿","zhùsù","宿泊","shukuhaku","lưu trú","","주쑤","슈쿠하쿠","라징","르우 쭈","mid",0,"jl"],
 ["단어","개인실","private room","单间","dānjiān","個室","koshitsu","phòng riêng","","단졘","코시츠","프라이빗 룸","퐁 리엥","mid",0,"jl"],
 ["단어","2인실","double room","双人间","shuāngrénjiān","二人部屋","futaribeya","phòng đôi","","솽런졘","후타리베야","더블 룸","퐁 도이","mid",0,"jl"],
-["단어","체크아웃","check-out","退房","tuìfáng","チェックアウト","chekkuauto","trả phòng","","튀팡","칫쿠아우토","체크아웃","짜 퐁","mid",0,"jl"],
-["단어","체크인","check-in","入住","rùzhù","チェックイン","chekkuin","nhận phòng","","루주","칫쿠인","체크인","년 퐁","mid",0,"jl"],
+["단어","체크아웃","check-out","退房","tuìfáng","チェックアウト","chekkuauto","trả phòng","","튀팡","쳇쿠아우토","체크아웃","짜 퐁","mid",0,"jl"],
+["단어","체크인","check-in","入住","rùzhù","チェックイン","chekkuin","nhận phòng","","루주","쳇쿠인","체크인","년 퐁","mid",0,"jl"],
 ["단어","열쇠","key","钥匙","yàoshi","カギ","kagi","chìa khóa","","요스","카기","키","찌어 코아","mid",0,"jl"],
 ["단어","프런트","front desk","前台服务员","qiántáifúwùyuán","フロント","furonto","quầy lễ tân","","쳰태푸우위엔","후론토","프런트 데스크","꾸어이 레 떤","mid",0,"jl"],
 ["단어","여행 가방","suitcase","行李箱","xínglǐxiāng","スーツケース","suutsukeesu","vali","","싱리샹","스츠케스","수트케이스","","mid",0,"jl"],
@@ -11062,7 +11089,7 @@ const NB=84;
 ["단어","주요리","main dish","主菜","zhǔcài","主菜","shusai","món chính","","주채","슈사이","메인 디시","몬 찐","mid",0,"jl"],
 ["단어","디저트","dessert","甜点","tiándiǎn","デザート","dezaato","món tráng miệng","","톈뎬","데자토","디저트","몬 짱 미엥","mid",0,"jl"],
 ["단어","음료","drink","饮料","yǐnliào","ドリンク","dorinku","đồ uống","","인료","도린쿠","드링크","도 우옹","mid",0,"jl"],
-["단어","카페","cafe","咖啡店","kāfēidiàn","カフェ","kafe","quán cà phê","","카페뎬","카후","카페","꽌 까 페","mid",0,"jl"],
+["단어","카페","cafe","咖啡店","kāfēidiàn","カフェ","kafe","quán cà phê","","카페뎬","카페","카페","꽌 까 페","mid",0,"jl"],
 ["단어","이자카야","izakaya","居酒屋","jūjiǔwū","居酒屋","izakaya","quán nhậu","","쥐쥬우","이자카야","이자카야","꽌 녀우","mid",0,"jl"],
 ["단어","라면","ramen","拉面","lāmiàn","ラーメン","raamen","mì ramen","","라몐","라멘","라멘","","mid",0,"jl"],
 ["단어","우동","udon","乌冬面","wūdōngmiàn","うどん","udon","mì udon","","우둥몐","우돈","우동","","mid",0,"jl"],
@@ -11141,7 +11168,7 @@ const NB=84;
 ["단어","슬라이드","slide","幻灯片","huàndēngpiàn","スライド","suraido","trang trình chiếu","","훤덩폔","스라이도","슬라이드","짱 찐 찌에우","mid",0,"jl"],
 ["단어","프린트물","handout","讲义","jiǎngyì","プリント","purinto","tài liệu in","","쟝이","푸린토","핸드아웃","따이 리에우 인","mid",0,"jl"],
 ["단어","복사기","copier","复印机","fùyìnjī","コピー機","kopiiki","máy photocopy","","푸인지","코피키","카피어","","mid",0,"jl"],
-["단어","팩스","fax","传真","chuánzhēn","ファックス","fakkusu","fax","","춴전","훗쿠스","팩스","","mid",0,"jl"],
+["단어","팩스","fax","传真","chuánzhēn","ファックス","fakkusu","fax","","춴전","팟쿠스","팩스","","mid",0,"jl"],
 ["단어","명함","business card","名片","míngpiàn","名刺","meishi","danh thiếp","","밍폔","메시","비즈니스 카드","자인 티엡","mid",0,"jl"],
 ["단어","우편","mail","邮寄","yóujì","郵便","yuubin","bưu điện","","유지","유빈","메일","브우 디엔","mid",0,"jl"],
 ["단어","택배","home delivery","快递","kuàidì","宅配便","takuhaibin","chuyển phát","","쾌디","타쿠하이빈","홈 딜리버리","쭈옌 팟","mid",0,"jl"],
@@ -11294,7 +11321,7 @@ const NB=84;
 ["단어","프로그램","program","程序","chéngxù","プログラム","puroguramu","chương trình","","청쉬","푸로구라무","프로그램","쯔엉 찐","adv",0,"jl"],
 ["단어","데이터","data","数据","shùjù","データ","deeta","dữ liệu","","수쥐","데타","데이터","즈 리에우","adv",0,"jl"],
 ["단어","시스템","system","网络系统","wǎngluòxìtǒng","システム","shisutemu","hệ thống","","왕뤄시퉁","시스테무","시스템","헤 통","adv",0,"jl"],
-["단어","보안","security","安全","ānquán","セキュリティ","sekyuritei","bảo mật","","안취엔","세큐리테","시큐리티","바오 멋","adv",0,"jl"],
+["단어","보안","security","安全","ānquán","セキュリティ","sekyuriti","bảo mật","","안취엔","세큐리티","시큐리티","바오 멋","adv",0,"jl"],
 ["단어","개인정보","personal information","个人信息","gèrénxìnxī","個人情報","kojinjouhou","thông tin cá nhân","","거런신시","코진조호","퍼스널 인포메이션","통 띤 까 년","adv",0,"jl"],
 ["단어","다루다","handle","处理","chǔlǐ","扱う","atsukau","xử lý","","추리","아츠카우","핸들","쓰 리","adv",0,"jl"],
 ["단어","덮다","cover","覆盖","fùgài","覆う","oou","bao phủ","","푸개","오오","커버","바오 푸","adv",0,"jl"],
@@ -11549,7 +11576,7 @@ const NB=84;
 ["단어","구제","relief","救济","jiùjì","救済","kyuusai","cứu trợ","","쥬지","큐사이","릴리프","끄우 쩌","adv",0,"jl"],
 ["단어","자선","charity","慈善","císhàn","慈善","jizen","từ thiện","","츠산","지젠","채리티","뜨 티엔","adv",0,"jl"],
 ["단어","기부","donation","捐款","juānkuǎn","寄付","kifu","quyên góp","","쥐엔퀀","키후","도네이션","꾸옌 곱","adv",0,"jl"],
-["단어","자원봉사","volunteer","志愿者","zhìyuànzhě","ボランティア","boranteia","tình nguyện viên","","즈위엔저","보란테아","볼런티어","띤 응우옌 비엔","adv",0,"jl"],
+["단어","자원봉사","volunteer","志愿者","zhìyuànzhě","ボランティア","borantia","tình nguyện viên","","즈위엔저","보란티아","볼런티어","띤 응우옌 비엔","adv",0,"jl"],
 ["단어","희생","sacrifice","牺牲","xīshēng","犠牲","gisei","hy sinh","","시성","기세","새크리파이스","히 신","adv",0,"jl"],
 ["단어","공로자","distinguished person","贡献者","gòngxiànzhě","功労者","kourousha","người có công","","궁셴저","코로샤","디스팅귀시트 퍼슨","응으어이 꼬 꽁","adv",0,"jl"],
 ["단어","공적","achievement","功绩","gōngjì","功績","kouseki","công trạng","","궁지","코세키","어치브먼트","꽁 짱","adv",0,"jl"],
@@ -11604,8 +11631,8 @@ const NB=84;
 ["단어","형벌","punishment","刑罚","xíngfá","刑罰","keibatsu","hình phạt","","싱파","케바츠","퍼니시먼트","힌 팟","adv",0,"jl"],
 ["단어","과학기술","science and technology","科技","kējì","科学技術","kagakugijutsu","khoa học kỹ thuật","","커지","카가쿠기주츠","사이언스 앤드 테크놀로지","코아 혹 끼 투엇","adv",0,"jl"],
 ["단어","네트워크","network","网络","wǎngluò","ネットワーク","nettowaaku","mạng lưới","","왕뤄","넷토와쿠","네트워크","망 르어이","adv",0,"jl"],
-["단어","소프트웨어","software","软件","ruǎnjiàn","ソフトウェア","sofutouea","phần mềm","","뤈졘","소후토아","소프트웨어","펀 멤","adv",0,"jl"],
-["단어","하드웨어","hardware","硬件","yìngjiàn","ハードウェア","haadouea","phần cứng","","잉졘","하도아","하드웨어","펀 끙","adv",0,"jl"],
+["단어","소프트웨어","software","软件","ruǎnjiàn","ソフトウェア","sofutowea","phần mềm","","뤈졘","소후토웨아","소프트웨어","펀 멤","adv",0,"jl"],
+["단어","하드웨어","hardware","硬件","yìngjiàn","ハードウェア","hādowea","phần cứng","","잉졘","하도웨아","하드웨어","펀 끙","adv",0,"jl"],
 ["단어","비밀번호","PIN","密码","mìmǎ","暗証番号","anshoubangou","mã PIN","","미마","안쇼반고","핀","마 삔","adv",0,"jl"],
 ["단어","안전성","safety","安全","ānquán","安全性","anzensei","tính an toàn","","안취엔","안젠세","세이프티","띤 안 또안","adv",0,"jl"],
 ["단어","위험성","risk","危险性","wēixiǎnxìng","危険性","kikensei","tính nguy hiểm","","위셴싱","키켄세","리스크","띤 응우이 히엠","adv",0,"jl"],
@@ -12251,7 +12278,7 @@ const NB=84;
 ["단어","키보드","keyboard","键盘","jiànpán","キーボード","kiiboodo","bàn phím","","졘판","키보도","키보드","반 핌","ele",0,"ec"],
 ["단어","마우스","mouse (computer)","鼠标","shǔbiāo","マウス","mausu","chuột máy tính","","수뵤","마우스","마우스","쭈옷 마이 띤","ele",0,"ec"],
 ["단어","프린터","printer","打印机","dǎyìnjī","プリンター","purintaa","máy in","","다인지","푸린타","프린터","마이 인","ele",0,"ec"],
-["단어","파일","file","文件","wénjiàn","ファイル","fairu","tệp","","원졘","후이루","파일","뗍","ele",0,"ec"],
+["단어","파일","file","文件","wénjiàn","ファイル","fairu","tệp","","원졘","파이루","파일","뗍","ele",0,"ec"],
 ["단어","앱","app","应用程序","yìngyòngchéngxù","アプリ","apuri","ứng dụng","","잉융청쉬","아푸리","앱","응 중","ele",0,"ec"],
 ["단어","링크","link","链接","liànjiē","リンク","rinku","liên kết","","롄졔","린쿠","링크","리엔 껫","ele",0,"ec"],
 ["단어","검색","search","搜索","sōusuǒ","検索","kensaku","tìm kiếm","","쏘우쒀","켄사쿠","서치","띰 끼엠","ele",0,"ec"],
@@ -12393,7 +12420,7 @@ const NB=84;
 ["단어","착용해 보기","try on","试穿","shìchuān","試着","shichaku","thử đồ","","스춴","시차쿠","트라이 온","트 도","ele",0,"ec"],
 ["단어","어울리다","suit","合适","héshì","似合う","niau","hợp","","허스","니아우","수트","헙","ele",0,"ec"],
 ["단어","유행","trend","流行","liúxíng","流行","ryuukou","xu hướng","","류싱","류코","트렌드","쑤 흐엉","ele",0,"ec"],
-["단어","패션","fashion","时尚","shíshàng","ファッション","fasshon","thời trang","","스상","훗숀","패션","터이 짱","ele",0,"ec"],
+["단어","패션","fashion","时尚","shíshàng","ファッション","fasshon","thời trang","","스상","팟숀","패션","터이 짱","ele",0,"ec"],
 ["단어","화장","makeup","化妆","huàzhuāng","化粧","keshou","trang điểm","","화좡","케쇼","메이크업","짱 디엠","ele",0,"ec"],
 ["단어","향수","perfume","香水","xiāngshuǐ","香水","kousui","nước hoa","","샹쉬","코스이","퍼퓸","느억 화","ele",0,"ec"],
 ["단어","숲","woods","树林","shùlín","林","hayashi","rừng cây","","수린","하야시","우즈","릉 꺼이","ele",0,"ec"],
@@ -12471,13 +12498,13 @@ const NB=84;
 ["단어","튀김","fried chicken","炸鸡","zhájī","唐揚げ","karaage","gà rán","","자지","카라아게","프라이드 치킨","가 란","ele",0,"ec"],
 ["단어","햄버거","hamburger","汉堡","hànbǎo","ハンバーガー","hanbaagaa","hăm-bơ-gơ","","한바오","한바가","햄버거","함 버 거","ele",0,"ec"],
 ["단어","피자","pizza","比萨","bǐsà","ピザ","piza","bánh pizza","","비싸","피자","피자","","ele",0,"ec"],
-["단어","스파게티","spaghetti","意大利面","yìdàlìmiàn","スパゲッティ","supagettei","mì Ý","","이다리몐","스파겟테","스파게티","미 이","ele",0,"ec"],
+["단어","스파게티","spaghetti","意大利面","yìdàlìmiàn","スパゲッティ","supagetti","mì Ý","","이다리몐","스파겟티","스파게티","미 이","ele",0,"ec"],
 ["단어","토스트","toast","烤面包","kǎomiànbāo","トースト","toosuto","bánh mì nướng","","카오몐바오","토스토","토스트","바인 미 느엉","ele",0,"ec"],
 ["단어","계란프라이","fried egg","煎蛋","jiāndàn","目玉焼き","medamayaki","trứng ốp la","","졘단","메다마야키","프라이드 에그","쯩 옵 라","ele",0,"ec"],
 ["단어","요거트","yogurt","酸奶","suānnǎi","ヨーグルト","yooguruto","sữa chua","","쒄내","요구루토","요거트","스어 쭈어","ele",0,"ec"],
 ["단어","잼","jam","果酱","guǒjiàng","ジャム","jamu","mứt","","궈쟝","자무","잼","믓","ele",0,"ec"],
 ["단어","탄산음료","soda","汽水","qìshuǐ","炭酸飲料","tansan'inryou","nước ngọt có ga","","치쉬","탄산인료","소다","느억 응옷 꼬 가","ele",0,"ec"],
-["단어","생수","mineral water","矿泉水","kuàngquánshuǐ","ミネラルウォーター","mineraruuootaa","nước khoáng","","쾅취엔쉬","미네라루타","미네럴 워터","느억 코앙","ele",0,"ec"]
+["단어","생수","mineral water","矿泉水","kuàngquánshuǐ","ミネラルウォーター","mineraru wōtā","nước khoáng","","쾅취엔쉬","미네라루 워타","미네럴 워터","느억 코앙","ele",0,"ec"]
 );/*W0_END*/
 
 
@@ -12527,11 +12554,11 @@ const NB=84;
 ["단어","라이벌","rival","竞争对手","jìngzhēngduìshǒu","ライバル","raibaru","đối thủ","","징정뒤소우","라이바루","라이벌","도이 투","mid",0,"ec"],
 ["단어","브랜드","brand","品牌","pǐnpái","ブランド","burando","thương hiệu","","핀패","부란도","브랜드","트엉 히에우","mid",0,"ec"],
 ["단어","광고","advertising","广告","guǎnggào","広告","koukoku","quảng cáo","","광가오","코코쿠","애드버타이징","꽝 까오","mid",0,"ec"],
-["단어","마케팅","marketing","营销","yíngxiāo","マーケティング","maaketeingu","tiếp thị","","잉쇼","마케텐구","마케팅","띠엡 티","mid",0,"ec"],
+["단어","마케팅","marketing","营销","yíngxiāo","マーケティング","māketingu","tiếp thị","","잉쇼","마케틴구","마케팅","띠엡 티","mid",0,"ec"],
 ["단어","전략","strategy","战略","zhànlüè","戦略","senryaku","chiến lược","","잔뤼에","센랴쿠","스트래티지","찌엔 르억","mid",0,"ec"],
 ["단어","목표","objective","目标","mùbiāo","目標","mokuhyou","mục tiêu","","무뵤","모쿠효","오브젝티브","묵 띠에우","mid",0,"ec"],
 ["단어","임무","task","任务","rènwu","任務","ninmu","nhiệm vụ","","런우","닌무","태스크","니엠 부","mid",0,"ec"],
-["단어","프로젝트","project","项目","xiàngmù","プロジェクト","purojiekuto","dự án","","샹무","푸로지쿠토","프로젝트","즈 안","mid",0,"ec"],
+["단어","프로젝트","project","项目","xiàngmù","プロジェクト","purojekuto","dự án","","샹무","푸로제쿠토","프로젝트","즈 안","mid",0,"ec"],
 ["단어","진행","progress report","进度","jìndù","進行","shinkou","tiến độ","","진두","신코","프로그레스 리포트","띠엔 도","mid",0,"ec"],
 ["단어","기한","time limit","截止","jiézhǐ","期限","kigen","thời hạn","","졔즈","키겐","타임 리밋","터이 한","mid",0,"ec"],
 ["단어","우선","priority","优先","yōuxiān","優先","yuusen","sự ưu tiên","","유셴","유센","프라이어리티","스 으우 띠엔","mid",0,"ec"],
@@ -12641,7 +12668,7 @@ const NB=84;
 ["단어","공개","disclosure","公开","gōngkāi","公開","koukai","sự công khai","","궁캐","코카이","디스클로저","스 꽁 카이","mid",0,"ec"],
 ["단어","사생활","privacy","隐私","yǐnsī","プライバシー","puraibashii","quyền riêng tư","","인쓰","푸라이바시","프라이버시","꾸옌 리엥 뜨","mid",0,"ec"],
 ["단어","비밀","secrecy","保密","bǎomì","秘密","himitsu","sự bí mật","","바오미","히미츠","시크러시","스 비 멋","mid",0,"ec"],
-["단어","미디어","media","媒体","méitǐ","メディア","media","truyền thông","","메티","메데아","미디어","쭈옌 통","mid",0,"ec"],
+["단어","미디어","media","媒体","méitǐ","メディア","media","truyền thông","","메티","메디아","미디어","쭈옌 통","mid",0,"ec"],
 ["단어","여론","public opinion","舆论","yúlùn","世論","yoron","dư luận","","위룬","요론","퍼블릭 오피니언","즈 루언","mid",0,"ec"],
 ["단어","보도","coverage","报道","bàodào","報道","houdou","sự đưa tin","","바오다오","호도","커버리지","스 드어 띤","mid",0,"ec"],
 ["단어","비평","commentary","评论","pínglùn","批評","hihyou","bình luận","","핑룬","히효","코멘터리","빈 루언","mid",0,"ec"],
@@ -13131,8 +13158,8 @@ const NB=84;
 ["단어","전","pancake","煎饼","jiānbǐng","お好み焼き","okonomiyaki","bánh xèo","","졘빙","오코노미야키","팬케이크","바인 쌔오","beg",0,"vc"],
 ["단어","찹쌀","sticky rice","糯米","nuòmǐ","もち米","mochigome","gạo nếp","","눠미","모치고메","스티키 라이스","가오 넵","beg",0,"vc"],
 ["단어","볶음밥","fried rice","炒饭","chǎofàn","チャーハン","chaahan","cơm chiên","","차오판","차한","프라이드 라이스","껌 찌엔","beg",0,"vc"],
-["단어","소고기 쌀국수","beef noodle soup","牛肉粉","niúròufěn","牛肉のフォー","gyuunikunofoo","phở bò","","뉴로우펀","규니쿠노후","비프 누들 수프","퍼 보","beg",0,"vc"],
-["단어","닭고기 쌀국수","chicken noodle soup","鸡肉粉","jīròufěn","鶏肉のフォー","torinikunofoo","phở gà","","지로우펀","토리니쿠노후","치킨 누들 수프","퍼 가","beg",0,"vc"],
+["단어","소고기 쌀국수","beef noodle soup","牛肉粉","niúròufěn","牛肉のフォー","gyūniku no fō","phở bò","","뉴로우펀","규니쿠 노 포","비프 누들 수프","퍼 보","beg",0,"vc"],
+["단어","닭고기 쌀국수","chicken noodle soup","鸡肉粉","jīròufěn","鶏肉のフォー","toriniku no fō","phở gà","","지로우펀","토리니쿠 노 포","치킨 누들 수프","퍼 가","beg",0,"vc"],
 ["단어","구운 고기","grilled meat","烤肉","kǎoròu","焼き肉","yakiniku","thịt nướng","","카오로우","야키니쿠","그릴드 미트","팃 느엉","beg",0,"vc"],
 ["단어","오리고기","duck meat","鸭肉","yāròu","鴨肉","kamoniku","thịt vịt","","야로우","카모니쿠","덕 미트","팃 빗","beg",0,"vc"],
 ["단어","양고기","mutton","羊肉","yángròu","羊肉","hitsujiniku","thịt cừu","","양로우","히츠지니쿠","머튼","팃 끄우","beg",0,"vc"],
@@ -13334,7 +13361,7 @@ const NB=84;
 ["단어","입장권","entrance ticket","门票","ménpiào","入場券","nyuujouken","vé vào cửa","","먼표","뉴조켄","엔트런스 티켓","배 바오 끄어","ele",0,"vc"],
 ["단어","1인실","single room","单人房","dānrénfáng","シングルルーム","shingururuumu","phòng đơn","","단런팡","신구루루무","싱글 룸","퐁 던","ele",0,"vc"],
 ["단어","2인실","double room","双人房","shuāngrénfáng","ツインルーム","tsuinruumu","phòng đôi","","솽런팡","츠인루무","더블 룸","퐁 도이","ele",0,"vc"],
-["단어","체크인","check in","入住","rùzhù","チェックイン","chekkuin","nhận phòng","","루주","칫쿠인","체크 인","년 퐁","ele",0,"vc"],
+["단어","체크인","check in","入住","rùzhù","チェックイン","chekkuin","nhận phòng","","루주","쳇쿠인","체크 인","년 퐁","ele",0,"vc"],
 ["단어","보증금","deposit","押金","yājīn","保証金","hoshoukin","tiền đặt cọc","","야진","호쇼킨","디파짓","띠엔 닷 꼭","ele",0,"vc"],
 ["단어","영수증","receipt","收据","shōujù","レシート","reshiito","biên lai","","소우쥐","레시토","리싯","비엔 라이","ele",0,"vc"],
 ["단어","할인","discount","折扣","zhékòu","割引","waribiki","giảm giá","","저코우","와리비키","디스카운트","잠 자","ele",0,"vc"],
@@ -13351,7 +13378,7 @@ const NB=84;
 ["단어","우표","stamp","邮票","yóupiào","切手","kitte","con tem","","유표","킷테","스탬프","꼰 땜","ele",0,"vc"],
 ["단어","충전기","charger","充电器","chōngdiànqì","充電器","juudenki","bộ sạc","","충뎬치","주덴키","차저","보 삭","ele",0,"vc"],
 ["단어","배터리","battery","电池","diànchí","電池","denchi","cục pin","","뎬츠","덴치","배터리","꾹 삔","ele",0,"vc"],
-["단어","와이파이","Wi-Fi","无线网","wúxiànwǎng","ワイファイ","waifai","mạng không dây","","우셴왕","와이후이","와이파이","망 콩 저이","ele",0,"vc"],
+["단어","와이파이","Wi-Fi","无线网","wúxiànwǎng","ワイファイ","waifai","mạng không dây","","우셴왕","와이파이","와이파이","망 콩 저이","ele",0,"vc"],
 ["단어","소프트웨어","software","软件","ruǎnjiàn","ソフト","sofuto","phần mềm","","뤈졘","소후토","소프트웨어","펀 멤","ele",0,"vc"],
 ["단어","다운로드","download","下载","xiàzài","ダウンロード","daunroodo","tải xuống","","샤째","다운로도","다운로드","따이 쑤옹","ele",0,"vc"],
 ["단어","화면","screen","屏幕","píngmù","画面","gamen","màn hình","","핑무","가멘","스크린","만 힌","ele",0,"vc"],
@@ -13742,7 +13769,7 @@ const NB=84;
 ["단어","경기","match","比赛","bǐsài","試合","shiai","trận đấu","","비쌔","시아이","매치","쩐 더우","mid",0,"vc"],
 ["단어","우승","champion","冠军","guànjūn","優勝","yuushou","quán quân","","권쥔","유쇼","챔피언","꽌 꾸언","mid",0,"vc"],
 ["단어","심판","referee","裁判","cáipàn","審判","shinpan","trọng tài","","채판","신판","레퍼리","쫑 따이","mid",0,"vc"],
-["단어","팬","fan","球迷","qiúmí","ファン","fan","cổ động viên","","츄미","훈","팬","꼬 동 비엔","mid",0,"vc"],
+["단어","팬","fan","球迷","qiúmí","ファン","fan","cổ động viên","","츄미","판","팬","꼬 동 비엔","mid",0,"vc"],
 ["단어","관중석","stands","观众席","guānzhòngxí","観客席","kankyakuseki","khán đài","","권중시","칸캬쿠세키","스탠즈","칸 다이","mid",0,"vc"],
 ["단어","요금","fare","票价","piàojià","料金","ryoukin","giá vé","","표쟈","료킨","페어","자 배","mid",0,"vc"],
 ["단어","좌석","seat number","座席","zuòxí","座席","zaseki","số ghế","","쭤시","자세키","싯 넘버","소 게","mid",0,"vc"],
@@ -13792,9 +13819,9 @@ const NB=84;
 ["단어","관리사무소","property manager","物业","wùyè","管理会社","kanrigaisha","ban quản lý","","우예","칸리가이샤","프라퍼티 매니저","반 꽌 리","mid",0,"vc"],
 ["단어","단지","residential area","小区","xiǎoqū","団地","danchi","khu dân cư","","쇼취","단치","레지덴셜 에어리어","쿠 전 끄","mid",0,"vc"],
 ["단어","아파트","apartment building","公寓楼","gōngyùlóu","マンション","manshon","chung cư","","궁위로우","만숀","아파트먼트 빌딩","쭝 끄","mid",0,"vc"],
-["단어","인테리어 공사","renovation","装修","zhuāngxiū","リフォーム","rifoomu","cải tạo nhà","","좡슈","리후무","리노베이션","까이 따오 냐","mid",0,"vc"],
+["단어","인테리어 공사","renovation","装修","zhuāngxiū","リフォーム","rifōmu","cải tạo nhà","","좡슈","리포무","리노베이션","까이 따오 냐","mid",0,"vc"],
 ["단어","가구","furniture","家具","jiājù","家具","kagu","đồ nội thất","","쟈쥐","카구","퍼니처","도 노이 텃","mid",0,"vc"],
-["단어","소파","sofa","沙发","shāfā","ソファ","sofa","ghế sô pha","","사파","소후","소파","게 소 파","mid",0,"vc"],
+["단어","소파","sofa","沙发","shāfā","ソファ","sofa","ghế sô pha","","사파","소파","소파","게 소 파","mid",0,"vc"],
 ["단어","책장","bookshelf","书架","shūjià","本棚","hondana","kệ sách","","수쟈","혼다나","북셸프","께 삭","mid",0,"vc"],
 ["단어","옷장","wardrobe","衣柜","yīguì","クローゼット","kuroozetto","tủ quần áo","","이귀","쿠로젯토","워드로브","뚜 꾸언 아오","mid",0,"vc"],
 ["단어","커튼","curtain","窗帘","chuānglián","カーテン","kaaten","rèm cửa","","촹롄","카텐","커튼","램 끄어","mid",0,"vc"],
@@ -13847,7 +13874,7 @@ const NB=84;
 ["단어","장학금","scholarship","奖学金","jiǎngxuéjīn","奨学金","shougakukin","suất học bổng","","쟝쉬에진","쇼가쿠킨","스칼러십","수엇 혹 봉","mid",0,"vc"],
 ["단어","보고서","report paper","报告书","bàogàoshū","レポート","repooto","bài thu hoạch","","바오가오수","레포토","리포트 페이퍼","바이 투 호악","mid",0,"vc"],
 ["단어","연설","speech","演讲","yǎnjiǎng","スピーチ","supiichi","bài diễn thuyết","","옌쟝","스피치","스피치","바이 지엔 투옛","mid",0,"vc"],
-["단어","토론","debate","辩论","biànlùn","ディベート","dibeeto","cuộc tranh luận","","볜룬","데베토","디베이트","꾸옥 짜인 루언","mid",0,"vc"],
+["단어","토론","debate","辩论","biànlùn","ディベート","dibēto","cuộc tranh luận","","볜룬","디베토","디베이트","꾸옥 짜인 루언","mid",0,"vc"],
 ["단어","답안","answer","答案","dáàn","答え","kotae","đáp án","","다안","코타에","앤서","답 안","mid",0,"vc"],
 ["단어","문제","question","题目","tímù","問題","mondai","đề bài","","티무","몬다이","퀘스천","데 바이","mid",0,"vc"],
 ["단어","만점","full marks","满分","mǎnfēn","満点","manten","điểm tối đa","","만펀","만텐","풀 마크스","디엠 또이 다","mid",0,"vc"],
@@ -14088,7 +14115,7 @@ const NB=84;
 ["단어","이익률","profit margin","利润率","lìrùnlǜ","利益率","riekiritsu","tỷ suất lợi nhuận","","리룬뤼","리에키리츠","프로핏 마진","띠 수엇 러이 뉴언","adv",0,"vc"],
 ["단어","실적","performance","业绩","yèjì","業績","gyouseki","thành tích kinh doanh","","예지","교세키","퍼포먼스","타인 띡 낀 조안","adv",0,"vc"],
 ["단어","평가","evaluation","评估","pínggū","評価","hyouka","đánh giá","","핑구","효카","이밸류에이션","다인 자","adv",0,"vc"],
-["단어","피드백","feedback","反馈","fǎnkuì","フィードバック","fiidobakku","phản hồi","","판퀴","후도밧쿠","피드백","판 호이","adv",0,"vc"],
+["단어","피드백","feedback","反馈","fǎnkuì","フィードバック","fīdobakku","phản hồi","","판퀴","피도밧쿠","피드백","판 호이","adv",0,"vc"],
 ["단어","개선","improvement","改进","gǎijìn","改善","kaizen","sự cải tiến","","개진","카이젠","임프루브먼트","스 까이 띠엔","adv",0,"vc"],
 ["단어","혁신","innovation","创新","chuàngxīn","革新","kakushin","sự đổi mới","","촹신","카쿠신","이노베이션","스 도이 머이","adv",0,"vc"],
 ["단어","전환","transformation","转型","zhuǎnxíng","転換","tenkan","chuyển đổi","","줜싱","텐칸","트랜스포메이션","쭈옌 도이","adv",0,"vc"],
@@ -14137,7 +14164,7 @@ const NB=84;
 ["단어","드론","drone","无人机","wúrénjī","ドローン","doroon","máy bay không người lái","","우런지","도론","드론","마이 바이 콩 응으어이 라이","adv",0,"vc"],
 ["단어","전기차","electric car","电动车","diàndòngchē","電気自動車","denkijidousha","xe điện","","뎬둥처","덴키지도샤","일렉트릭 카","쌔 디엔","adv",0,"vc"],
 ["단어","자율주행","self-driving","自动驾驶","zìdòngjiàshǐ","自動運転","jidouunten","lái xe tự động","","쯔둥쟈스","지돈텐","셀프 드라이빙","라이 쌔 뜨 동","adv",0,"vc"],
-["단어","블록체인","blockchain","区块链","qūkuàiliàn","ブロックチェーン","burokkucheen","chuỗi khối","","취쾌롄","부롯쿠친","블록체인","쭈오이 코이","adv",0,"vc"],
+["단어","블록체인","blockchain","区块链","qūkuàiliàn","ブロックチェーン","burokku chēn","chuỗi khối","","취쾌롄","부롯쿠 첸","블록체인","쭈오이 코이","adv",0,"vc"],
 ["단어","가상현실","virtual reality","虚拟现实","xūnǐxiànshí","仮想現実","kasougenjitsu","thực tế ảo","","쉬니셴스","카소겐지츠","버추얼 리얼리티","특 떼 아오","adv",0,"vc"],
 ["단어","클라우드","cloud computing","云计算","yúnjìsuàn","クラウド","kuraudo","điện toán đám mây","","윈지쒄","쿠라우도","클라우드 컴퓨팅","디엔 또안 담 머이","adv",0,"vc"],
 ["단어","암호화","encryption","加密","jiāmì","暗号化","angouka","mã hóa","","쟈미","안고카","인크립션","마 화","adv",0,"vc"],
@@ -14147,13 +14174,13 @@ const NB=84;
 ["단어","백업","backup","备份","bèifèn","バックアップ","bakkuappu","sao lưu","","베펀","밧쿠앗푸","백업","사오 르우","adv",0,"vc"],
 ["단어","업데이트","update","更新","gēngxīn","アップデート","appudeeto","cập nhật","","겅신","앗푸데토","업데이트","껍 녓","adv",0,"vc"],
 ["단어","호환성","compatibility","兼容","jiānróng","互換性","gokansei","tính tương thích","","졘룽","고칸세","컴패티빌리티","띤 뜨엉 틱","adv",0,"vc"],
-["단어","인터페이스","interface","界面","jièmiàn","インターフェース","intaafeesu","giao diện","","졔몐","인타후스","인터페이스","자오 지엔","adv",0,"vc"],
+["단어","인터페이스","interface","界面","jièmiàn","インターフェース","intāfēsu","giao diện","","졔몐","인타페스","인터페이스","자오 지엔","adv",0,"vc"],
 ["단어","사용자","user","用户","yònghù","ユーザー","yuuzaa","người dùng","","융후","유자","유저","응으어이 중","adv",0,"vc"],
-["단어","플랫폼","platform","平台","píngtái","プラットフォーム","purattofoomu","nền tảng","","핑태","푸랏토후무","플랫폼","넨 땅","adv",0,"vc"],
+["단어","플랫폼","platform","平台","píngtái","プラットフォーム","purattofōmu","nền tảng","","핑태","푸랏토포무","플랫폼","넨 땅","adv",0,"vc"],
 ["단어","애플리케이션","application","应用程序","yìngyòngchéngxù","アプリ","apuri","ứng dụng","","잉융청쉬","아푸리","애플리케이션","응 중","adv",0,"vc"],
 ["단어","연산 능력","computing power","算力","suànlì","計算能力","keisannouryoku","sức mạnh tính toán","","쒄리","케산노료쿠","컴퓨팅 파워","슥 마인 띤 또안","adv",0,"vc"],
 ["단어","빅데이터","big data","大数据","dàshùjù","ビッグデータ","biggudeeta","dữ liệu lớn","","다수쥐","빗구데타","빅 데이터","즈 리에우 런","adv",0,"vc"],
-["단어","사물인터넷","internet of things","物联网","wùliánwǎng","アイオーティー","aiooteii","vạn vật kết nối","","우롄왕","아이오테","인터넷 오브 띵스","반 벗 껫 노이","adv",0,"vc"],
+["단어","사물인터넷","internet of things","物联网","wùliánwǎng","アイオーティー","aiōtī","vạn vật kết nối","","우롄왕","아이오티","인터넷 오브 띵스","반 벗 껫 노이","adv",0,"vc"],
 ["단어","예술","art","艺术","yìshù","芸術","geijutsu","nghệ thuật","","이수","게주츠","아트","응에 투엇","adv",0,"vc"],
 ["단어","조각","sculpture","雕塑","diāosù","彫刻","choukoku","điêu khắc","","됴쑤","초코쿠","스컬프처","디에우 칵","adv",0,"vc"],
 ["단어","유화","oil painting","油画","yóuhuà","油絵","aburae","tranh sơn dầu","","유화","아부라에","오일 페인팅","짜인 선 저우","adv",0,"vc"],
@@ -14180,11 +14207,11 @@ const NB=84;
 ["단어","상징","symbol","象征","xiàngzhēng","象徴","shouchou","sự tượng trưng","","샹정","쇼초","심볼","스 뜨엉 쯩","adv",0,"vc"],
 ["단어","스타일","style","风格","fēnggé","スタイル","sutairu","phong cách","","펑거","스타이루","스타일","퐁 깍","adv",0,"vc"],
 ["단어","미적 감각","aesthetics","审美","shěnměi","美的感覚","bitekikankaku","thẩm mỹ","","선메","비테키칸카쿠","에스테틱스","텀 미","adv",0,"vc"],
-["단어","패션","fashion","时尚","shíshàng","ファッション","fasshon","thời trang","","스상","훗숀","패션","터이 짱","adv",0,"vc"],
+["단어","패션","fashion","时尚","shíshàng","ファッション","fasshon","thời trang","","스상","팟숀","패션","터이 짱","adv",0,"vc"],
 ["단어","유행","fad","潮流","cháoliú","流行","ryuukou","mốt","","차오류","류코","패드","못","adv",0,"vc"],
 ["단어","브랜드","brand","品牌","pǐnpái","ブランド","burando","nhãn hiệu","","핀패","부란도","브랜드","냔 히에우","adv",0,"vc"],
 ["단어","포장","packaging","包装","bāozhuāng","包装","housou","bao bì","","바오좡","호소","패키징","바오 비","adv",0,"vc"],
-["단어","마케팅","marketing","营销","yíngxiāo","マーケティング","maaketeingu","tiếp thị","","잉쇼","마케텐구","마케팅","띠엡 티","adv",0,"vc"],
+["단어","마케팅","marketing","营销","yíngxiāo","マーケティング","māketingu","tiếp thị","","잉쇼","마케틴구","마케팅","띠엡 티","adv",0,"vc"],
 ["단어","홍보","promotion","推广","tuīguǎng","宣伝","senden","quảng bá","","튀광","센덴","프로모션","꽝 바","adv",0,"vc"],
 ["단어","전자상거래","e-commerce","电商","diànshāng","電子商取引","denshishoutorihiki","thương mại điện tử","","뎬상","덴시쇼토리히키","이커머스","트엉 마이 디엔 뜨","adv",0,"vc"],
 ["단어","물류","logistics","物流","wùliú","物流","butsuryuu","hậu cần","","우류","부츠류","로지스틱스","허우 껀","adv",0,"vc"],
@@ -14213,7 +14240,7 @@ const NB=84;
 ["단어","존경하고 따르다","revere","爱戴","àidài","敬愛する","keiaisuru","kính yêu","","애대","케아이스루","리버","낀 예우","adv",5,""],
 ["단어","값비싸다","costly","昂贵","ángguì","高価","kouka","đắt đỏ","","앙귀","코카","코스틀리","닷 도","adv",5,""],
 ["단어","신비","mystery","奥秘","àomì","神秘","shinpi","điều huyền bí","","아오미","신피","미스터리","디에우 후옌 비","adv",5,""],
-["단어","검문하다","check","把关","bǎguān","チェックする","chekkusuru","kiểm soát chặt","","바권","칫쿠스루","체크","끼엠 소앗 짯","adv",5,""],
+["단어","검문하다","check","把关","bǎguān","チェックする","chekku suru","kiểm soát chặt","","바권","쳇쿠 스루","체크","끼엠 소앗 짯","adv",5,""],
 ["단어","독차지하다","seize","霸占","bàzhàn","独り占めする","hitorijimesuru","chiếm đoạt","","바잔","히토리지메스루","사이즈","찌엠 도앗","adv",5,""],
 ["단어","해치다","corrupt","败坏","bàihuài","損なう","sokonau","làm hư hỏng","","배홰","소코나우","커럽트","람 흐 홍","adv",5,""],
 ["단어","짐, 부담","burden","包袱","bāofú","重荷","omoni","gánh nặng tâm lý","","바오푸","오모니","버든","가인 낭 떰 리","adv",5,""],
@@ -14428,7 +14455,7 @@ const NB=84;
 ["단어","수지가 맞다","worthwhile","合算","hésuàn","割に合う","wariniau","có lợi","","허쒄","와리니아우","워스와일","꼬 러이","adv",5,""],
 ["단어","연꽃","lotus","荷花","héhuā","ハス","hasu","hoa sen","","허화","하스","로터스","화 샌","adv",5,""],
 ["단어","계산하다","calculate costs","核算","hésuàn","算定","santei","hạch toán","","허쒄","산테","캘큘레이트 코스츠","학 또안","adv",5,""],
-["단어","축하 카드","greeting card","贺卡","hèkǎ","グリーティングカード","guriiteingukaado","thiệp chúc mừng","","허카","구리텐구카도","그리팅 카드","티엡 쭉 믕","adv",5,""],
+["단어","축하 카드","greeting card","贺卡","hèkǎ","グリーティングカード","gurītingu kādo","thiệp chúc mừng","","허카","구리틴구 카도","그리팅 카드","티엡 쭉 믕","adv",5,""],
 ["단어","모질다","ruthless","狠心","hěnxīn","非情","hijou","nhẫn tâm","","헌신","히조","루슬리스","년 떰","adv",5,""],
 ["단어","~하고 싶어 못 견디다","be dying to","恨不得","hènbùdé","したくてたまらない","shitakutetamaranai","chỉ ước gì","","헌부더","시타쿠테타마라나이","비 다잉 투","찌 으억 지","adv",5,""],
 ["단어","달래다","coax","哄","hǒng","あやす","ayasu","dỗ dành","","훙","아야스","코크스","조 자인","adv",5,""],
@@ -14751,7 +14778,7 @@ const NB=84;
 );/*WC_END*/
 /*WD*/D.push(
 ["단어","애플파이","apple pie","苹果派","píngguǒpài","アップルパイ","appurupai","bánh táo","","핑궈패","앗푸루파이","애플 파이","바인 따오","ele",0,"ec"],
-["단어","종업원","waiter","服务员","fúwùyuán","ウェイター","ueitaa","người phục vụ","","푸우위엔","웨이타","웨이터","응으어이 푹 부","ele",0,"ec"],
+["단어","종업원","waiter","服务员","fúwùyuán","ウェイター","weitā","người phục vụ","","푸우위엔","웨이타","웨이터","응으어이 푹 부","ele",0,"ec"],
 ["단어","식탁","dining table","餐桌","cānzhuō","食卓","shokutaku","bàn ăn","","찬줘","쇼쿠타쿠","다이닝 테이블","반 안","ele",0,"ec"],
 ["단어","프라이팬","frying pan","平底锅","píngdǐguō","フライパン","furaipan","chảo rán","","핑디궈","후라이판","프라잉 팬","짜오 란","ele",0,"ec"],
 ["단어","식칼","kitchen knife","菜刀","càidāo","包丁","houchou","dao làm bếp","","채다오","호초","키친 나이프","자오 람 벱","ele",0,"ec"],
@@ -14849,7 +14876,7 @@ const NB=84;
 ["단어","폭우","heavy rain","暴雨","bàoyǔ","大雨","ooame","mưa lớn","","바오위","오오아메","헤비 레인","므어 런","ele",0,"ec"],
 ["단어","태풍","typhoon","台风","táifēng","台風","taifuu","bão","","태펑","타이후","타이푼","바오","ele",0,"ec"],
 ["단어","스모그","smog","雾霾","wùmái","スモッグ","sumoggu","sương khói","","우매","스못구","스모그","스엉 코이","ele",0,"ec"],
-["단어","패션쇼","fashion show","时装秀","shízhuāngxiù","ファッションショー","fasshonshoo","buổi trình diễn thời trang","","스좡슈","팟숀쇼","패션 쇼","부오이 찐 지엔 터이 짱","ele",0,"ec"],
+["단어","패션쇼","fashion show","时装秀","shízhuāngxiù","ファッションショー","fasshon shō","buổi trình diễn thời trang","","스좡슈","팟숀 쇼","패션 쇼","부오이 찐 지엔 터이 짱","ele",0,"ec"],
 ["단어","머리 모양","hairstyle","发型","fàxíng","髪型","kamigata","kiểu tóc","","파싱","카미가타","헤어스타일","끼에우 똑","ele",0,"ec"],
 ["단어","파마","perm","烫发","tàngfà","パーマ","paama","uốn tóc","","탕파","파마","펌","우온 똑","ele",0,"ec"],
 ["단어","가발","wig","假发","jiǎfā","かつら","katsura","tóc giả","","쟈파","카츠라","위그","똑 자","ele",0,"ec"],
@@ -14900,7 +14927,7 @@ const NB=84;
 ["단어","옷걸이","hanger","衣架","yījià","ハンガー","hangaa","móc áo","","이쟈","한가","행어","목 아오","ele",0,"ec"],
 ["단어","재봉틀","sewing machine","缝纫机","féngrènjī","ミシン","mishin","máy may","","펑런지","미신","소잉 머신","마이 마이","ele",0,"ec"],
 ["단어","바늘","needle","针","zhēn","針","hari","cây kim","","전","하리","니들","꺼이 낌","ele",0,"ec"],
-["단어","지퍼","zipper","拉链","lāliàn","ファスナー","fasunaa","khóa kéo","","라롄","파스나","지퍼","코아 깨오","ele",0,"ec"],
+["단어","지퍼","zipper","拉链","lāliàn","ファスナー","fasunā","khóa kéo","","라롄","파스나","지퍼","코아 깨오","ele",0,"ec"],
 ["단어","소매","sleeve","袖子","xiùzi","袖","sode","tay áo","","슈쯔","소데","슬리브","따이 아오","ele",0,"ec"],
 ["단어","옷깃","collar","领子","lǐngzi","襟","eri","cổ áo","","링쯔","에리","칼러","꼬 아오","ele",0,"ec"],
 ["단어","옷단","hem","裤脚边","kùjiǎobiān","裾","suso","gấu áo","","쿠죠볜","스소","헴","거우 아오","ele",0,"ec"],
@@ -14954,7 +14981,7 @@ const NB=84;
 ["단어","헤드폰","headphones","耳机","ěrjī","ヘッドホン","heddohon","tai nghe","","얼지","헷도혼","헤드폰스","따이 응애","ele",0,"ec"],
 ["단어","삼각대","tripod","三脚架","sānjiǎojià","三脚","sankyaku","chân máy ảnh","","싼죠쟈","산캬쿠","트라이팟","쩐 마이 아인","ele",0,"ec"],
 ["단어","렌즈","lens","镜头","jìngtóu","レンズ","renzu","ống kính","","징토우","렌즈","렌즈","옹 낀","ele",0,"ec"],
-["단어","프로젝터","projector","投影仪","tóuyǐngyí","プロジェクター","purojiekutaa","máy chiếu","","토우잉이","푸로제쿠타","프로젝터","마이 찌에우","ele",0,"ec"],
+["단어","프로젝터","projector","投影仪","tóuyǐngyí","プロジェクター","purojekutā","máy chiếu","","토우잉이","푸로제쿠타","프로젝터","마이 찌에우","ele",0,"ec"],
 ["단어","스캐너","scanner","扫描仪","sǎomiáoyí","スキャナー","sukyanaa","máy quét","","싸오묘이","스캬나","스캐너","마이 꾸앳","ele",0,"ec"],
 ["단어","공유기","router","路由器","lùyóuqì","ルーター","ruutaa","bộ định tuyến","","루유치","루타","라우터","보 딘 뚜옌","ele",0,"ec"],
 ["단어","사용자 이름","username","用户名","yònghùmíng","ユーザー名","yuuzaamei","tên người dùng","","융후밍","유자메","유저네임","뗀 응으어이 중","ele",0,"ec"],
@@ -15575,7 +15602,7 @@ function buildList(){
  R.list=l;R.pos=0;
 }
 function repOpts(){
- const mt=`<label style="flex-basis:100%"><input type="checkbox" id="rmulti" ${M.on?'checked':''}> 🌐 다국어 돌려듣기 (한국어 → 중국어 → 일본어 … 차례로 읽어 줘요)</label>`;
+ const mt=`<label style="flex-basis:100%"><input type="checkbox" id="rmulti" ${M.on?'checked':''}> 🌐 여러 언어로 차례로 듣기</label>`;
  if(M.on)return mt+mOpts();
  const sel=(id,obj,cur)=>`<select id="${id}">${Object.entries(obj).map(([k,v])=>`<option value="${k}" ${cur===k?'selected':''}>${typeof v==='string'?v:(v.n||v[0])}</option>`).join('')}</select>`;
  const lg=LGN();
@@ -15767,11 +15794,18 @@ const cnt=(lv,ty)=>setRows(S.kind,lv,S.exam,ty).length;
 function renderHome(){
  let h='';
  if(S.step==='kind'){
-  h=todayHome()+`<div class="hq">골라서 공부하기</div>
-  <button class="bigc" data-kind="daily"><b>일상회화</b><span>자주 쓰는 문장을 듣고 따라 말하기</span></button>
-  <button class="bigc" data-kind="cert"><b>자격증 시험</b><span>시험 급수에 맞춰 단어와 문장을 따로 공부하기</span></button>`;
+  h=`<button class="bigc" data-step="today"><b>오늘 학습</b><span>${todayLine()}</span></button>
+  <button class="bigc" data-kind="daily"><b>일상회화</b><span>자주 쓰는 문장 듣고 말하기</span></button>
+  <button class="bigc" data-kind="cert"><b>자격증 시험</b><span>급수별 단어와 문장 공부하기</span></button>
+  <button class="bigc" data-step="tkind"><b>시험 보기</b><span>배운 것을 문제로 확인하기</span></button>`;
+ }else if(S.step==='today'){
+  h=`<button class="back" data-step="kind">← 뒤로</button><div class="hq">오늘 학습</div>`+todayHome();
+ }else if(S.step==='tkind'){
+  h=`<button class="back" data-step="kind">← 뒤로</button><div class="hq">무엇으로 시험 볼까요?</div>
+  <button class="bigc" data-kind="daily" data-goal="test"><b>일상회화</b><span>자주 쓰는 문장으로 풀기</span></button>
+  <button class="bigc" data-kind="cert" data-goal="test"><b>자격증 시험</b><span>급수별 단어와 문장으로 풀기</span></button>`;
  }else if(S.step==='level'){
-  h=`<button class="back" data-step="kind">← 뒤로</button><div class="hq">${KN[S.kind]} 수준을 골라 주세요</div>`;
+  h=`<button class="back" data-step="${S.goal==='test'?'tkind':'kind'}">← 뒤로</button><div class="hq">${S.goal==='test'?'시험 볼 ':KN[S.kind]+' '}수준을 골라 주세요</div>`;
   if(S.kind==='cert')h+=`<div class="chips" style="margin-bottom:10px">${Object.entries(EXD).map(([k,v])=>`<button class="chip ${S.exam===k?'on':''}" data-exam="${k}">${v.name}</button>`).join('')}</div>`;
   h+=LV.map(([k,n])=>{
    let sub,kk;
@@ -15785,23 +15819,24 @@ function renderHome(){
   }
  }else{
   const rg=EXD[S.exam].lv[S.level].split(' (')[0];
-  h=`<button class="back" data-step="level">← 뒤로</button><div class="hq">${rg} 무엇을 공부할까요?</div>`;
-  h+=[['word','단어','단어 하나씩 뜻과 소리 익히기'],['sent','문장','문장 단위로 듣고 따라 말하기']].map(([k,n,d])=>{const c=cnt(S.level,k);return `<button class="bigc ${c?'':'off'}" data-type="${k}"><b>${n}</b><span>${c?d+' (' +c+'개)':'준비 중'}</span></button>`;}).join('');
+  h=`<button class="back" data-step="level">← 뒤로</button><div class="hq">${rg} ${S.goal==='test'?'무엇으로 풀까요?':'무엇을 공부할까요?'}</div>`;
+  h+=[['word','단어',S.goal==='test'?'단어로 문제 풀기':'단어 하나씩 뜻과 소리 익히기'],['sent','문장',S.goal==='test'?'문장으로 문제 풀기':'문장 단위로 듣고 따라 말하기']].map(([k,n,d])=>{const c=cnt(S.level,k);return `<button class="bigc ${c?'':'off'}" data-type="${k}"><b>${n}</b><span>${c?d+' (' +c+'개)':'준비 중'}</span></button>`;}).join('');
  }
  $('view').innerHTML=h;
 }
 function renderTop(){
  $('homeBtn').style.display=S.home?'none':'';
- const TD=!S.home&&S.tab==='today';$('h1').textContent=S.home?'일상회화 반복학습':TD?'오늘 공부 · '+NAME[TC.lang]:crumb();
- {const ob=$('optb');if(ob)ob.style.display=S.home||TD?'none':'';}
- {const f=$('thm')&&$('thm').parentNode,tgt=S.home||TD?$('footslot'):$('sheetfoot');if(f&&tgt&&f.parentNode!==tgt)tgt.appendChild(f);}
+const TD=!S.home&&S.tab==='today',ONE=!S.home&&S.tab!=='menu';$('h1').innerHTML=S.home?'일상회화 반복학습':TD?'오늘 학습':ONE?tabName(S.tab)+' <small>'+(S.kind==='daily'?NAME[R.lang]+' '+lvName(S.level):crumb())+'</small>':S.kind==='daily'?NAME[R.lang]+' '+lvName(S.level):crumb();{const fb=$('fsb');if(fb)fb.style.display=ONE?'none':'';}
+ {const ob=$('optb');if(ob)ob.style.display=S.home||TD||!ONE||S.tab==='exam'||S.tab==='note'?'none':'';if(ob&&ob.parentNode!==document.querySelector('.top'))document.querySelector('.top').appendChild(ob);}
+ {const f=$('thm')&&$('thm').parentNode,tgt=S.home?$('footslot'):$('sheetfoot');if(f&&tgt&&f.parentNode!==tgt)tgt.appendChild(f);}
  {if(S.home)document.documentElement.removeAttribute('data-study');else document.documentElement.setAttribute('data-study','1');}
- if(S.home||TD){$('tabs').innerHTML='';$('chips').innerHTML='';$('opts').innerHTML='';$('langs').innerHTML='';$('lselbox').innerHTML='';return;}
+ if(S.home||TD||S.tab==='exam'){$('tabs').innerHTML='';$('chips').innerHTML='';$('opts').innerHTML='';$('langs').innerHTML='';$('lselbox').innerHTML='';return;}
  {const lgn=LGN();
   $('langs').innerHTML=S.kind==='cert'?'':`<span class="optlab" style="align-self:center">언어</span>`+Object.entries(lgn).map(([k,v])=>`<button class="chip ${R.lang===k?'on':''}" data-glang="${k}">${v}</button>`).join('');
-  $('lselbox').innerHTML=(S.kind!=='cert'?(`<div class="lsb">${R.lang==='es'&&S.kind==='daily'?`<button class="chip ${S.type!=='word'?'on':''}" data-etype="sent">문장 (${setRows('daily',S.level,S.exam,'sent').length})</button><button class="chip ${S.type==='word'?'on':''}" data-etype="word">단어 (${setRows('daily',S.level,S.exam,'word').length})</button>`:''}<button class="chip" data-lsel="1" aria-expanded="${S.lsel?'true':'false'}">${S.lsel?'닫기':'언어 고르기'} (${actList().length}/${MAXL})</button></div>`+(S.lsel?`<div class="lsb lsp"><span class="rd" style="flex-basis:100%">한국어를 뺀 외국어를 최대 ${MAXL}개까지 고를 수 있어요. 새 언어를 넣으려면 다른 언어를 먼저 빼 주세요.</span>${ORDL.map(k=>`<label><input type="checkbox" data-act="${k}" ${ACT[k]?'checked':''}> ${NAME[k]}</label>`).join('')}</div>`:'')):'');}
- $('tabs').innerHTML=[['rep','🔁','반복듣기'],['shadow','🗣️','쉐도잉'],['study','🃏','카드'],['pick','👂','고르기'],['dict','✍️','쓰기'],['quiz','❓','퀴즈'],['note','📒','오답']].map(([k,i,n])=>`<button class="tab ${S.tab===k?'on':''}" data-tab="${k}" aria-label="${n}"><span class="ti">${i}</span><span class="tn">${n}</span></button>`).join('');
- $('chips').innerHTML=themes().map(c=>`<button class="chip ${S.theme===c?'on':''}" data-theme="${c}">${c==='전체'?'전체':c}</button>`).join('');
+  $('lselbox').innerHTML=(S.kind!=='cert'?(`<div class="lsb">${R.lang==='es'&&S.kind==='daily'?`<button class="chip ${S.type!=='word'?'on':''}" data-etype="sent">문장 (${setRows('daily',S.level,S.exam,'sent').length})</button><button class="chip ${S.type==='word'?'on':''}" data-etype="word">단어 (${setRows('daily',S.level,S.exam,'word').length})</button>`:''}<button class="chip" data-lsel="1" aria-expanded="${S.lsel?'true':'false'}">${S.lsel?'닫기':'언어 추가·빼기'} (${actList().length}/${MAXL})</button></div>`+(S.lsel?`<div class="lsb lsp"><span class="rd" style="flex-basis:100%">한국어를 뺀 외국어를 최대 ${MAXL}개까지 고를 수 있어요. 새 언어를 넣으려면 다른 언어를 먼저 빼 주세요.</span>${ORDL.map(k=>`<label><input type="checkbox" data-act="${k}" ${ACT[k]?'checked':''}> ${NAME[k]}</label>`).join('')}</div>`:'')):'');}
+ $('tabs').innerHTML='';$('chips').innerHTML='';
+ if(ONE){$('langs').innerHTML='';$('lselbox').innerHTML='';}
+ if(S.tab==='menu'){$('opts').innerHTML='';return;}
  const vs=(R.lang==='vi'||(S.tab==='dict'&&W.lang==='vi')||(S.tab==='pick'&&P.lang==='vi'))?`<label>목소리 <select id="vsel" disabled><option>여자 (1가지뿐)</option></select></label>`:`<label>목소리 <select id="vsel"><option value="f" ${S.voice==='f'?'selected':''}>여자</option><option value="m" ${S.voice==='m'?'selected':''}>남자</option></select></label>`+`<label>음량 <select id="volsel"><option value="norm" ${S.vol==='norm'?'selected':''}>보통</option><option value="big" ${S.vol==='big'?'selected':''}>크게</option><option value="huge" ${S.vol==='huge'?'selected':''}>아주 크게</option></select></label>`;
  const lg=LGN();
  const lsel=(id,cur)=>`<select id="${id}">${Object.entries(lg).map(([k,v])=>`<option value="${k}" ${cur===k?'selected':''}>${v}</option>`).join('')}</select>`;
@@ -15842,7 +15877,7 @@ function wrec(d,ok){
 function renderNote(){
  const l=L.find(x=>x.k===R.lang);
  const list=D.filter(d=>WRONG[wkey(d)]).sort((a,b)=>(WRONG[wkey(b)].t||0)-(WRONG[wkey(a)].t||0));
- let h=`<div class="card" style="padding:12px 14px"><div class="rd" style="line-height:1.6">듣고 고르기와 퀴즈에서 <b>틀린 문제</b>가 여기에 모여요. 평소 문제를 풀 때도 가끔 다시 나오고, "오답만 풀기"로 모아서 풀 수도 있어요. 같은 문제를 <b>연속 2번 맞히면</b> 자동으로 빠지고, 중간에 한 번 틀리면 연속 횟수는 다시 0부터 세요.</div></div>`;
+ let h=`<div class="card" style="padding:12px 14px"><div class="rd" style="line-height:1.6">시험에서 <b>틀린 문제</b>가 모여요. 이어서 <b>두 번 맞히면</b> 목록에서 빠져요.</div></div>`;
  if(!list.length){h+=`<div class="card" style="margin-top:12px"><div class="row">아직 틀린 문제가 없어요.</div></div>`;}
  else{
   h+=`<div class="nav"><button class="btn pri" data-nstart="1">오답만 풀기 (${list.length}개)</button></div>`;
@@ -15887,7 +15922,7 @@ function stretchSeg(buf,s,e,rate){
  const ob=AC.createBuffer(1,len,sr);ob.getChannelData(0).set(y.subarray(0,len));return ob;
 }
 /* ---------- 뒤로 가기 (기기 뒤로 버튼이 앱을 닫지 않고 한 단계 뒤로) ---------- */
-const NAVF=['home','step','kind','level','exam','type','tab','theme'];
+const NAVF=['home','step','goal','kind','level','exam','type','tab','theme'];
 function navSnap(){const o={};NAVF.forEach(f=>o[f]=S[f]);return o;}
 function navKey(){return NAVF.map(f=>S[f]).join('|');}
 let NAVLAST=null,NAVPOP=false;
@@ -15936,7 +15971,7 @@ function updateRep(){
  if(!d){$('view').innerHTML='<div class="card"><div class="row">'+emptyMsg()+'</div></div>';return;}
  const l=L.find(x=>x.k===R.lang);
  const show=R.show||!R.on;
- let h=`<div class="card repc"><div class="rephead"><span class="repno">${R.pos+1}<small> / ${R.list.length}</small></span>${d[8]?`<span class="repth"># ${d[8]}</span>`:''}${!M.on&&R.lang==='zh'&&humOf(d)!==undefined?'<span class="repth">👤 사람 녹음</span>':''}</div>`;
+ let h=`<div class="card repc"><div class="rephead"><span class="repno">${R.pos+1}<small> / ${R.list.length}</small></span>${!M.on&&R.lang==='zh'&&humOf(d)!==undefined?'<span class="repth">👤 사람 녹음</span>':''}</div>`;
  if(M.on){h+=mBody(d);}else{
 h+=`<div class="repmain ${show?((R.listen||isClk(R.lang))?'on':''):'dim'}" data-main="1" data-len="${show?(String(d[l.i]).length>26?3:String(d[l.i]).length>14?2:1):1}" role="button" aria-label="누르면 소리가 나와요">${show?cjkTail(d[l.i]):'· · ·'}</div>`;
  if(show&&l.r&&S.roman)h+=`<div class="reprd">${d[l.r]}</div>`;
@@ -15944,9 +15979,9 @@ h+=`<div class="repmain ${show?((R.listen||isClk(R.lang))?'on':''):'dim'}" data-
  h+=`<div class="repko">${d[1]}</div>`;
  if(show){const ex=actList().filter(k=>k!==R.lang&&SH[k]&&(k!=='es'||d[16]));if(ex.length)h+=`<div class="repx">${ex.map(k=>xrow(d,k)).join('')}</div>`;}
 }
- h+=`<div class="repst">${R.on?(R.phase||'…'):(R.resumed?'멈춤 · 지난번에 보던 곳에서 이어서 시작해요':'멈춤')}</div>`;
- h+=`<div class="acts">${M.on?'':`<button class="chip" data-speak="1">${SPK.st==='listen'?'🎤 듣는 중… (누르면 취소)':'🎤 말하기 점수'}</button>${R.lang==='zh'?`<button class="chip" data-tone="1">${TONE.st==='rec'?'🎙 녹음 중… (누르면 취소)':'🎵 성조 보기'}</button>`:''}`}<button class="chip ${SRS[sKey(d,R.lang)]?'on':''}" data-srs="1">${SRS[sKey(d,R.lang)]?'✓ 복습에 있음':'＋ 복습에 넣기'}</button><button class="chip" data-more="1" aria-expanded="${R.more?'true':'false'}">${R.more?'접기':'⋯ 더보기'}</button></div>`;
- if(R.more)h+=`<div class="acts">${!M.on&&HAS_TTS?'<button class="chip" data-devsay="1">📱 폰 음성으로 비교</button>':''}<button class="chip" data-flag="1">${isFlag(d)?'🚩 신고함 (누르면 취소)':'🚩 소리가 이상해요'}</button>${CANDL?`<button class="chip" data-dl="${R.lang}">${dlLabel(R.lang)}</button>`:''}${CANDL&&R.lang!=='ko'?`<button class="chip" data-dl="ko">${dlLabel('ko')}</button>`:''}</div>`;
+ if(R.on||R.resumed)h+=`<div class="repst">${R.on?(R.phase||'…'):'지난번에 보던 곳부터 이어서 해요'}</div>`;
+ h+=`<div class="acts"><button class="chip" data-more="1" aria-expanded="${R.more?'true':'false'}">${R.more?'접기':'⋯ 더보기'}</button></div>`;
+ if(R.more||SPK.st==='listen'||TONE.st==='rec')h+=`<div class="acts">${M.on?'':`<button class="chip" data-speak="1">${SPK.st==='listen'?'🎤 듣는 중… (누르면 취소)':'🎤 말하기 점수'}</button>${R.lang==='zh'?`<button class="chip" data-tone="1">${TONE.st==='rec'?'🎙 녹음 중… (누르면 취소)':'🎵 성조 보기'}</button>`:''}`}<button class="chip ${SRS[sKey(d,R.lang)]?'on':''}" data-srs="1">${SRS[sKey(d,R.lang)]?'✓ 복습에 있음':'＋ 복습에 넣기'}</button>${!M.on&&HAS_TTS?'<button class="chip" data-devsay="1">📱 폰 음성으로 비교</button>':''}<button class="chip" data-flag="1">${isFlag(d)?'🚩 신고함 (누르면 취소)':'🚩 소리가 이상해요'}</button>${CANDL?`<button class="chip" data-dl="${R.lang}">${dlLabel(R.lang)}</button>`:''}${CANDL&&R.lang!=='ko'?`<button class="chip" data-dl="ko">${dlLabel('ko')}</button>`:''}</div>`;
  if(!M.on){h+=spkCard(d);h+=toneCard(d);}
  h+=`<div class="bar"><i style="width:${Math.round((R.pos+1)/R.list.length*100)}%"></i></div></div>`;
  h+=`<div class="nav"><button class="btn" data-rep="prev">⏮ 이전</button><button class="btn pri big" data-rep="toggle">${R.on?'⏸ 멈춤':'▶ 시작'}</button><button class="btn" data-rep="next">다음 ⏭</button></div>`;
@@ -15966,7 +16001,7 @@ function renderStudy(){
  const d=p[S.idx];
  markProg();
  const rws=LA().map(l=>rowHtml(d,l,S.mode==='cover'&&l.k!==S.cover&&!S.rev[l.k])).join('');
- $('view').innerHTML=`${d[8]?`<div class="rd" style="margin:0 2px 6px"># ${d[8]}</div>`:''}<div class="card">${rws}</div><div class="nav"><button class="btn" data-go="-1">← 이전</button><span class="cnt">${S.idx+1} / ${p.length}</span><button class="btn pri" data-go="1">다음 →</button></div>`;
+ $('view').innerHTML=`<div class="card">${rws}</div><div class="nav"><button class="btn" data-go="-1">← 이전</button><span class="cnt">${S.idx+1} / ${p.length}</span><button class="btn pri" data-go="1">다음 →</button></div>`;
 }
 /* ---------- 헷갈릴 만한 보기 고르기: 같은 주제, 비슷한 길이, 겹치는 글자가 많은 것 ---------- */
 const plain=t=>String(t||'').replace(/\(.*?\)/g,'').replace(/[\s.,!?~'"。，、！？…·]/g,'').toLowerCase();
@@ -16191,9 +16226,12 @@ function closeLic(){$('modal').hidden=true;}
 function render(){
  navPush();
  renderTop();
- {const v=$('view');if(!S.home&&(S.tab==='today'||S.tab==='shadow'))v.setAttribute('data-m','flow');else v.removeAttribute('data-m');}
+ {const v=$('view');if(!S.home&&S.tab!=='rep')v.setAttribute('data-m','flow');else v.removeAttribute('data-m');}
+ {const r=document.documentElement;if(!S.home&&S.tab==='menu')r.setAttribute('data-m','menu');else r.removeAttribute('data-m');}
  if(S.home)renderHome();
  else if(S.tab==='today')renderToday();
+ else if(S.tab==='menu')renderMenu();
+ else if(S.tab==='exam')renderExam();
  else if(S.tab==='shadow')renderShadow();
  else if(S.tab==='rep')updateRep();
  else if(S.tab==='study')renderStudy();
@@ -16204,7 +16242,7 @@ function render(){
  window.claude?.hot?.snapshot?.(()=>({tab:S.tab}));
 }
 function startStudy(){
- S.home=false;S.tab='rep';S.theme='전체';
+ S.home=false;S.tab='menu';S.theme='전체';
  if(S.kind==='cert'){const lg=EXD[S.exam].lang;R.lang=lg;P.lang=lg;W.lang=lg;}
  else{P.lang=R.lang;W.lang=R.lang;}
  resetAll();resumeProg();render();
@@ -16265,16 +16303,16 @@ function tFace(d,l){
 const tSayBtns=()=>`<div class="nav"><button class="btn" data-tsay="n">🔊 듣기</button><button class="btn" data-tsay="s">🐢 느리게</button></div>`;
 function tBar(){
  const at=TSTEP.findIndex(x=>x[0]===T.step);
- return `<ol class="tstep">${TSTEP.map(([k,n],i)=>`<li class="${i===at?'on':i<at||T.step==='done'?'ok':''}"${i===at?' aria-current="step"':''}>${n}</li>`).join('')}</ol>`;
+ return `<div class="swbar" role="img" aria-label="${TSTEP.length}단계 중 ${at<0?TSTEP.length:at+1}단계">${TSTEP.map((x,i)=>`<i class="${at<0||i<=at?'on':''}"></i>`).join('')}</div><div class="swh">${at<0?'마침':TSTEP[at][1]}</div>`;
 }
 function renderToday(){
  if(!T.step){S.home=true;S.step='kind';render();return;}
  let h=tBar();
  if(T.step==='done'){
   const due=Object.keys(SRS).filter(k=>k.indexOf(TC.lang+'~')===0&&SRS[k].d===dayNo()+1).length;
-  h+=`<div class="card tcard"><div class="repko">오늘 공부를 마쳤어요</div><div class="tsub">내일 복습할 것이 ${due}개 있어요. 날짜를 띄워 다시 떠올려야 오래 남아요.</div></div><div class="nav"><button class="btn" data-home="1">처음으로</button><button class="btn pri" data-tmore="1">새 문장 ${NEWN}개 더</button></div>`;
+  h+=`<div class="card tcard"><div class="repko">오늘 학습을 마쳤어요</div><div class="tsub">내일 복습할 것이 ${due}개 있어요. 첫 화면의 오늘 학습에서 나와요.</div></div><div class="nav"><button class="btn" data-back="1">처음으로</button><button class="btn pri" data-tmore="1">새 문장 ${NEWN}개 더</button></div>`;
  }else if(T.step==='ai'){
-  h+=aiCard(aiList(),TC.lang,TC.lv)+`<div class="nav"><button class="btn" data-tfin="1">오늘 공부 마치기</button></div>`;
+  h+=aiCard(aiList(),TC.lang,TC.lv)+`<div class="nav"><button class="btn" data-tfin="1">오늘 학습 마치기</button></div>`;
  }else if(T.step==='shadow'){
   h+=swBody()+`<button class="back" data-tskip="ai">쉐도잉 건너뛰기 →</button>`;
  }else{
@@ -16293,14 +16331,72 @@ function renderToday(){
  }
  $('view').innerHTML=h;
 }
-function todayHome(){
+function todayInfo(){
  const l=tLang(),r=tRun(),due=srsDue(l).length,nw=tNew(l,TC.lv,NEWN).length,fin=TC.done[l]===dayNo()&&!r;
- const parts=[due?'복습 '+Math.min(due,REVMAX)+'개':'',nw?'새 문장 '+nw+'개':'','쉐도잉','AI 대화'].filter(Boolean).join(' → ');
- let h=`<div class="tbox"><button class="bigc tgo" data-tgo="1"><b>${r?'오늘 공부 이어서 하기':fin?'오늘 공부 한 번 더':'오늘 공부 시작'}</b><span>${NAME[l]} ${lvName(TC.lv)}${fin?' · 오늘 몫은 마쳤어요':''}<br>${parts}</span></button>`;
- h+=`<button class="back" data-tcfg="1" aria-expanded="${T.cfg?'true':'false'}">${T.cfg?'닫기':'언어·수준 바꾸기'}</button>`;
- if(T.cfg)h+=`<div class="tcfg"><div class="chips">${actList().map(k=>`<button class="chip ${k===l?'on':''}" data-tlang="${k}">${NAME[k]}</button>`).join('')}</div><div class="chips">${LV.map(([k,n])=>`<button class="chip ${k===TC.lv?'on':''}" data-tlv="${k}">${n}</button>`).join('')}</div></div>`;
- return h+'</div>';
+ return {l,r,due,nw,fin};
 }
+function todayLine(){const q=todayInfo();return NAME[q.l]+' '+lvName(TC.lv)+(q.r?' · 하던 것 이어서 하기':q.fin?' · 오늘 몫은 마쳤어요':q.due?' · 복습 '+Math.min(q.due,REVMAX)+'개':' · 하루 몫을 순서대로');}
+function todayHome(){
+ const q=todayInfo(),l=q.l;
+ return `<div class="chips tcfgr">${actList().map(k=>`<button class="chip ${k===l?'on':''}" data-tlang="${k}">${NAME[k]}</button>`).join('')}</div><div class="chips tcfgr">${LV.map(([k,n])=>`<button class="chip ${k===TC.lv?'on':''}" data-tlv="${k}">${n}</button>`).join('')}</div>
+ <div class="card"><ol class="ailist">${q.due?`<li>복습 ${Math.min(q.due,REVMAX)}개</li>`:''}${q.nw?`<li>새 문장 ${q.nw}개</li>`:''}<li>쉐도잉</li><li>AI와 대화</li></ol></div>
+ <div class="nav tgoo"><button class="btn pri big" data-tgo="1">${q.r?'이어서 하기':q.fin?'한 번 더 하기':'시작하기'}</button></div>`;
+}
+/* ---------- 학습 고르기 / 시험 고르기 ---------- */
+const TABN={rep:'반복듣기',shadow:'쉐도잉',study:'카드',pick:'듣고 고르기',dict:'듣고 쓰기',quiz:'뜻 고르기',note:'틀린 문제',exam:'10문제 시험'};
+const tabName=k=>TABN[k]||'';
+const MENU={study:[['rep','소리를 여러 번 듣고 따라 말하기'],['shadow','소리에 맞춰 동시에 말하기'],['study','한 장씩 넘기며 여러 언어 비교하기']],test:[['exam','듣기와 뜻을 섞어 풀고 점수 보기'],['pick','소리를 듣고 뜻 고르기'],['quiz','뜻을 보고 알맞은 말 고르기'],['dict','소리를 듣고 받아쓰기'],['note','']]};
+function renderMenu(){
+ const g=S.goal==='test'?'test':'study',th=themes();
+ const wn=g==='test'?D.reduce((n,d)=>n+(WRONG[wkey(d)]?1:0),0):0;
+ $('view').innerHTML=(th.length?`<label class="mth">주제 <select id="thsel">${th.map(c=>`<option ${S.theme===c?'selected':''}>${c}</option>`).join('')}</select></label>`:'')
+ +MENU[g].map(([k,x])=>`<button class="bigc tab1" data-tab="${k}"><b>${TABN[k]}</b><span>${k==='note'?(wn?wn+'개 모여 있어요':'아직 틀린 문제가 없어요'):x}</span></button>`).join('');
+}
+function goBack(){
+ repStop();
+ if(S.tab==='menu'){S.home=true;S.step=S.kind==='cert'?'type':'level';}
+ else if(S.tab==='today'){S.home=true;S.step='kind';}
+ else S.tab='menu';
+ render();window.scrollTo(0,0);
+}
+/* ---------- 10문제 시험 ---------- */
+const E={q:[],i:0,pick:null,ok:0,bad:[]},EXN=10;
+function examNew(){
+ E.q=[];E.i=0;E.pick=null;E.ok=0;E.bad=[];
+ const li=L.find(l=>l.k===R.lang).i,p=pool().length>=4?pool():rows();if(p.length<4)return;
+ const seen=new Set(),c=shuffle(p);
+ for(const d of c){const k=plain(d[1])+'|'+plain(d[li]);if(seen.has(k))continue;seen.add(k);
+  const ty=['listen','k2t','t2k'][E.q.length%3],ti=ty==='k2t'?li:1,o=nearOpts(d,p.length>=12?p:rows(),ti,3);
+  if(o.length<3)continue;E.q.push({d,ty,ti,o:shuffle([d,...o])});if(E.q.length>=EXN)break;}
+ examSay();
+}
+function examSay(){const q=E.q[E.i];if(q&&q.ty==='listen')setTimeout(()=>{if(S.tab==='exam'&&E.q[E.i]===q&&E.pick===null)playRow(q.d,R.lang,'n');},300);}
+function renderExam(){
+ if(!E.q.length)examNew();
+ if(!E.q.length){$('view').innerHTML='<div class="card"><div class="row">이 단계는 문제가 모자라서 시험을 낼 수 없어요.</div></div>';return;}
+ const x=L.find(l=>l.k===R.lang);
+ if(E.i>=E.q.length){
+  $('view').innerHTML=`<div class="card tcard"><div class="exs">${E.ok}<small> / ${E.q.length}</small></div><div class="tsub">${E.bad.length?`틀린 ${E.bad.length}개는 복습에 넣었어요. 내일 오늘 학습에서 다시 나와요.`:'모두 맞혔어요.'}</div></div>`
+  +E.bad.map((d,i)=>`<div class="card" style="margin-top:10px">${rowHtml(d,L[0],false).replace(/<button class="spk".*?<\/button>/,'').replace(' data-say="ko"','')}${rowHtml(d,x,false).replace(/data-say="\w+"/g,`data-exsay="${i}"`)}</div>`).join('')
+  +`<div class="nav"><button class="btn" data-back="1">그만하기</button><button class="btn pri" data-exnew="1">다시 시험 보기</button></div>`;return;
+ }
+ const q=E.q[E.i],d=q.d,done=E.pick!==null;
+ let h=`<div class="swbar" role="img" aria-label="${E.q.length}문제 중 ${E.i+1}번">${E.q.map((_,i)=>`<i class="${i<=E.i?'on':''}"></i>`).join('')}</div><div class="card">`;
+ h+=q.ty==='listen'?`<div class="q">🎧 잘 들어 보세요</div><div class="nav"><button class="btn" data-exsay="n">🔊 다시 듣기</button><button class="btn" data-exsay="s">🐢 느리게</button></div>`:`<div class="q">${q.ty==='k2t'?d[1]:d[x.i]}</div>`;
+ h+=`<div class="qs" style="margin-top:8px">${q.ty==='k2t'?NAME[R.lang]+'로 알맞은 말은?':'알맞은 뜻은?'}</div>`;
+ h+=q.o.map((o,n)=>`<button class="ans${done?(o===d?' ok':n===E.pick?' bad':''):''}" data-expick="${n}" ${done?'disabled':''}>${o[q.ti]}</button>`).join('')+'<div style="height:10px"></div>';
+ if(done&&q.ty!=='k2t')h+=`<div class="tsub" style="text-align:center;margin:0 0 10px"><b>${d[x.i]}</b>${x.r&&d[x.r]?'<br>'+d[x.r]:''}</div>`;
+ h+='</div>';
+ if(done)h+=`<div class="nav"><button class="btn pri big" data-exnext="1">${E.i+1<E.q.length?'다음 문제 →':'점수 보기 →'}</button></div>`;
+ $('view').innerHTML=h;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest&&e.target.closest('[data-expick],[data-exnext],[data-exnew],[data-exsay]');if(!t||t.disabled)return;const ds=t.dataset;
+ if(ds.expick!==undefined){const q=E.q[E.i];if(!q||E.pick!==null)return;E.pick=+ds.expick;const ok=q.o[E.pick]===q.d;if(ok)E.ok++;else E.bad.push(q.d);wrec(q.d,ok);renderExam();playRow(q.d,R.lang,'n');}
+ else if(ds.exnext){try{stopCur();}catch(x){}E.i++;E.pick=null;renderExam();examSay();window.scrollTo(0,0);}
+ else if(ds.exnew){examNew();renderExam();window.scrollTo(0,0);}
+ else if(ds.exsay!==undefined){const d=ds.exsay==='n'||ds.exsay==='s'?E.q[E.i]&&E.q[E.i].d:E.bad[+ds.exsay];if(d)playRow(d,R.lang,ds.exsay==='s'?'s':'n');}
+});
 /* ---------- 쉐도잉 ---------- */
 const SW={list:[],i:0,st:0,slow:false,lang:'zh',play:false,rec:null,rs:'',msg:''};
 const SWT=[['듣기','글자를 보면서 먼저 잘 들어 보세요.'],['같이 말하기','소리가 나오면 글자를 보면서 거의 동시에 따라 말하세요.'],['글자 없이','글자를 보지 말고 소리에 맞춰 같이 말해 보세요.'],['비교하기','혼자 말해 녹음한 뒤, 원본과 내 목소리를 이어서 들어 보세요.']];
@@ -16310,10 +16406,9 @@ function swStop(){SW.play=false;if(SW.rs){SW.rs='';try{TONEREC&&TONEREC.stop();}
 function swBody(){
  const d=SW.list[SW.i];if(!d)return '<div class="card"><div class="row">'+emptyMsg()+'</div></div>';
  const hide=SW.st===2,last=SW.i+1>=SW.list.length;
- let h=`<div class="chips swt">${SWT.map((x,i)=>`<button class="chip ${i===SW.st?'on':''}" data-sws="${i}">${i+1}. ${x[0]}</button>`).join('')}</div>`;
- h+=`<div class="card repc tcard"><div class="rephead"><span class="repno">${SW.i+1}<small> / ${SW.list.length}</small></span></div>`;
+ let h=`<div class="card repc tcard"><div class="rephead"><span class="repno">${SW.i+1}<small> / ${SW.list.length}</small></span></div>`;
  h+=hide?`<div class="repmain dim" data-len="1">· · ·</div>`:tFace(d,SW.lang).replace('data-tsay="n"','data-swp="1"');
- h+=`<div class="repko">${d[1]}</div><div class="tsub">${SWT[SW.st][1]}</div>`;
+ h+=`<div class="repko">${d[1]}</div><div class="tsub"><b>${SW.st+1}단계. ${SWT[SW.st][0]}</b><br>${SWT[SW.st][1]}</div>`;
  if(SW.st===3){
   if(SW.rs==='rec')h+='<div class="repst">🎙 녹음 중이에요. 다 말하면 잠깐 멈추세요.</div>';
   else if(SW.msg)h+=`<div class="repst">${SW.msg}</div>`;
@@ -16403,7 +16498,6 @@ document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('[data-tgo],[data-tcfg],[data-tlang],[data-tlv],[data-tsay],[data-tnext],[data-tback],[data-tmark],[data-tskip],[data-tfin],[data-tmore],[data-sws],[data-swp],[data-swslow],[data-swrec],[data-swcmp],[data-swgo],[data-aicopy],[data-srs],[data-more]');
  if(!t||t.disabled)return;const ds=t.dataset;
  if(ds.tgo){tStart();window.scrollTo(0,0);}
- else if(ds.tcfg){T.cfg=!T.cfg;render();}
  else if(ds.tlang){TC.lang=ds.tlang;tcSave();render();}
  else if(ds.tlv){TC.lv=ds.tlv;tcSave();render();}
  else if(ds.tsay){const d=tCur();if(d)playRow(d,TC.lang,ds.tsay);}
@@ -16435,13 +16529,14 @@ document.addEventListener('click',e=>{
 function resetAll(){repStop();S.idx=0;S.rev={};S.q=null;P.d=null;W.d=null;buildList();}
 document.addEventListener('mousedown',e=>{if(e.target.closest('[data-cand],[data-wdel],[data-wclr]'))e.preventDefault();});
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-tab],[data-theme]:not(:root),[data-rep],[data-go],[data-say],[data-main],[data-xsay],[data-rev],[data-pick],[data-next],[data-home],[data-kind],[data-step],[data-exam],[data-lvl],[data-type],[data-ps],[data-ppick],[data-pnext],[data-cand],[data-wcheck],[data-glang],[data-lsel],[data-etype],[data-nsay],[data-ndel],[data-nstart],[data-wpyclr],[data-wtclr],[data-wnext],[data-wdel],[data-wclr],[data-whint],[data-ws],[data-lic],[data-close],[data-mmv]');
+ const t=e.target.closest('[data-tab],[data-theme]:not(:root),[data-rep],[data-go],[data-say],[data-main],[data-xsay],[data-rev],[data-pick],[data-next],[data-home],[data-kind],[data-step],[data-exam],[data-lvl],[data-type],[data-ps],[data-ppick],[data-pnext],[data-cand],[data-wcheck],[data-glang],[data-lsel],[data-etype],[data-nsay],[data-ndel],[data-nstart],[data-wpyclr],[data-wtclr],[data-wnext],[data-wdel],[data-wclr],[data-whint],[data-ws],[data-lic],[data-close],[data-mmv],[data-back]');
  if(!t){if(e.target.id==='modal')closeLic();return;}
  const ds=t.dataset;
  if(ds.lic!==undefined){e.preventDefault();openLic();}
  else if(ds.close!==undefined)closeLic();
  else if(ds.home!==undefined){repStop();S.home=true;S.step='kind';render();}
- else if(ds.kind){S.kind=ds.kind;S.step='level';render();}
+ else if(ds.kind){S.goal=ds.goal==='test'?'test':'study';S.kind=ds.kind;S.step='level';render();window.scrollTo(0,0);}
+ else if(ds.back!==undefined){goBack();}
  else if(ds.step){S.step=ds.step;render();}
  else if(ds.exam){S.exam=ds.exam;render();}
  else if(ds.lvl){
@@ -16457,7 +16552,7 @@ document.addEventListener('click',e=>{
   if(!cnt(S.level,ds.type)){note('이 항목은 아직 준비 중이에요.');setTimeout(()=>note(''),2500);return;}
   note('');S.type=ds.type;startStudy();
  }
- else if(ds.tab){repStop();S.tab=ds.tab;S.q=null;S.rev={};P.d=null;W.d=null;if(S.tab==='pick')newPick(true);if(S.tab==='dict')newDict(true);render();}
+ else if(ds.tab){repStop();S.tab=ds.tab;S.q=null;S.rev={};P.d=null;W.d=null;if(S.tab==='pick')newPick(true);if(S.tab==='dict')newDict(true);if(S.tab==='exam')examNew();render();window.scrollTo(0,0);}
  else if(ds.theme){repStop();S.theme=ds.theme;S.idx=0;S.q=null;P.d=null;W.d=null;buildList();resumeProg();if(S.tab==='pick')newPick(true);if(S.tab==='dict')newDict(true);render();}
  else if(ds.mmv){const q=ds.mmv.split('|');moveM(q[0],+q[1]);}
  else if(ds.rep){repAct(ds.rep);}
@@ -16521,6 +16616,7 @@ document.addEventListener('change',e=>{
   if(t.checked){if(actList().length>=MAXL){t.checked=false;note('한국어를 뺀 외국어는 최대 '+MAXL+'개까지만 고를 수 있어요. 다른 언어를 먼저 빼 주세요.');return;}ACT[k]=true;note('');}
   else{if(actList().length<=1){t.checked=true;note('언어는 하나 이상 남겨야 해요.');return;}ACT[k]=false;note('');}
   repStop();if(!ACT[R.lang]){setLang(actList()[0]);return;}save();render();return;}
+ if(t.id==='thsel'){repStop();S.theme=t.value;S.idx=0;S.q=null;P.d=null;W.d=null;buildList();resumeProg();render();return;}
  if(t.id==='rom'){S.roman=t.checked;save();render();}
  else if(t.id==='cov'){S.mode=t.checked?'cover':'all';S.rev={};render();}
  else if(t.id==='covl'){S.cover=t.value;S.rev={};render();}
