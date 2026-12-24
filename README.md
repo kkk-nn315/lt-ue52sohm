@@ -13,6 +13,7 @@
 - 베트남어 음성: Piper vi_VN-vais1000 (rhasspy / OHF-Voice, MIT), 원본 음성 데이터 VAIS-1000 (CC BY 4.0)
 - HSK 3.0 단어 목록: ivankra/hsk30 (MIT). 원자료는 중국 교육부 공표 자료이며, 해당 저장소가 elkmovie/hsk30, shawkynasr/HSK-official-Query-System(MIT)에서 가져온 것입니다.
 - 단어 빈도 순서: wordfreq (Robyn Speer)
-- 음성 파일은 위 모델로 만든 합성 음성입니다.
+- 중국어 한 글자 단어 19개: 사람 녹음. [Audio-CMN](https://github.com/hugolpz/audio-cmn) (Chen Wang, Hugo Pierre Lopez, CC BY-SA 4.0). 무음을 자르고 소리 크기를 맞춰 이어 붙였으며, 고친 음성도 CC BY-SA 4.0입니다.
+- 그 밖의 음성 파일은 위 모델로 만든 합성 음성입니다.
 
 - 병음 자동완성 후보 단어: wordfreq (Robyn Speer, 소프트웨어 Apache-2.0, 데이터 CC BY-SA 4.0), 글자별 병음 pypinyin (MIT), 번체자 제외 OpenCC (Apache-2.0)
