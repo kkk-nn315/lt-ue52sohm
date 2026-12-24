@@ -11310,7 +11310,7 @@ const NB=84;
 ["단어","폭포","waterfall","瀑布","pùbù","滝","taki","thác nước","","푸부","타키","워터폴","탁 느억","adv",0,"jl"],
 ["단어","화산","volcano","火山","huǒshān","火山","kazan","núi lửa","","훠산","카잔","볼케이노","누이 르어","adv",0,"jl"],
 ["단어","온천","hot spring","温泉","wēnquán","温泉","onsen","suối nước nóng","","원취안","온센","핫 스프링","수오이 느억 농","adv",0,"jl"],
-["단어","대지진","major earthquake","地震","dìzhèn","大地震","oojishin","động đất lớn","","디전","오-지신","메이저 어스퀘이크","동 덧 런","adv",0,"jl"],
+["단어","대지진","major earthquake","大地震","dàdìzhèn","大地震","oojishin","động đất lớn","","다디전","오-지신","메이저 어스퀘이크","동 덧 런","adv",0,"jl"],
 ["단어","지구","Earth","地球","dìqiú","地球","chikyuu","Trái Đất","","디추","치큐-","어스","짜이 덧","adv",0,"jl"],
 ["단어","위성","satellite","卫星","wèixīng","衛星","eisei","vệ tinh","","웨이싱","에-세-","새털라이트","베 띤","adv",0,"jl"],
 ["단어","로켓","rocket","火箭","huǒjiàn","ロケット","roketto","tên lửa","","훠젠","로켓토","로켓","뗀 르어","adv",0,"jl"],
@@ -13063,7 +13063,7 @@ const NB=84;
 ["단어","궤도","trajectory","轨迹","guǐjì","軌道","kidou","quỹ đạo","","구이지","키도-","트러젝터리","꾸이 다오","",0,"en"],
 ["단어","변천","transition","转变","zhuǎnbiàn","変遷","hensen","sự chuyển biến","","좐볜","헨센","트랜지션","스 쭈옌 비엔","",0,"en"],
 ["단어","투명성","transparency","透明度","tòumíngdù","透明性","toumeisei","tính minh bạch","","터우밍두","토-메-세-","트랜스패런시","띤 민 박","",0,"en"],
-["단어","근저에 있는","underlying","基本","jīběn","根底にある","konteiniaru","nằm bên dưới","","지번","콘테-니아루","언덜라잉","남 벤 즈어이","",0,"en"],
+["단어","근저에 있는","underlying","根本的","gēnběn de","根底にある","konteiniaru","nằm bên dưới","","건번 더","콘테-니아루","언덜라잉","남 벤 즈어이","",0,"en"],
 ["단어","떠맡다","undertake","承担","chéngdān","引き受ける","hikiukeru","đảm nhận","","청단","히키우케루","언더테이크","담 년","",0,"en"],
 ["단어","통일하다","unify","统一","tǒngyī","統一する","touitsusuru","thống nhất","","퉁이","토-이츠스루","유니파이","통 녓","",0,"en"],
 ["단어","보편성","universality","普遍性","pǔbiànxìng","普遍性","fuhensei","tính phổ quát","","푸볜싱","후헨세-","유니버설리티","띤 포 꽛","",0,"en"],
@@ -15240,7 +15240,7 @@ const ZHDE=d=>{const a=A(d);return a[0]==='단어'&&a[4]==='de'&&(a[3]==='地'||
 const JAAL={2007:4082};/* 辛い(맵다): 츠라이로 만들어진 소리 대신 카라이로 읽는 소리 */
 const JAPH={451:'ま、しつ',507:'マオ',1065:'かた、めいさま',1435:'くみ、そく',1531:'えん',1575:'パイチュウ',2101:'ふだ、ブランド'};/* 합성음이 다르게 읽던 단어: 폰 음성에 읽는 법을 직접 넘김 */
 function jaPh(d,l){return l==='ja'&&d&&JAPH[d.id]&&HAS_TTS&&pickVoice('ja-JP')?JAPH[d.id]:'';}
-const SNT={zh:{12420:944,14728:-1,9993:10541,10505:1359,11404:-1,10514:4612,11673:-1,11298:-1,11308:1388,11440:10450,12603:10995,12991:9849,10560:10139,3266:20,10948:12240,6475:1818,11853:1202,11856:9800,11112:1787,14837:1746},ja:{1730:1270,12420:944,12679:-1,13584:-1,4369:1795},en:{6609:-1,14265:-1,11406:-1},es:{6609:6610},ko:{12420:944,12679:-1,11406:-1,13584:-1,4369:1795,14203:12467}};/* 글자를 고친 줄: 같은 말의 소리로 연결, -1은 폰 음성으로 읽음 */
+const SNT={zh:{12420:944,14728:-1,9993:10541,10505:1359,11404:-1,12685:-1,10514:4612,11673:-1,11298:-1,11308:1388,11440:10450,10938:-1,12603:10995,12991:9849,10560:10139,3266:20,10948:12240,6475:1818,11853:1202,11856:9800,11112:1787,14837:1746},ja:{1730:1270,12420:944,12679:-1,13584:-1,4369:1795},en:{6609:-1,14265:-1,11406:-1},es:{6609:6610},ko:{12420:944,12679:-1,11406:-1,13584:-1,4369:1795,14203:12467}};/* 글자를 고친 줄: 같은 말의 소리로 연결, -1은 폰 음성으로 읽음 */
 function snt(d,l){const m=SNT[l],t=m&&d?m[d.id]:undefined;return t===undefined?d:t<0?null:D[t];}
 function aKey(d,l,sp){d=snt(d,l);if(!d)return 'none';if(l==='zh'){if(humOf(d)!==undefined)return 'HUM_zh_f_n';if(ZHDE(d))return ZHW['的'][0]+'_zh_f_'+sp;}if(l==='ja'&&JAAL[d.id])d=D[JAAL[d.id]];if(l==='zh'&&A(d)[0]==='단어'&&ZHW[A(d)[3]])return ZHW[A(d)[3]][0]+'_zh_f_'+sp;if(l==='zh'&&S.voice==='f'&&A(d)[0]==='문장'&&ZHN[A(d).id])return ZHN[A(d).id][0]+'_zh_f_'+sp;if(l==='es')return (ESP[d.id]||'a')+'_es_'+S.voice+'_'+(sp==='s'?'s':'n');return PFX[A(d).cv||0]+l+'_'+(l==='vi'?'f':S.voice)+'_'+sp;}
 function aIdx(d,l){d=snt(d,l);if(!d)return -1;if(l==='zh'){const h=humOf(d);if(h!==undefined)return h;if(ZHDE(d))return ZHW['的'][1];}if(l==='ja'&&JAAL[d.id])d=D[JAAL[d.id]];if(l==='zh'&&A(d)[0]==='단어'&&ZHW[A(d)[3]])return ZHW[A(d)[3]][1];if(l==='zh'&&S.voice==='f'&&A(d)[0]==='문장'&&ZHN[A(d).id])return ZHN[A(d).id][1];if(l==='es')return ESI[d.id];return A(d).cv?A(d).ci:A(d).id;}
@@ -15350,6 +15350,7 @@ function playEl(d,l){
   try{
    note('');
    const key=audKey(l,d);
+   if(!(SPR[key]&&SPR[key][aIdx(d,l.k)])){const tx=String((l.k==='es'?d[16]:d[l.i])||'').replace(/\(.*?\)/g,'').trim();try{stopCur();}catch(e){}if(tx&&HAS_TTS)speak(tx,l.lang||'es-ES');else note('소리 파일이 없어요.');return;}
    let a=AUD[key];
    if(!a){a=AUD[key]=new Audio(AUDURL(key));a.preload='auto';a.addEventListener('error',()=>note('소리 파일을 불러오지 못했어요.'));}
    Object.values(AUD).forEach(x=>{x.pause();clearInterval(x._t);});
@@ -15705,6 +15706,7 @@ function play(d,l){
 }
 const wait=(ms,tok)=>new Promise(res=>{const t0=Date.now();const iv=setInterval(()=>{if(tok!==R.tok||Date.now()-t0>=ms){clearInterval(iv);res();}},60);});
 /*KON*/SPR["2_ko_f_n"]=[[0.35, 3.078], [3.428, 6.099], [6.449, 11.0], [11.35, 13.718], [14.068, 16.135], [16.485, 21.5], [21.85, 26.088], [26.438, 29.828], [30.178, 32.233], [32.583, 35.474], [35.824, 38.436], [38.786, 41.608], [41.958, 45.034], [45.384, 49.993], [50.343, 56.775], [57.125, 65.02], [65.37, 71.187], [71.537, 78.514], [78.864, 86.655], [87.005, 97.047], [97.397, 104.073], [104.423, 111.877]];const KON={"262": 0, "263": 1, "4869": 2, "4893": 3, "4897": 4, "5004": 5, "5024": 6, "5028": 7, "5029": 8, "5144": 9, "5315": 10, "5503": 11, "5515": 12, "5708": 13, "5722": 14, "5816": 15, "5885": 16, "5900": 17, "5937": 18, "5963": 19, "6004": 20, "6005": 21};/*KON_END*/
+Object.keys(SPR).forEach(k=>{const a=SPR[k];for(let i=0;i<a.length;i++)if(a[i]&&a[i][1]-a[i][0]<.05)a[i]=null;});/* 비어 있는 소리 자리(0초)는 폰 음성으로 읽게 함 */
 function koSeg(d){d=snt(d,'ko');if(!d)return null;if(d[0]!=='단어'&&KON[A(d).id]!==undefined){const key='2_ko_f_n',x=SPR[key][KON[A(d).id]];if(x)return {key,s:x[0],e:x[1]};}if(d[0]==='단어'&&!(A(d).cv>=24)){const k=KWK[Math.floor(A(d).wo/1340)]+'_ko_f_n',a=SPR[k],x=a&&a[A(d).wo%1340];return x?{key:k,s:x[0],e:x[1]}:null;}const key=PFX[A(d).cv||0]+'ko_f_n',a=SPR[key],x=a&&a[A(d).cv?A(d).ci:A(d).id];return x?{key,s:x[0],e:x[1]}:null;}
 function koText(s){return String(s).replace(/^~/,'').replace(/[()]/g,' ').replace(/\s*\/\s*/g,', ').replace(/~/g,' ').replace(/\s+/g,' ').trim();}
 function speakKoWait(t,tok){return new Promise(res=>{try{
