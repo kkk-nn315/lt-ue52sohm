@@ -10,11 +10,13 @@
 
 ## 출처·라이선스
 
-- 영어·중국어·일본어 음성: Kokoro-82M (hexgrad, Apache-2.0)
+- 영어·중국어 음성: Kokoro-82M (hexgrad, Apache-2.0)
+- 일본어 음성 전부: VOICEVOX Nemo (여자 女声4, 남자 男声1). 약관 https://voicevox.hiroshiba.jp/nemo/term/ (기계학습에 쓰지 말 것). 낱말 악센트는 Kanjium(Uros O., CC BY-SA 4.0)에 맞춤. 소리 위치는 `index.html`의 `JN`
+- 중국어 낱말 190개(`4_zh`): Kokoro-82M v1.1-zh (Apache-2.0)
 - 베트남어 음성: Piper vi_VN-vais1000 (rhasspy / OHF-Voice, MIT), 원본 음성 데이터 VAIS-1000 (CC BY 4.0)
 - 중국어 낱말 소리 상당수(`J K L M O X Y Z_zh`): 사람 녹음. [Audio-CMN](https://github.com/hugolpz/audio-cmn) (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. 자르고 크기·빠르기를 맞췄으며 고친 음성도 CC BY-SA 4.0
 - 베트남어 낱말 378개(`HV`): 하노이 사람 녹음. Wikimedia Commons, Lingua Libre, Penn Zero MSSJ (CC0). 앱이 켜진 기기에서 직접 불러옴
-- 새로 만든 소리(`J~Q_vi`, `N~Q_*`): 베트남어 Piper vais1000, 중국어·일본어·스페인어 Kokoro-82M, 영어 Piper en_US-ljspeech(원본 LJ Speech, 퍼블릭 도메인). 글자로 찾는 표는 `index.html`의 `NWA`
+- 새로 만든 소리(`J~Q_vi`, `N~Q_*`): 베트남어 Piper vais1000, 중국어·스페인어 Kokoro-82M, 영어 Piper en_US-ljspeech(원본 LJ Speech, 퍼블릭 도메인). 글자로 찾는 표는 `index.html`의 `NWA`
 - HSK 3.0 단어 목록: ivankra/hsk30 (MIT). 원자료는 중국 교육부 공표 자료이며, 해당 저장소가 elkmovie/hsk30, shawkynasr/HSK-official-Query-System(MIT)에서 가져온 것입니다.
 - 단어 빈도 순서: wordfreq (Robyn Speer)
 - 중국어 한 글자 단어 19개: 사람 녹음. [Audio-CMN](https://github.com/hugolpz/audio-cmn) (Chen Wang, Hugo Pierre Lopez, CC BY-SA 4.0). 무음을 자르고 소리 크기를 맞춰 이어 붙였으며, 고친 음성도 CC BY-SA 4.0입니다.
