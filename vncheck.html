@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>vncheck</title><pre id="o">시작</pre><script>
+const $=t=>{document.getElementById('o').textContent=t};const AC=new OfflineAudioContext(1,1,24000);
+const API='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=categorymembers&gcmtype=file&gcmlimit=500&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=LicenseShortName&gcmtitle=';
+const TM={'\u0300':'huyền','\u0301':'sắc','\u0309':'hỏi','\u0303':'ngã','\u0323':'nặng'};
+const tone=w=>{for(const c of w.normalize('NFD'))if(TM[c])return TM[c];return 'ngang';};
+function trim(x,sr){let m=0;for(const v of x)m=Math.max(m,Math.abs(v));const h=Math.round(sr*.01);let a=-1,b=0;for(let i=0;i+h<x.length;i+=h){let p=0;for(let j=i;j<i+h;j++)p=Math.max(p,Math.abs(x[j]));if(p>m*.05){if(a<0)a=i;b=i+h;}}return [Math.max(0,a-3*h),Math.min(x.length,b+4*h),m];}
+function f0(x,sr){const N=Math.round(sr*.04),H=Math.round(sr*.01),lo=Math.floor(sr/420),hi=Math.ceil(sr/70),r=[];let mx=0;for(let i=0;i+N+hi<x.length;i+=H){let e=0;for(let j=0;j<N;j+=2)e+=x[i+j]**2;mx=Math.max(mx,e);r.push([i,e]);}
+ return r.map(([i,e])=>{if(e<mx*.02)return 0;let bv=0,bl=0;const c=[];for(let L=lo;L<=hi;L++){let s=0,q=0;for(let j=0;j<N;j+=2){s+=x[i+j]*x[i+j+L];q+=x[i+j+L]**2;}const v=s/Math.sqrt(e*q+1e-12);c[L]=v;if(v>bv){bv=v;bl=L;}}if(bv<.6)return 0;for(let L=lo+1;L<bl;L++)if(c[L]>bv*.92&&c[L]>c[L-1]&&c[L]>=c[L+1]){bl=L;break;}return sr/bl;});}
+function cont(x,sr){const v=f0(x,sr).filter(a=>a).map(a=>12*Math.log2(a));if(v.length<6)return null;const s=[...v].sort((a,b)=>a-b),md=s[s.length>>1],q=v.filter(a=>Math.abs(a-md)<13);if(q.length<6)return null;const o=[];for(let i=0;i<12;i++){const t=i*(q.length-1)/11,a=Math.floor(t),f=t-a;o.push(q[a]*(1-f)+q[Math.min(q.length-1,a+1)]*f);}return o;}
+const cor=(a,b)=>{const m=x=>x.reduce((p,c)=>p+c)/x.length,A=m(a),B=m(b);let s=0,p=0,q=0;a.forEach((v,i)=>{s+=(v-A)*(b[i]-B);p+=(v-A)**2;q+=(b[i]-B)**2;});return s/Math.sqrt(p*q+1e-9);};
+const RS=async ab=>(await AC.decodeAudioData(ab)).getChannelData(0);
+const BF={};const syn=k=>BF[k]=BF[k]||fetch('https://kkk-nn315.github.io/lt-ue52soh4/audio/'+k+'.mp3').then(r=>r.arrayBuffer()).then(RS);
+const slp=m=>new Promise(r=>setTimeout(r,m));
+(async()=>{try{
+ const W=await (await fetch('vncheck.json')).json(),lc={};for(const w in W)lc[w.normalize('NFC')]=w;
+ const F=[],lic={};let c='';do{const j=await (await fetch(API+encodeURIComponent('Category:Lingua Libre pronunciation by Penn Zero MSSJ')+c)).json();for(const p of Object.values(j.query.pages)){const ii=p.imageinfo&&p.imageinfo[0];if(!ii)continue;const L=(((ii.extmetadata||{}).LicenseShortName)||{}).value||'?';lic[L]=(lic[L]||0)+1;F.push([p.title,ii.url.split('?')[0],L]);}
+  c=j.continue?'&'+Object.entries(j.continue).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&'):'';}while(c);
+ const M=[],seen={};for(const [t,u,L] of F){const w=t.replace(/^File:LL-Q9199 \(vie\)-Penn Zero MSSJ-/,'').replace(/\.wav$/,'').normalize('NFC');if(lc[w]&&!seen[w]&&/CC0/.test(L)){seen[w]=1;M.push([lc[w],u]);}}
+ const R=[],bad=[];let done=0;
+ const one=async([w,u])=>{try{const mu=u.replace('/commons/','/commons/transcoded/')+'/'+u.split('/').pop()+'.mp3';let r=await fetch(mu);if(r.status===429){await slp(5000);r=await fetch(mu);}if(!r.ok)throw r.status;const x=await RS(await r.arrayBuffer());const [a,b,m]=trim(x,24000),h=x.slice(a,b);const q=W[w],y=(await syn(q[0])).slice(Math.round(q[1]*24000),Math.round(q[2]*24000));let e=0,n=0;for(const v of h)if(Math.abs(v)>.02*m){e+=v*v;n++;}
+  let nz=0,nn=0;for(let i=0;i<a;i++){nz+=x[i]**2;nn++;}
+  R.push({w,u:u.split('/commons/')[1].split('/').slice(0,2).join('/'),s:a/24000,e:b/24000,rms:Math.sqrt(e/n),nz:nn?Math.sqrt(nz/nn):0,H:cont(h,24000),N:cont(y,24000),dh:h.length/24000,dn:y.length/24000});}catch(e){bad.push(w+':'+e);}
+  if(++done%20===0)$('파일 '+F.length+' 일치 '+M.length+' 처리 '+done);await slp(60);};
+ const Q=[...M];$('파일 '+F.length+' 일치 '+M.length);await Promise.all([0,1,2].map(async()=>{while(Q.length)await one(Q.shift());}));
+ const med=a=>{a=[...a].sort((p,q)=>p-q);return a.length?a[a.length>>1].toFixed(2):'-'};const rg=a=>Math.max(...a)-Math.min(...a);
+ let o='파일 '+F.length+' 라이선스 '+JSON.stringify(lic)+' 일치 '+M.length+' 실패 '+bad.length+' '+bad.slice(0,5)+'\n';
+ const mono=R.filter(r=>!r.w.includes(' '));
+ for(const t of ['ngang','huyền','sắc','hỏi','ngã','nặng']){const g=mono.filter(r=>tone(r.w)===t&&r.H&&r.N);const zc=k=>Array.from({length:6},(_,i)=>med(g.map(r=>r[k][[0,2,4,7,9,11][i]]-r[k].reduce((a,b)=>a+b)/12))).join(' ');
+  o+=t+' '+g.length+'개 | 사람 '+zc('H')+' 폭 '+med(g.map(r=>rg(r.H)))+' | 앱 '+zc('N')+' 폭 '+med(g.map(r=>rg(r.N)))+' | 상관 '+med(g.map(r=>cor(r.H,r.N)))+' 음수 '+g.filter(r=>cor(r.H,r.N)<0).length+'\n';}
+ o+='길이(한음절) 사람 '+med(mono.map(r=>r.dh))+' 앱 '+med(mono.map(r=>r.dn))+' 배경잡음비 '+med(R.map(r=>r.nz/r.rms))+'\n목록 '+R.length+'\n';
+ $(o+R.map(r=>r.w+'|'+r.u+'|'+r.s.toFixed(2)+'|'+r.e.toFixed(2)+'|'+r.rms.toFixed(3)).join(';')+'\n끝');
+}catch(e){$('오류 '+e+' '+(e.stack||''));}})();
+</script>
