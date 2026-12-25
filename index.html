@@ -184,6 +184,9 @@ select{font-size:15px;min-height:42px;padding:6px 10px;border-radius:10px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bigc.hero,:root:not([data-theme=light]) .bigc.hero span{color:#0c1430}}
 :root[data-theme=dark] .bigc.hero,:root[data-theme=dark] .bigc.hero span{color:#0c1430}
 .hsub{font-size:16px;font-weight:600;color:var(--sub);margin:22px 4px 10px}.bigc.sm{padding:15px 18px;margin-bottom:10px}.bigc.sm b{font-size:19px;margin-bottom:2px}
+.bigc span{word-break:keep-all}.bigc.hero.ezb{padding:32px 22px;margin-bottom:16px}.bigc.hero.ezb b{font-size:30px;margin-bottom:6px}.bigc.hero.ezb span{font-size:19px}
+.ezt{display:block;width:100%;margin:20px 0 6px;padding:16px 18px;border-radius:18px;border:2px solid var(--acc);background:var(--accbg);color:var(--ink);text-align:center;cursor:pointer}.ezt b{display:block;font-size:19px;color:var(--acc)}.ezt span{font-size:15px;color:var(--ink)}
+.ezt.back2{background:var(--card);border:1px solid var(--line);padding:14px}.ezt.back2 b{font-size:17px;color:var(--ink)}
 .tex{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg);cursor:pointer}.texl{font-size:13px;font-weight:600;color:var(--acc)}.texm{font-size:18px;font-weight:600;margin-top:2px}.texk{font-size:15px;color:var(--sub);margin-top:2px}
 .ezb{padding:30px 22px}.ezb b{font-size:28px}.ezb span{font-size:18px}
 .tamt{padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.tamt label{flex:1;min-width:130px;display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap}.tamt select{flex:1;min-width:0;min-height:46px;font-size:16px}.tamt .tsub{flex-basis:100%;margin:0}
@@ -345,7 +348,7 @@ html[data-study][data-opts=open] #sheet{bottom:12px;max-height:70vh}
 <div id="sheet"><div class="opts" id="opts"></div><div id="sheetfoot"></div></div>
 <div id="view"></div>
 <div class="foot" id="snd" style="color:var(--bad)"></div><div id="footslot"></div>
-<div class="foot"><a href="#" class="lnk" data-lic="1">출처 · 라이선스</a> &nbsp;·&nbsp; <a href="#" class="lnk" data-bak="1">기록 백업</a> &nbsp;·&nbsp; <a href="#" class="lnk" id="ezl" data-ezt="1">쉬운 화면</a> &nbsp;·&nbsp; <a href="#" class="lnk" id="thm" data-theme-btn="1">화면: 자동</a><span id="flgw"> &nbsp;·&nbsp; <a href="#" class="lnk" id="flgl" data-flaglist="1">소리 신고 0</a></span></div>
+<div class="foot"><a href="#" class="lnk" data-lic="1">출처 · 라이선스</a> &nbsp;·&nbsp; <a href="#" class="lnk" data-bak="1">기록 백업</a> &nbsp;·&nbsp; <a href="#" class="lnk" id="thm" data-theme-btn="1">화면: 자동</a><span id="flgw"> &nbsp;·&nbsp; <a href="#" class="lnk" id="flgl" data-flaglist="1">소리 신고 0</a></span></div>
 </div>
 <div class="modal" id="modal" hidden><div class="mbox"><button class="mx" data-close="1" aria-label="닫기">✕</button><div id="mbody"></div></div></div>
 <script>
@@ -15867,7 +15870,8 @@ function renderHome(){
   <h2 class="hsub">직접 골라 하기</h2>
   <button class="bigc sm" data-kind="daily"><b>일상회화 · 상담</b><span>문장 듣고 말하기</span></button>
   <button class="bigc sm" data-kind="cert"><b>자격증 단어 · 문장</b><span>급수별로 공부하기</span></button>
-  <button class="bigc sm" data-step="tkind"><b>문제 풀기</b><span>배운 것 확인하기</span></button>`;
+  <button class="bigc sm" data-step="tkind"><b>문제 풀기</b><span>배운 것 확인하기</span></button>
+  <button class="ezt" data-ezt="1"><b>쉬운 화면으로 바꾸기</b><span>글씨는 크게, 버튼은 두 개만</span></button>`;
  }else if(S.step==='today'){
   h=`<button class="back" data-step="kind">← 뒤로</button><div class="hq">오늘 학습</div>`+todayHome();
  }else if(S.step==='tkind'){
@@ -15895,7 +15899,6 @@ function renderHome(){
  $('view').innerHTML=h;
 }
 function renderTop(){
- {const z=$('ezl');if(z)z.textContent=S.easy?'보통 화면으로':'쉬운 화면';}
  $('homeBtn').style.display=S.home?'none':'';
 const TD=!S.home&&S.tab==='today',ONE=!S.home&&S.tab!=='menu';$('h1').innerHTML=S.home?'일상회화 반복학습':TD?'오늘 학습':ONE?(S.tab==='exam'&&E.mem?'기억 시험':tabName(S.tab))+' <small>'+(S.kind==='daily'?NAME[R.lang]+' '+lvName(S.level):crumb())+'</small>':S.kind==='daily'?NAME[R.lang]+' '+lvName(S.level):crumb();{const fb=$('fsb');if(fb)fb.style.display=ONE?'none':'';}
  {const ob=$('optb');if(ob)ob.style.display=S.home||TD||!ONE||S.tab==='exam'||S.tab==='note'?'none':'';if(ob&&ob.parentNode!==document.querySelector('.top'))document.querySelector('.top').appendChild(ob);}
@@ -16457,8 +16460,9 @@ function ezSet(on){
 function ezHome(){
  const l=tLang();
  return `<div class="chips tcfgr" style="flex-wrap:wrap">${actList().map(k=>`<button class="chip ${k===l?'on':''}" data-tlang="${k}">${NAME[k]}</button>`).join('')}</div>
- <button class="bigc ezb" data-ez="rep"><b>듣고 따라 하기</b><span>${NAME[l]} 쉬운 말을 차례로 들려드려요</span></button>
- <button class="bigc ezb" data-tgo="1"><b>오늘 학습</b><span>하루 다섯 문장씩 배우고 다시 떠올려요</span></button>`;
+ <button class="bigc hero ezb" data-ez="rep"><b>듣고 따라 하기</b><span>${NAME[l]} 쉬운 말을 차례로 들려드려요</span></button>
+ <button class="bigc hero ezb" data-tgo="1"><b>오늘 학습</b><span>하루 다섯 문장씩 배우고 다시 떠올려요</span></button>
+ <button class="ezt back2" data-ezt="1"><b>보통 화면으로 돌아가기</b></button>`;
 }
 function todayHome(){
  const q=todayInfo(),l=q.l;
