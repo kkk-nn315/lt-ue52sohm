@@ -17,6 +17,7 @@
 - 중국어 낱말 소리 상당수(`J K L M O X Y Z_zh`): 사람 녹음. [Audio-CMN](https://github.com/hugolpz/audio-cmn) (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. 자르고 크기·빠르기를 맞췄으며 고친 음성도 CC BY-SA 4.0
 - 베트남어 낱말 378개(`HV`): 하노이 사람 녹음. Wikimedia Commons, Lingua Libre, Penn Zero MSSJ (CC0). 앱이 켜진 기기에서 직접 불러옴
 - 베트남어 낱말 618개(`HVC`): 위 하노이 사람의 한 음절 녹음을 기기에서 이어 붙임 (CC0)
+- 베트남어 남자 소리(`VM`)와 여자 소리 일부(`U_vi`): V-TTS (Valtec, CC BY-NC 4.0). **비상업용. 앱을 팔거나 광고를 붙이면 빼야 함**
 - 베트남어 검사: `VNO`는 받아쓰기 또는 성조 높낮이 검사를 통과하지 못한 줄
 - 새로 만든 소리(`J~T_vi`, `N~Q_*`): 베트남어 Piper vais1000, 중국어·스페인어 Kokoro-82M, 영어 Piper en_US-ljspeech(원본 LJ Speech, 퍼블릭 도메인). 글자로 찾는 표는 `index.html`의 `NWA`
 - HSK 3.0 단어 목록: ivankra/hsk30 (MIT). 원자료는 중국 교육부 공표 자료이며, 해당 저장소가 elkmovie/hsk30, shawkynasr/HSK-official-Query-System(MIT)에서 가져온 것입니다.
