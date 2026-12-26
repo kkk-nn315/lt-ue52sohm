@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>vncheck</title><pre id="o" style="white-space:pre-wrap">시작</pre><script>
+// 임시 점검용: 위키미디어 공용의 베트남어 사람 녹음 목록과 지역 발음 특징을 본다. 끝나면 지운다.
+const $=t=>{document.getElementById('o').textContent=t};
+const AC=new OfflineAudioContext(1,1,24000);
+const API='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&list=categorymembers&cmtype=file&cmlimit=500&cmtitle=';
+const slp=m=>new Promise(r=>setTimeout(r,m));
+async function hash(s){return s;}
+function hf(x,sr){// 첫소리(처음 80ms)의 높은 소리 비율: z 소리면 높고 y 소리면 낮다
+ let m=0;for(const v of x)m=Math.max(m,Math.abs(v));const h=Math.round(sr*.01);let a=0;
+ for(let i=0;i+h<x.length;i+=h){let p=0;for(let j=i;j<i+h;j++)p=Math.max(p,Math.abs(x[j]));if(p>m*.04){a=i;break;}}
+ let t=0,d=0;const n=Math.round(sr*.08);for(let i=a+2;i<a+n;i++){t+=x[i]**2;d+=(x[i]-2*x[i-1]+x[i-2])**2;}
+ return d/(16*t+1e-9);}
+(async()=>{try{
+ const F=[];let c='';
+ do{const j=await (await fetch(API+encodeURIComponent('Category:Lingua Libre pronunciation-vie')+c)).json();
+  for(const m of j.query.categorymembers)F.push(m.title);
+  c=j.continue?'&cmcontinue='+encodeURIComponent(j.continue.cmcontinue):'';$('목록 '+F.length);}while(c);
+ const G={};for(const t of F){const m=/^File:LL-Q9199 \(vie\)-(.+?)-(.+)\.wav$/.exec(t);if(m)(G[m[1]]=G[m[1]]||[]).push(m[2]);}
+ let out='말한 사람별 '+Object.entries(G).map(([k,v])=>k+' '+v.length).join(', ')+'\n';
+ const url=(s,w)=>'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=videoinfo&viprop=url|derivatives&titles='+encodeURIComponent('File:LL-Q9199 (vie)-'+s+'-'+w+'.wav');
+ for(const s of Object.keys(G)){if(G[s].length<30)continue;const r=[];
+  for(const [lab,re] of [['d/gi/r',/^(d|gi|r)[^ ]*$/i],['v',/^v[^ ]*$/i],['nh/l',/^(nh|l)[^ ]*$/i],['x/s',/^(x|s)[^ ]*$/i]]){const ws=G[s].filter(w=>re.test(w)).slice(0,14),z=[];
+   for(const w of ws){try{const q=await (await fetch(url(s,w))).json();const vi=Object.values(q.query.pages)[0].videoinfo[0];const u=(vi.derivatives||[]).map(d=>d.src).find(u=>/\.mp3/.test(u))||vi.url;const b=await AC.decodeAudioData(await (await fetch(u)).arrayBuffer());z.push(hf(b.getChannelData(0),b.sampleRate));}catch(e){}await slp(60);$(out+s+' '+lab+' '+z.length);}
+   z.sort((a,b)=>a-b);r.push(lab+' n='+z.length+' 중앙 '+(z[z.length>>1]||0).toFixed(3));}
+  out+=s+': '+r.join(' | ')+'\n';}
+ for(const s of Object.keys(G))if(G[s].length>=30)out+='\n['+s+'] '+G[s].join(';')+'\n';
+ $(out+'\n끝');
+}catch(e){$('오류 '+e+' '+(e.stack||''));}})();
+</script>
