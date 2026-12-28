@@ -535,7 +535,10 @@ const VM=[-1,-1,-1,-1,0,-1,-1,1,2,3,4,-1,5,6,7,-1,8,9,10,-1,-1,11,-1,12,-1,13,-1
 function vmOf(d){if(S.voice!=='m'||!d||d.id===undefined)return undefined;const c=VM[d.id];return c===undefined||c<0||!D[d.id]||D[d.id][7]!==d[7]?undefined:[VMK[Math.floor(c/VMP)],c%VMP];}
 let VNT=null;function viOk(d){if(!VNT){VNT=new Set();VNO.forEach(i=>{if(D[i])VNT.add(D[i][7]);});}return !!d[7]&&(!VNT.has(d[7])||vmOf(d)!==undefined);}
 const viHum=d=>hvOf(d,'vi')!==undefined;
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-rexs]')))return;e.stopPropagation();const s=exRow(R.list[R.pos],'vi');if(s){repStop();playRow(s,'vi','n');}},true);
+const VWEAK=new Set(['rất','mặc','đắt','bận','hoặc','lau','dịch','sắp','rác','tất','mặn','mặt','bật','tắt','bắc','giận','nhặt','cắt','đậu','nhạt','mất','giọt','lật','đậy','giọng','logic','lệch','bắt','bọc','thắt','lặn','kịch','sạc','nhắc','nạng']);/* 짧아서 음성인식이 알아듣지 못한 낱말 */
 function viTag(d){if(!d||!d[7])return '';const w=String(d[7]).normalize('NFC');
+ if(VWEAK.has(w)&&!viHum(d)&&!(S.voice==='m'&&vmOf(d)!==undefined))return '<span class="repth">⚠️ 짧아서 잘 안 들릴 수 있음</span>';
  if(viHum(d)){if(HVF[w])return '<span class="repth">인터넷이 없어 합성음</span>';return HVC[w]?'<span class="repth">👤 하노이 사람 (음절 이음)</span>':'<span class="repth">👤 하노이 사람 녹음</span>';}
  if(d[0]!=='단어')return viOk(d)?'<span class="repth">합성음 · 글자 검사만 통과</span>':'<span class="repth">⚠️ 합성음 · 소리가 흐릴 수 있음</span>';
  return viOk(d)?'<span class="repth">✅ 합성음 · 성조 검사 통과</span>':'<span class="repth">⚠️ 합성음 · 성조는 부호로 확인</span>';}
@@ -1239,6 +1242,7 @@ h+=`<div class="repmain ${show?((R.listen||isClk(R.lang))?'on':''):'dim'}" data-
  if(show&&l.r&&S.roman)h+=`<div class="reprd">${d[l.r]}</div>`;
  if(show&&S.hgOn&&d[HGI[R.lang]])h+=`<div class="rephg">${hgT(d[HGI[R.lang]])}</div>`;
  h+=`<div class="repko">${d[1]}</div>`;
+ if(show&&R.lang==='vi'&&d[0]==='단어'&&VWEAK.has(String(d[7]).normalize('NFC')))h+=exHtml(d,'vi').replace('data-texs="1"','data-rexs="1"');
  if(show){const ex=actList().filter(k=>k!==R.lang&&SH[k]&&(k!=='es'||d[16]));if(ex.length)h+=`<div class="repx">${ex.map(k=>xrow(d,k)).join('')}</div>`;}
 }
  if(R.on||R.resumed)h+=`<div class="repst">${R.on?(R.phase||'…'):'지난번에 보던 곳부터 이어서 해요'}</div>`;
