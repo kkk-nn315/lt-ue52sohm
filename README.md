@@ -26,3 +26,4 @@
 - 그 밖의 음성 파일은 위 모델로 만든 합성 음성입니다.
 
 - 병음 자동완성 후보 단어: wordfreq (Robyn Speer, 소프트웨어 Apache-2.0, 데이터 CC BY-SA 4.0), 글자별 병음 pypinyin (MIT), 번체자 제외 OpenCC (Apache-2.0)
+- 한국어 뜻 소리(`KOS`, `E~Z_ko_f_n`): Supertonic 3 (Open RAIL-M). 폰 음성은 파일이 없을 때만 씀
