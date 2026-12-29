@@ -1629,7 +1629,8 @@ function renderToday(){
    const dn=lq.pick!==null,ok=dn&&lq.o[lq.pick]===d;
    h+=`<div class="card repc tcard"><div class="rephead"><span class="repno">${T.i+1}<small> / ${T.q.length}</small></span></div>`+(dn?tFace(d,TC.lang)+exHtml(d,TC.lang):'<div class="q">🎧 듣고 뜻을 골라 보세요</div>')+'</div>'+tSayBtns()
    +lq.o.map((o,n)=>`<button class="ans${dn?(o===d?' ok':n===lq.pick?' bad':''):''}" data-tlp="${n}" ${dn?'disabled':''}>${o[1]}</button>`).join('')
-   +(dn?`<div class="tsub" role="status" style="text-align:center;margin:10px 0"><b>${ok?'맞았어요':'다시 나올 거예요'}</b></div><div class="nav"><button class="btn pri big" data-tlnext="1">다음 →</button></div>`:'<button class="back" data-tnol="1">소리가 안 나와요. 글자로 볼게요</button>');
+   +(dn?'':'<button class="ans" data-tlp="-1" style="text-align:center;border-style:dashed;color:var(--sub)">모르겠어요</button>')
+   +(dn?`<div class="tsub" role="status" style="text-align:center;margin:10px 0"><b>${lq.guess?'찍은 것으로 했어요. 다시 나올 거예요':ok?'맞았어요':lq.pick<0?'초록색이 정답이에요. 다시 나올 거예요':'다시 나올 거예요'}</b></div>${ok&&!lq.guess?'<div class="nav"><button class="btn" data-tlg="1">찍어서 맞혔어요</button></div>':''}<div class="nav"><button class="btn pri big" data-tlnext="1">다음 →</button></div>`:'<button class="back" data-tnol="1">소리가 안 나와요. 글자로 볼게요</button>');
    $('view').innerHTML=h;return;
   }
   h+=`<div class="card repc tcard"><div class="rephead"><span class="repno">${T.i+1}<small> / ${T.q.length}</small></span></div>`;
@@ -1842,7 +1843,7 @@ function copyText(x,id){
  return Promise.resolve(old());
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest&&e.target.closest('[data-tgo],[data-tcfg],[data-tlang],[data-tlv],[data-tsay],[data-tnext],[data-tback],[data-tmark],[data-tskip],[data-tfin],[data-tmore],[data-sws],[data-swp],[data-swslow],[data-swrec],[data-swcmp],[data-swgo],[data-aicopy],[data-srs],[data-more],[data-memgo],[data-tlp],[data-tlnext],[data-tnol],[data-texs],[data-ez],[data-ezt]');
+ const t=e.target.closest&&e.target.closest('[data-tgo],[data-tcfg],[data-tlang],[data-tlv],[data-tsay],[data-tnext],[data-tback],[data-tmark],[data-tlg],[data-tskip],[data-tfin],[data-tmore],[data-sws],[data-swp],[data-swslow],[data-swrec],[data-swcmp],[data-swgo],[data-aicopy],[data-srs],[data-more],[data-memgo],[data-tlp],[data-tlnext],[data-tnol],[data-texs],[data-ez],[data-ezt]');
  if(!t||t.disabled)return;const ds=t.dataset;
  if(ds.memgo)memStart();
  else if(ds.tgo){tStart();window.scrollTo(0,0);}
@@ -1856,6 +1857,7 @@ document.addEventListener('click',e=>{
   tRec(k,ok);tAdv();
  }
  else if(ds.tlp!==undefined){const q=tLq();if(!q||q.pick!==null)return;q.pick=+ds.tlp;tRec(q.k,q.o[q.pick]===sFind(q.k));if(T.i+1<T.q.length){T.i++;tSaveRun();T.i--;}render();}
+ else if(ds.tlg){const q=tLq();if(!q||q.guess||q.o[q.pick]!==sFind(q.k))return;q.guess=true;tRec(q.k,false);if(T.i+1<T.q.length){T.i++;tSaveRun();T.i--;}render();}
  else if(ds.tlnext){try{stopCur();}catch(x){}tAdv();}
  else if(ds.tnol){const q=tLq();if(q)q.off=true;render();}
  else if(ds.texs){const s=exRow(tCur(),TC.lang);if(s)playRow(s,TC.lang,'n');}
